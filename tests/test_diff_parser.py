@@ -63,13 +63,20 @@ def test_parse_added_line_has_correct_position(parser):
     assert len(added_lines) == 1
     assert added_lines[0].content == "import sys"
     assert added_lines[0].new_line_number == 2
-    assert added_lines[0].diff_position > 0
+    assert added_lines[0].diff_position == 2
+
+
+def test_first_line_of_new_file(parser):
+    diff = parser.parse("@@ -0,0 +1 @@\n+print(42)\n", file_path="new.py")
+    assert diff.get_position_for_new_line(1) == 1
+    assert diff.get_position_for_new_line(2) is None
 
 
 def test_parse_multi_hunk(parser):
     result = parser.parse(MULTI_HUNK_DIFF, file_path="utils.py")
 
     assert len(result.hunks) == 2
+    assert result.get_position_for_new_line(12) == 6
     assert result.total_additions == 2
     assert result.total_deletions == 0
 

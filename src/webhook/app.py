@@ -9,8 +9,9 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 
-from fastapi import BackgroundTasks, FastAPI, Request
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 
 from src.config import Settings, load_settings, setup_logging
@@ -32,26 +33,33 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
 
     # Store settings on app state for access in routes
-    if settings is None:
-        try:
-            settings = load_settings()
-        except Exception as e:
-            logger.warning(f"Could not load settings: {e}. Using defaults for startup.")
-            settings = None
+    try:
+        if settings is None:
+            settings = load_settings(webhook=True)
+        else:
+            settings.validate(webhook=True)
+    except ValueError as exc:
+        logger.error("Webhook configuration unavailable: %s", exc)
+        settings = None
 
     app.state.settings = settings
     app.state.review_count = 0
+    app.state.failed_count = 0
 
     # ── Routes ──────────────────────────────────────────────────
 
     @app.get("/health")
     async def health_check():
-        """Health check endpoint."""
+        """Report local configuration and completed reviews, without calling providers."""
+        if app.state.settings is None:
+            return JSONResponse(status_code=503, content={"status": "misconfigured"})
         return {
             "status": "healthy",
             "service": "AGCRA",
             "version": "0.1.0",
+            "revision": os.getenv("RENDER_GIT_COMMIT", "local")[:12],
             "reviews_processed": app.state.review_count,
+            "reviews_failed": app.state.failed_count,
         }
 
     @app.post("/webhook", response_model=WebhookResponse)
@@ -68,7 +76,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         settings: Settings | None = app.state.settings
 
         # 1. Verify webhook signature
-        webhook_secret = settings.github_webhook_secret if settings else ""
+        if settings is None:
+            raise HTTPException(status_code=503, detail="Webhook is not configured")
+        webhook_secret = settings.github_webhook_secret
         body = await verify_webhook_signature(request, webhook_secret)
 
         # 2. Check event type
@@ -87,6 +97,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 status_code=400,
                 content={"ok": False, "message": f"Invalid payload: {e}"},
             )
+
+        if event.repo_full_name.casefold() != settings.target_repo.casefold():
+            raise HTTPException(status_code=403, detail="Unexpected repository")
 
         # 4. Check if this PR event should trigger a review
         if not event.is_reviewable:
@@ -111,10 +124,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             _run_review,
             repo=event.repo_full_name,
             pr_number=event.pr_number,
-            settings=settings,
+            app=app,
         )
-
-        app.state.review_count += 1
 
         return WebhookResponse(
             message=f"Review triggered for PR #{event.pr_number}",
@@ -125,41 +136,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     return app
 
 
-async def _run_review(repo: str, pr_number: int, settings: Settings | None) -> None:
-    """
-    Execute the review pipeline for a pull request.
-
-    This runs as a FastAPI background task so the webhook responds immediately.
-    The actual LangGraph pipeline will be wired in Phase 8.
-    """
-    logger.info(f"📝 Starting review for {repo} PR #{pr_number}...")
-
+async def _run_review(repo: str, pr_number: int, app: FastAPI) -> None:
+    """Count successful posts separately from failed or incomplete reviews."""
     try:
-        # Phase 8: This will invoke the LangGraph review pipeline
-        # For now, just log the event
-        from src.review.graph import review_graph  # noqa: F811
+        from src.review.graph import review_graph
 
-        result = await review_graph.ainvoke(
-            {
-                "repo": repo,
-                "pr_number": pr_number,
-            }
-        )
-
-        logger.info(
-            f"✅ Review complete for {repo} PR #{pr_number} — "
-            f"Quality score: {result.get('quality_score', 'N/A')}/10, "
-            f"Findings: {len(result.get('findings', []))}"
-        )
-
-    except ImportError:
-        # Review pipeline not yet built — log placeholder
-        logger.info(
-            f"⏳ Review pipeline not yet available. "
-            f"Would review {repo} PR #{pr_number} here."
-        )
-    except Exception as e:
-        logger.error(f"❌ Review failed for {repo} PR #{pr_number}: {e}", exc_info=True)
+        result = await review_graph.ainvoke({"repo": repo, "pr_number": pr_number})
+        if not result.get("review_posted") or result.get("errors"):
+            app.state.failed_count += 1
+            logger.error("Incomplete review for %s #%s", repo, pr_number)
+            return
+        app.state.review_count += 1
+        logger.info("Review complete for %s #%s", repo, pr_number)
+    except Exception:
+        app.state.failed_count += 1
+        logger.exception("Review failed for %s #%s", repo, pr_number)
 
 
 # ── Entrypoint ──────────────────────────────────────────────────
@@ -174,7 +165,7 @@ if __name__ == "__main__":
     logger.info("Starting AGCRA webhook listener...")
     uvicorn.run(
         "src.webhook.app:app",
-        host="0.0.0.0",
-        port=8000,
-        reload=True,
+        host="127.0.0.1",
+        port=app.state.settings.port if app.state.settings else 8000,
+        reload=False,
     )

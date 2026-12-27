@@ -58,8 +58,8 @@ class GitHubReviewClient:
         client.post_review("owner/repo", 42, submission)
     """
 
-    def __init__(self, token: str) -> None:
-        self._gh = Github(auth=Auth.Token(token))
+    def __init__(self, token: str | None) -> None:
+        self._gh = Github(auth=Auth.Token(token)) if token else Github()
         logger.debug("GitHubReviewClient initialized")
 
     def _get_repo(self, repo_full_name: str) -> Repository:

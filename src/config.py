@@ -22,7 +22,7 @@ load_dotenv(_PROJECT_ROOT / ".env")
 logger = logging.getLogger(__name__)
 
 
-class ConfigError(Exception):
+class ConfigError(ValueError):
     """Raised when a required configuration value is missing."""
 
 
@@ -37,17 +37,18 @@ class Settings:
 
     # ── Anthropic / Claude ──────────────────────────────────────
     anthropic_api_key: str = ""
-    review_model: str = "gemini-2.0-flash"
+    review_model: str = "openai/gpt-oss-120b"
 
     # ── Google Gemini ────────────────────────────────────────────
     gemini_api_key: str = ""
 
     # ── Groq ─────────────────────────────────────────────────────
     groq_api_key: str = ""
+    groq_fallback_model: str = ""
     llm_provider: str = "groq"  # "anthropic", "gemini", or "groq"
 
     # ── Server ──────────────────────────────────────────────────
-    host: str = "0.0.0.0"
+    host: str = "127.0.0.1"
     port: int = 8000
     log_level: str = "INFO"
 
@@ -64,14 +65,23 @@ class Settings:
     max_findings_per_pr: int = 20
     min_severity: str = "low"  # low, medium, high
 
-    def validate(self) -> None:
+    def validate(self, *, webhook: bool = False, public: bool = False) -> None:
         """Validate that all required settings are present. Raises ConfigError on failure."""
         missing: list[str] = []
 
-        if not self.github_token:
+        if (webhook or not public) and not self.github_token.strip():
             missing.append("GITHUB_TOKEN")
-        if not self.anthropic_api_key:
-            missing.append("ANTHROPIC_API_KEY")
+        if webhook and not self.github_webhook_secret.strip():
+            missing.append("GITHUB_WEBHOOK_SECRET")
+        if webhook and not self.target_repo.strip():
+            missing.append("TARGET_REPO")
+
+        if self.llm_provider not in ("groq", "anthropic", "gemini"):
+            raise ConfigError("LLM_PROVIDER must be groq, anthropic or gemini")
+        if not getattr(self, f"{self.llm_provider}_api_key").strip():
+            missing.append(f"{self.llm_provider.upper()}_API_KEY")
+        if not self.review_model:
+            raise ConfigError("Set REVIEW_MODEL to an available model for this provider.")
 
         if missing:
             raise ConfigError(
@@ -92,18 +102,21 @@ class Settings:
             )
 
 
-def load_settings() -> Settings:
+def load_settings(*, webhook: bool = False, public: bool = False) -> Settings:
     """Load settings from environment variables and validate."""
+    provider = os.getenv("LLM_PROVIDER", "groq").strip().lower()
+    default_model = "openai/gpt-oss-120b" if provider == "groq" else ""
     settings = Settings(
         github_token=os.getenv("GITHUB_TOKEN", ""),
         github_webhook_secret=os.getenv("GITHUB_WEBHOOK_SECRET", ""),
         target_repo=os.getenv("TARGET_REPO", ""),
         anthropic_api_key=os.getenv("ANTHROPIC_API_KEY", ""),
-        review_model=os.getenv("REVIEW_MODEL", "gemini-2.0-flash"),
+        review_model=os.getenv("REVIEW_MODEL", default_model).strip(),
         gemini_api_key=os.getenv("GEMINI_API_KEY", ""),
         groq_api_key=os.getenv("GROQ_API_KEY", ""),
-        llm_provider=os.getenv("LLM_PROVIDER", "groq"),
-        host=os.getenv("HOST", "0.0.0.0"),
+        groq_fallback_model=os.getenv("GROQ_FALLBACK_MODEL", "").strip(),
+        llm_provider=provider,
+        host=os.getenv("HOST", "127.0.0.1"),
         port=int(os.getenv("PORT", "8000")),
         log_level=os.getenv("LOG_LEVEL", "INFO"),
         chroma_db_path=os.getenv(
@@ -117,7 +130,7 @@ def load_settings() -> Settings:
         min_severity=os.getenv("MIN_SEVERITY", "low"),
     )
 
-    settings.validate()
+    settings.validate(webhook=webhook, public=public)
     return settings
 
 

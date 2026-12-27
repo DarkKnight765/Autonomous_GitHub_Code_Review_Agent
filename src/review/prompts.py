@@ -1,5 +1,5 @@
 """
-Prompt templates for Claude code review.
+Prompt templates for code review.
 
 Each prompt is carefully structured to produce consistent, structured
 JSON output that can be parsed and posted as GitHub review comments.
@@ -111,7 +111,7 @@ Mention 1-2 positive aspects of the code changes.
 
 ---
 *This review was generated automatically by \
-[AGCRA](https://github.com/your-repo/agcra). \
+[AGCRA](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent). \
 Dismiss suggestions that aren't helpful — the agent learns from your feedback.*
 ```
 

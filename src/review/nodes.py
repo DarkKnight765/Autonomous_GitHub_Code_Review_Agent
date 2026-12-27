@@ -25,30 +25,6 @@ from src.review.state import ReviewState
 logger = logging.getLogger(__name__)
 
 
-def _get_settings():
-    """Load settings, handling missing env vars gracefully."""
-    try:
-        return load_settings()
-    except Exception:
-        return None
-
-
-def _get_provider() -> str:
-    """Get the configured LLM provider ('gemini' or 'anthropic')."""
-    settings = _get_settings()
-    return (
-        settings.llm_provider if settings
-        else os.getenv("LLM_PROVIDER", "gemini")
-    )
-
-
-def _get_review_model() -> str:
-    """Get the configured review model."""
-    settings = _get_settings()
-    default = "gemini-2.0-flash"
-    return settings.review_model if settings else os.getenv("REVIEW_MODEL", default)
-
-
 def call_llm(system: str, user: str) -> str:
     """
     Provider-agnostic LLM call. Routes to Groq, Gemini, or Anthropic
@@ -56,34 +32,44 @@ def call_llm(system: str, user: str) -> str:
 
     Returns the raw text response from the model.
     """
-    provider = _get_provider()
-    model = _get_review_model()
-    settings = _get_settings()
+    settings = load_settings(public=True)  # No GitHub credentials needed for inference.
+    provider = settings.llm_provider
+    model = settings.review_model
 
     if provider == "groq":
-        from groq import Groq
-        api_key = (
-            settings.groq_api_key if settings
-            else os.getenv("GROQ_API_KEY", "")
-        )
-        client = Groq(api_key=api_key)
-        response = client.chat.completions.create(
-            model=model,
-            messages=[
-                {"role": "system", "content": system},
-                {"role": "user", "content": user},
-            ],
-            max_tokens=4096,
-        )
-        return response.choices[0].message.content
+        from groq import APIStatusError, Groq
+
+        def complete(model_id: str) -> str:
+            response = client.chat.completions.create(
+                model=model_id,
+                messages=[
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": user},
+                ],
+                max_tokens=4096,
+            )
+            return response.choices[0].message.content
+
+        with Groq(api_key=settings.groq_api_key) as client:
+            try:
+                return complete(model)
+            except APIStatusError as exc:
+                fallback = settings.groq_fallback_model
+                body = exc.body if isinstance(exc.body, dict) else {}
+                error = body.get("error", body)
+                code = error.get("code") if isinstance(error, dict) else None
+                unavailable = exc.status_code == 404 or code in (
+                    "model_decommissioned", "model_not_found",
+                )
+                if not unavailable or not fallback or fallback == model:
+                    raise
+                logger.warning("Groq model %s unavailable, using %s", model, fallback)
+                return complete(fallback)
 
     elif provider == "gemini":
         from google import genai
         from google.genai import types
-        api_key = (
-            settings.gemini_api_key if settings
-            else os.getenv("GEMINI_API_KEY", "")
-        )
+        api_key = settings.gemini_api_key
         client = genai.Client(api_key=api_key)
         response = client.models.generate_content(
             model=model,
@@ -97,10 +83,7 @@ def call_llm(system: str, user: str) -> str:
 
     else:  # anthropic
         from anthropic import Anthropic
-        api_key = (
-            settings.anthropic_api_key if settings
-            else os.getenv("ANTHROPIC_API_KEY", "")
-        )
+        api_key = settings.anthropic_api_key
         client = Anthropic(api_key=api_key)
         response = client.messages.create(
             model=model,
@@ -109,8 +92,6 @@ def call_llm(system: str, user: str) -> str:
             messages=[{"role": "user", "content": user}],
         )
         return response.content[0].text
-
-
 
 
 # ── Node 1: Fetch Diff ─────────────────────────────────────────
@@ -125,8 +106,7 @@ def fetch_diff(state: ReviewState) -> dict:
     pr_number = state["pr_number"]
     logger.info(f"📥 Fetching diff for {repo} PR #{pr_number}")
 
-    settings = _get_settings()
-    token = settings.github_token if settings else os.getenv("GITHUB_TOKEN", "")
+    token = None if state.get("public") else load_settings().github_token
 
     with GitHubReviewClient(token=token) as client:
         # Fetch metadata
@@ -194,8 +174,7 @@ def fetch_file_context(state: ReviewState) -> dict:
 
     logger.info(f"📄 Fetching file contents for {len(diff_chunks)} files")
 
-    settings = _get_settings()
-    token = settings.github_token if settings else os.getenv("GITHUB_TOKEN", "")
+    token = None if state.get("public") else load_settings().github_token
 
     file_contents: dict[str, str] = {}
     errors: list[str] = []
@@ -374,7 +353,7 @@ def review_chunks(state: ReviewState) -> dict:
                 # Try to map line number to diff position
                 line_num = finding.get("line", 0)
                 position = _find_diff_position(chunk, line_num)
-                finding["position"] = position if position else 1
+                finding["position"] = position  # Unmapped findings belong in the summary only.
 
             all_findings.extend(findings)
 
@@ -383,7 +362,7 @@ def review_chunks(state: ReviewState) -> dict:
             )
 
         except json.JSONDecodeError as e:
-            logger.error(f"  ❌ Failed to parse Claude response for {file_path}: {e}")
+            logger.error(f"  ❌ Failed to parse model response for {file_path}: {e}")
             errors.append(f"JSON parse error for {file_path}: {e}")
         except Exception as e:
             logger.error(f"  ❌ Review failed for {file_path}: {e}")
@@ -422,9 +401,9 @@ def aggregate_findings(state: ReviewState) -> dict:
 
     logger.info(f"📊 Aggregating {len(findings)} findings...")
 
-    settings = _get_settings()
-    max_findings = settings.max_findings_per_pr if settings else 20
-    min_severity = settings.min_severity if settings else "low"
+    settings = load_settings(public=bool(state.get("public")))
+    max_findings = settings.max_findings_per_pr
+    min_severity = settings.min_severity
 
     # Severity ordering
     severity_rank = {"high": 0, "medium": 1, "low": 2}
@@ -477,6 +456,8 @@ def generate_summary(state: ReviewState) -> dict:
     repo = state["repo"]
     pr_number = state["pr_number"]
 
+    if state.get("errors"):
+        return {"summary": "Review incomplete. No comments posted.", "review_posted": False}
     logger.info("Generating review summary...")
 
     # Build findings JSON for the prompt
@@ -562,11 +543,12 @@ def post_results(state: ReviewState) -> dict:
     findings = state.get("findings", [])
     summary = state.get("summary", "")
 
-    logger.info(f"📤 Posting results to {repo} PR #{pr_number}...")
-
-    settings = _get_settings()
-    token = settings.github_token if settings else os.getenv("GITHUB_TOKEN", "")
-    review_event = settings.review_event if settings else "COMMENT"
+    if state.get("dry_run") or state.get("public") or state.get("errors"):
+        return {"review_posted": False}
+    logger.info("Posting review to %s #%s", repo, pr_number)
+    settings = load_settings()
+    token = settings.github_token
+    review_event = settings.review_event
 
     try:
         with GitHubReviewClient(token=token) as client:

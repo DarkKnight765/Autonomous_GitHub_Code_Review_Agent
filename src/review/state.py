@@ -21,7 +21,7 @@ class ReviewFinding(TypedDict):
 
     file: str  # path to file
     line: int  # line number in new file version
-    position: int  # diff position for GitHub API
+    position: int | None  # diff position for GitHub API
     severity: str  # high, medium, low
     category: str  # bug, security, performance, style, maintainability
     title: str  # short one-line description
@@ -40,6 +40,8 @@ class ReviewState(TypedDict, total=False):
     # ── Input (set at invocation) ───────────────────────────────
     repo: str  # "owner/repo"
     pr_number: int
+    dry_run: bool
+    public: bool  # Anonymous, read-only GitHub access
 
     # ── Fetched Data (set by fetch nodes) ───────────────────────
     diff_chunks: list[dict]  # parsed diff chunks per file
@@ -52,8 +54,8 @@ class ReviewState(TypedDict, total=False):
     # ── Feedback Context (set by load_feedback node) ────────────
     past_dismissed: list[str]  # patterns to avoid repeating
 
-    # ── Review Results (accumulated by review nodes) ────────────
-    findings: Annotated[list[dict], _list_reducer]
+    # ── Review Results ────────────
+    findings: list[dict]  # Aggregation replaces the raw list with filtered results.
 
     # ── Output (set by aggregate/summary nodes) ─────────────────
     summary: str  # final markdown summary comment

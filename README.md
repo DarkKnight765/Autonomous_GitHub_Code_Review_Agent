@@ -1,13 +1,13 @@
 # 🤖 AGCRA — Autonomous GitHub Code Review Agent
 
-An AI-powered agent that **automatically reviews every pull request** and posts structured, line-by-line security and quality findings directly on GitHub — fully deployed and running 24/7.
+AGCRA reviews pull requests with a language model. Run it in read-only mode or connect a signed webhook to post inline findings and a summary on GitHub.
 
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
-[![Live Demo](https://img.shields.io/badge/demo-live%20on%20Render-brightgreen.svg)](https://autonomous-github-code-review-agent.onrender.com/health)
+[![Health check](https://img.shields.io/badge/check-Render%20health-brightgreen.svg)](https://autonomous-github-code-review-agent.onrender.com/health)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Powered by Groq](https://img.shields.io/badge/LLM-Groq%20LLaMA%203.3%2070B-orange.svg)](https://console.groq.com)
+[![Powered by Groq](https://img.shields.io/badge/LLM-Groq%20GPT%20OSS-orange.svg)](https://console.groq.com)
 
-🌐 **Live:** `https://autonomous-github-code-review-agent.onrender.com`
+**Render health endpoint** `https://autonomous-github-code-review-agent.onrender.com`
 
 ---
 
@@ -16,7 +16,7 @@ An AI-powered agent that **automatically reviews every pull request** and posts 
 Every time a pull request is opened on a connected repository, AGCRA:
 
 1. **Fetches** the PR diff and full file context via GitHub API
-2. **Analyzes** the code using LLaMA 3.3 70B (via Groq) for bugs, security issues, and anti-patterns
+2. **Analyzes** the code using GPT-OSS 120B (via Groq) for bugs, security issues, and anti-patterns
 3. **Posts** inline review comments at the exact lines with issues
 4. **Summarizes** with an overall quality score (1–10) and top concerns
 5. **Learns** from dismissed feedback to avoid repeat false positives
@@ -48,98 +48,71 @@ Every time a pull request is opened on a connected repository, AGCRA:
 PR opened on GitHub
     │  webhook POST (HMAC-verified)
     ▼
-FastAPI Webhook Server (Render — always on)
+FastAPI webhook server (local or Render)
     │  background task dispatched
     ▼
 LangGraph Pipeline
     ├── Node 1: Fetch PR diff + metadata (PyGithub)
     ├── Node 2: Fetch full file content for context
-    ├── Node 3: AI analysis per file (Groq LLaMA 3.3 70B)
+    ├── Node 3: Retrieve similar code when a local index is available
     ├── Node 4: Load feedback history (SQLite)
-    ├── Node 5: Aggregate + deduplicate findings
-    ├── Node 6: Generate quality score + summary
-    └── Node 7: Post inline comments + summary to GitHub PR
+    ├── Node 5: Analyze each file with the selected model
+    ├── Node 6: Filter, deduplicate and rank findings
+    ├── Node 7: Generate quality score + summary
+    └── Node 8: Post only on successful write-enabled runs
 ```
 
 ## Tech Stack
 
 | Component | Technology |
 |-----------|-----------|
-| **AI / LLM** | [Groq](https://console.groq.com) (llama-3.3-70b-versatile) · Anthropic Claude · Google Gemini |
+| **AI / LLM** | [Groq](https://console.groq.com) (openai/gpt-oss-120b) · Anthropic Claude · Google Gemini (optional SDK) |
 | **Workflow Engine** | LangGraph (StateGraph) |
 | **GitHub Integration** | PyGithub |
 | **API Server** | FastAPI + Uvicorn |
 | **Feedback Storage** | SQLite |
 | **Deployment** | Render (Docker, free tier) |
-| **Keep-Alive** | GitHub Actions cron (every 10 min) |
+| **Keep-Alive** | Optional GitHub Actions schedule when enabled |
 | **Language** | Python 3.12+ |
 
 ---
 
-## Quick Start
+## Quick start
 
-### 1. Clone and Install
+Use Python 3.12 or newer in a virtual environment. From the repository root, install the lightweight dependencies. Create `.env` from `.env.example` only if you do not already have one.
 
 ```bash
-git clone https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent.git
-cd Autonomous_GitHub_Code_Review_Agent
-pip install -r requirements.txt
+python -m pip install -r requirements-prod.txt
 ```
 
-### 2. Configure Environment
+### Read-only public demo
+
+Set `GROQ_API_KEY`, `LLM_PROVIDER=groq` and `REVIEW_MODEL=openai/gpt-oss-120b`. Run this on a public pull request to try the full analysis without a GitHub token.
 
 ```bash
-cp .env.example .env
-# Fill in your keys
+python scripts/run_review.py --repo DarkKnight765/Autonomous_GitHub_Code_Review_Agent --pr 5 --public --dry-run
 ```
 
-Minimum required variables:
+The agent sends the public diff and file context to the selected model. For a demo with no local retrieval, set `RAG_ENABLED=false`. A dry run skips all GitHub writes and saves an ignored `review_pr5_results.json` file locally. Omit `--public` to use a configured GitHub token. Omitting `--dry-run` enables posting and requires a token.
 
-| Variable | Where to get it |
-|----------|----------------|
-| `GITHUB_TOKEN` | [github.com/settings/tokens](https://github.com/settings/tokens) — needs `repo` scope |
-| `GITHUB_WEBHOOK_SECRET` | Any random string: `python -c "import secrets; print(secrets.token_hex(32))"` |
-| `GROQ_API_KEY` | Free at [console.groq.com](https://console.groq.com) — 1M tokens/day |
-| `LLM_PROVIDER` | `groq` |
-| `TARGET_REPO` | `owner/repo-name` |
+### Automatic reviews
 
-### 3. Run Manually (No Webhook Needed)
+Follow the [setup guide](docs/setup_guide.md) to set `GITHUB_TOKEN`, `GITHUB_WEBHOOK_SECRET` and `TARGET_REPO`. Check provider access and start the listener.
 
 ```bash
-# Review any PR immediately
-python scripts/run_review.py --repo owner/repo --pr 42
-
-# Dry run — analyze but don't post comments
-python scripts/run_review.py --repo owner/repo --pr 42 --dry-run
-```
-
-### 4. Run Locally with Auto-Webhook
-
-```bash
-# Starts FastAPI server + ngrok tunnel in one command
+python start_agent.py --check
 python start_agent.py
-# Prints your public webhook URL — add it to GitHub repo settings
 ```
 
----
+Alternatively, run `docker compose up -d --build --wait` from the project root with a configured `.env`. Docker mounts that file read-only, binds the service to loopback, disables local code retrieval and keeps feedback in a separate named volume. Run `docker compose down` to stop the service.
 
-## Cloud Deployment (Free)
+The server listens on [localhost port 8000](http://127.0.0.1:8000/health). The check uses read-only GitHub and Groq metadata requests. It cannot confirm write permissions. The health endpoint checks local configuration and reports completed and failed reviews since startup. A successful health response alone does not verify GitHub or model access.
 
-### Deploy to Render
+For a temporary public webhook, install `pyngrok`, set `NGROK_AUTH_TOKEN` and explicitly run `python start_agent.py --tunnel`. Use a new, private token for each setup.
 
-> **Free tier, no credit card required. Always-on via GitHub Actions keep-alive.**
+## Render deployment
 
-1. Fork this repo
-2. Go to [render.com](https://render.com) → **New → Web Service**
-3. Connect your GitHub fork → select **Docker** runtime
-4. Add environment variables (see table above)
-5. Deploy → set the webhook URL in your GitHub repo:
-   ```
-   https://your-app.onrender.com/webhook
-   ```
-6. Enable **GitHub Actions** in your fork (already configured in `.github/workflows/keep_alive.yml`)
-
-> The `keep_alive.yml` workflow pings your Render server every 10 minutes to prevent free-tier sleep.
+Deploy the Dockerfile with the same variables as local webhook mode. Register `https://<your-service>/webhook` in the target repository. Configure the health check at `/health`. The optional GitHub Actions schedule can be disabled by inactivity. Check the workflow and delivery history before claiming uptime.
 
 ### Why the Slim Docker Image?
 
@@ -152,35 +125,36 @@ For local development with full RAG support, use `pip install -r requirements.tx
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
-| `/health` | GET | Health check + reviews processed counter |
+| `/health` | GET | Configuration check and review outcomes |
 | `/webhook` | POST | GitHub webhook receiver (HMAC-verified) |
 
 ```bash
 # Check live server
 curl https://autonomous-github-code-review-agent.onrender.com/health
-# → {"status":"healthy","service":"AGCRA","version":"0.1.0","reviews_processed":N}
+# → {"status":"healthy","service":"AGCRA","version":"0.1.0","reviews_processed":N,"reviews_failed":M}
 ```
 
 ---
 
 ## Switching LLM Providers
 
-Change in `.env` — no code changes needed:
+Select a provider and a currently supported model in `.env`. For Gemini, first install `google-genai`.
 
 ```bash
-# Groq (default — free, 1M tokens/day)
+# Groq (default)
 LLM_PROVIDER=groq
-REVIEW_MODEL=llama-3.3-70b-versatile
+REVIEW_MODEL=openai/gpt-oss-120b
+GROQ_FALLBACK_MODEL=qwen/qwen3.8-27b
 GROQ_API_KEY=gsk_...
 
 # Anthropic Claude
 LLM_PROVIDER=anthropic
-REVIEW_MODEL=claude-3-5-sonnet-20241022
+REVIEW_MODEL=<your-current-anthropic-model>
 ANTHROPIC_API_KEY=sk-ant-...
 
 # Google Gemini
 LLM_PROVIDER=gemini
-REVIEW_MODEL=gemini-2.0-flash
+REVIEW_MODEL=<your-current-gemini-model>
 GEMINI_API_KEY=AIza...
 ```
 
@@ -204,7 +178,7 @@ RAG is automatically disabled in cloud deployments (no chroma_db directory) to s
 
 ```
 src/
-├── config.py              # Central typed configuration (pydantic)
+├── config.py              # Typed configuration and provider validation
 ├── webhook/               # FastAPI webhook listener
 │   ├── app.py             # Routes + HMAC-verified background dispatch
 │   ├── security.py        # Webhook signature verification
@@ -237,7 +211,7 @@ scripts/
 Dockerfile                  # Slim production image (no chromadb)
 requirements.txt            # Full deps (local dev + RAG)
 requirements-prod.txt       # Slim deps (cloud deployment)
-start_agent.py              # One-command local startup (server + ngrok)
+start_agent.py              # Local server, integration check and optional tunnel
 ```
 
 ---
@@ -245,7 +219,7 @@ start_agent.py              # One-command local startup (server + ngrok)
 ## Running Tests
 
 ```bash
-pip install -e ".[dev]"
+python -m pip install -r requirements-prod.txt pytest pytest-asyncio
 python -m pytest tests/ -v
 ```
 

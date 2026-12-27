@@ -58,7 +58,12 @@ def build_review_graph() -> StateGraph:
     builder.add_edge("load_feedback", "review_chunks")
     builder.add_edge("review_chunks", "aggregate_findings")
     builder.add_edge("aggregate_findings", "generate_summary")
-    builder.add_edge("generate_summary", "post_results")
+    builder.add_conditional_edges(
+        "generate_summary",
+        lambda state: END if state.get("dry_run") or state.get("public") or state.get("errors")
+        else "post_results",
+        [END, "post_results"],
+    )
     builder.add_edge("post_results", END)
 
     logger.info("📐 Review graph built with 8 nodes")

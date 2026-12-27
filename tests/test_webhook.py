@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-import json
+import hashlib
+import hmac
+import json as jsonlib
+from unittest.mock import AsyncMock, patch
 
 import pytest
 from fastapi.testclient import TestClient
@@ -11,21 +14,31 @@ from src.config import Settings
 from src.webhook.app import create_app
 
 
+class SignedClient(TestClient):
+    def post(self, url, *, json, headers):
+        body = jsonlib.dumps(json).encode()
+        signature = hmac.new(b"test-secret", body, hashlib.sha256).hexdigest()
+        return super().post(
+            url,
+            content=body,
+            headers={**headers, "X-Hub-Signature-256": f"sha256={signature}"},
+        )
+
+
 @pytest.fixture
 def app():
-    """Create a test app with empty webhook secret so signature verification is skipped."""
-    test_settings = Settings(
-        github_token="test-token",
-        anthropic_api_key="test-key",
-        github_webhook_secret="",  # empty = skip verification in tests
-    )
-    return create_app(settings=test_settings)
+    return create_app(settings=Settings(
+        github_token="test-token", groq_api_key="test-key",
+        github_webhook_secret="test-secret", target_repo="owner/repo",
+    ))
 
 
 @pytest.fixture
 def client(app):
-    """Create a test client."""
-    return TestClient(app)
+    with patch("src.webhook.app._run_review", new_callable=AsyncMock) as worker:
+        out = SignedClient(app)
+        out.worker = worker
+        yield out
 
 
 # ── Health Check ────────────────────────────────────────────────
@@ -90,10 +103,11 @@ def test_webhook_accepts_pr_opened(client):
     data = response.json()
     assert data["review_triggered"] is True
     assert data["pr_number"] == 1
+    client.worker.assert_awaited_once()
 
 
 def test_webhook_skips_draft_pr(client):
-    payload = json.loads(json.dumps(SAMPLE_PR_PAYLOAD))
+    payload = jsonlib.loads(jsonlib.dumps(SAMPLE_PR_PAYLOAD))
     payload["pull_request"]["draft"] = True
 
     response = client.post(
@@ -107,7 +121,7 @@ def test_webhook_skips_draft_pr(client):
 
 
 def test_webhook_skips_closed_pr(client):
-    payload = json.loads(json.dumps(SAMPLE_PR_PAYLOAD))
+    payload = jsonlib.loads(jsonlib.dumps(SAMPLE_PR_PAYLOAD))
     payload["action"] = "closed"
 
     response = client.post(
@@ -127,3 +141,41 @@ def test_webhook_handles_invalid_payload(client):
         headers={"X-GitHub-Event": "pull_request"},
     )
     assert response.status_code == 400
+
+
+def test_rejects_unsigned_or_invalid_requests(app):
+    with TestClient(app) as client:
+        assert client.post("/webhook", json={}).status_code == 403
+        assert client.post("/webhook", json={}, headers={
+            "X-Hub-Signature-256": "sha256=invalid"
+        }).status_code == 403
+
+
+def test_wrong_repo_is_rejected(client):
+    response = client.post(
+        "/webhook", json={**SAMPLE_PR_PAYLOAD, "repository": {
+            **SAMPLE_PR_PAYLOAD["repository"], "full_name": "other/project"
+        }}, headers={"X-GitHub-Event": "pull_request"},
+    )
+    assert response.status_code == 403
+    client.worker.assert_not_awaited()
+
+
+def test_missing_secret_fails_closed():
+    app = create_app(Settings(github_token="test", groq_api_key="test", target_repo="owner/repo"))
+    with TestClient(app) as client:
+        assert client.get("/health").status_code == 503
+        assert client.post("/webhook", json={}).status_code == 503
+
+
+@pytest.mark.asyncio
+async def test_only_completed_reviews_are_counted(app):
+    from src.webhook.app import _run_review
+
+    with patch("src.review.graph.review_graph.ainvoke", new_callable=AsyncMock) as run:
+        run.side_effect = [{"review_posted": False}, {"review_posted": True}]
+        await _run_review("owner/repo", 1, app)
+        assert app.state.failed_count == 1
+        assert app.state.review_count == 0
+        await _run_review("owner/repo", 2, app)
+        assert app.state.review_count == 1

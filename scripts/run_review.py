@@ -17,14 +17,14 @@ import os
 import sys
 
 # Fix Windows console encoding for Unicode/emoji output
-if sys.platform == "win32":
+if sys.platform == "win32" and __name__ == "__main__":
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
     sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
 
 # Add project root to path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from src.config import setup_logging
+from src.config import ConfigError, load_settings, setup_logging
 
 # Severity icons with ASCII fallbacks for Windows compatibility
 SEVERITY_ICONS = {"high": "[HIGH]", "medium": "[MED]", "low": "[LOW]"}
@@ -51,7 +51,17 @@ def main():
         help="Run analysis but don't post comments to GitHub",
     )
 
+    parser.add_argument(
+        "--public", action="store_true",
+        help="Use anonymous GitHub reads for a public PR. Requires --dry-run.",
+    )
     args = parser.parse_args()
+    if args.public and not args.dry_run:
+        parser.error("--public requires --dry-run")
+    try:
+        load_settings(public=args.public)
+    except ConfigError as exc:
+        parser.error(str(exc))
     setup_logging("INFO")
 
     logger = logging.getLogger(__name__)
@@ -69,7 +79,12 @@ def main():
     }
 
     # Run the graph
-    result = asyncio.run(_run_review(review_graph, initial_state, args.dry_run))
+    from github import BadCredentialsException
+
+    try:
+        result = asyncio.run(_run_review(review_graph, initial_state, args.dry_run, args.public))
+    except BadCredentialsException:
+        parser.error("GitHub rejected GITHUB_TOKEN. For a public PR, use --dry-run --public.")
 
     # Print results
     print("\n" + "=" * 60)
@@ -79,7 +94,7 @@ def main():
     print(f"  PR Number:     #{args.pr}")
     print(f"  Quality Score: {result.get('quality_score', 'N/A')}/10")
     print(f"  Findings:      {len(result.get('findings', []))}")
-    print(f"  Posted:        {'Yes' if result.get('review_posted') else 'No (dry-run)'}")
+    print(f"  Posted:        {'Yes' if result.get('review_posted') else 'No'}")
 
     if result.get("top_concerns"):
         print("\n  Top Concerns:")
@@ -111,14 +126,13 @@ def main():
             json.dump(serializable, fp, indent=2)
         print(f"\nFull results saved to {output_path}")
 
+    if result.get("errors") or (not args.dry_run and not result.get("review_posted")):
+        raise SystemExit(1)
 
-async def _run_review(graph, initial_state: dict, dry_run: bool) -> dict:
-    """Run the review graph."""
-    if dry_run:
-        pass  # future: skip post_results node
 
-    result = await graph.ainvoke(initial_state)
-    return result
+async def _run_review(graph, initial_state: dict, dry_run: bool, public: bool = False) -> dict:
+    """The graph routes read-only runs directly from the summary to END."""
+    return await graph.ainvoke({**initial_state, "dry_run": dry_run, "public": public})
 
 
 if __name__ == "__main__":

@@ -127,17 +127,17 @@ class DiffParser:
             return FileDiff(file_path=file_path)
 
         file_diff = FileDiff(file_path=file_path)
-        lines = patch.split("\n")
+        lines = patch.splitlines()
 
         current_hunk: DiffHunk | None = None
-        # diff_position is 1-indexed and counts every line in the diff
-        # (including hunk headers)
+        # GitHub starts at 1 just below the first @@ header. Later headers count.
         diff_position = 0
         old_line = 0
         new_line = 0
 
         for raw_line in lines:
-            diff_position += 1
+            if current_hunk is not None:
+                diff_position += 1
 
             # Check for hunk header
             match = HUNK_HEADER_RE.match(raw_line)

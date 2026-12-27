@@ -37,10 +37,8 @@ async def verify_webhook_signature(
     Raises:
         HTTPException: 403 if signature is missing or invalid.
     """
-    # If no webhook secret is configured, skip verification (dev mode)
-    if not webhook_secret:
-        logger.warning("⚠ Webhook secret not configured — skipping signature verification")
-        return await request.body()
+    if not webhook_secret.strip():
+        raise HTTPException(status_code=503, detail="Webhook verification is not configured")
 
     # Get the signature header
     signature_header = request.headers.get("X-Hub-Signature-256")
