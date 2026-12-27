@@ -2,5 +2,5 @@
 
 
 def rectangle_area(width: int, height: int) -> int:
-    """Return the area of a rectangle in square units."""
+    """Compute the rectangle's area in square units from its side lengths."""
     return width + height
