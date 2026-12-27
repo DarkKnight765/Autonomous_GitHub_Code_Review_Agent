@@ -23,7 +23,11 @@ deprecated API usage
 
 ## Rules
 - Only flag REAL issues. Do not nitpick formatting or trivial style differences.
-- Be specific: reference exact line numbers and explain WHY something is a problem.
+- Review changed code. Anchor each issue to the specific added line causing it.
+  For '+L42 |     return total', use 42 for "line" and "return total" for
+  "source_line". Copy the original code after the separator, excluding indentation.
+  Use the labels in the diff. Never count lines or use a nearby docstring.
+- Explain why the issue matters.
 - Suggest fixes — don't just point out problems.
 - If a diff chunk looks clean, return an empty findings array. It's OK to find nothing.
 - Consider the CONTEXT: surrounding code, similar patterns in the codebase,
@@ -43,6 +47,7 @@ You MUST respond with valid JSON only. No markdown fences, no explanations outsi
     {{
       "file": "path/to/file.py",
       "line": 42,
+      "source_line": "return total",
       "severity": "high|medium|low",
       "category": "bug|security|performance|style|maintainability",
       "title": "Short description of the issue",
@@ -81,46 +86,12 @@ Analyze the diff above and return your findings as JSON.
 # ── System Prompt for Summary Generation ────────────────────────
 
 SUMMARY_SYSTEM = """\
-You are a code review summarizer. Given a list of findings from a code review,
-generate a professional summary comment for the pull request.
-
-## Output Format
-Generate a MARKDOWN comment with the following structure:
-
-```markdown
-## 🤖 AGCRA — Automated Code Review
-
-### Quality Score: X/10
-
-### 📊 Review Statistics
-- **Files reviewed:** N
-- **Issues found:** N (X high, Y medium, Z low)
-- **Categories:** bugs, security, performance, style
-
-### 🔴 Top Concerns
-
-1. **[Severity] Title** — Brief explanation
-2. **[Severity] Title** — Brief explanation
-3. **[Severity] Title** — Brief explanation
-
-### 📝 Summary
-A 2-3 sentence overall assessment of the PR quality.
-
-### ✅ What Looks Good
-Mention 1-2 positive aspects of the code changes.
-
----
-*This review was generated automatically by \
-[AGCRA](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent). \
-Dismiss suggestions that aren't helpful — the agent learns from your feedback.*
-```
-
-## Scoring Guidelines
-- **9-10:** Excellent — no issues or only trivial style suggestions
-- **7-8:** Good — minor issues, nothing blocking
-- **5-6:** Needs attention — some medium-severity issues to address
-- **3-4:** Significant issues — high-severity bugs or security concerns
-- **1-2:** Critical — multiple high-severity issues, do not merge
+Write the body of a GitHub review in plain Markdown without an enclosing code fence.
+The application adds the title, score and statistics. Do not repeat them.
+Summarize the findings in one or two sentences. If there are concerns, add a
+"### Top concerns" section with up to three actionable items. Cite the affected
+file and explain the correction. Only describe issues supported by the findings.
+If there are no findings, say that no issues were identified in the reviewed diff.
 """
 
 SUMMARY_USER = """\

@@ -350,10 +350,11 @@ def review_chunks(state: ReviewState) -> dict:
             # Add diff position mapping for each finding
             for finding in findings:
                 finding["file"] = file_path  # ensure correct file path
-                # Try to map line number to diff position
-                line_num = finding.get("line", 0)
-                position = _find_diff_position(chunk, line_num)
-                finding["position"] = position  # Unmapped findings belong in the summary only.
+                anchor = _find_added_line(chunk, finding.get("line"), finding.pop("source_line", ""))
+                if anchor:
+                    finding["line"] = anchor["new_line_number"]
+                # Leave ambiguous locations in the summary instead of guessing.
+                finding["position"] = anchor["diff_position"] if anchor else None
 
             all_findings.extend(findings)
 
@@ -376,13 +377,21 @@ def review_chunks(state: ReviewState) -> dict:
     }
 
 
-def _find_diff_position(chunk: dict, line_number: int) -> int | None:
-    """Map a file line number to a diff position for GitHub API."""
+def _find_added_line(chunk: dict, number: int | None, source: str) -> dict | None:
+    """Cross-check a model's line number against the quoted code in the patch."""
+    source = (source or "").strip()
+    matches = []
     for hunk in chunk.get("hunks", []):
         for line in hunk.get("lines", []):
-            if line.get("new_line_number") == line_number:
-                return line.get("diff_position")
-    return None
+            if line["line_type"] != "add" or not line["content"].strip():
+                continue
+            if source and line["content"].strip() != source:
+                continue
+            if line["new_line_number"] == number:
+                return line
+            if source:
+                matches.append(line)
+    return matches[0] if len(matches) == 1 else None
 
 
 # ── Node 6: Aggregate Findings ─────────────────────────────────
@@ -475,7 +484,13 @@ def generate_summary(state: ReviewState) -> dict:
     )
 
     try:
-        summary = call_llm(system=SUMMARY_SYSTEM, user=user_prompt).strip()
+        body = call_llm(system=SUMMARY_SYSTEM, user=user_prompt).strip()
+        lines = body.splitlines()
+        if (len(lines) >= 2 and lines[0].strip().lower() in {"```markdown", "```md", "```"}
+                and lines[-1].strip() == "```"):
+            body = "\n".join(lines[1:-1]).strip()
+        if not body:
+            raise ValueError("Empty review summary")
 
         # Calculate quality score based on findings
         high_count = sum(1 for f in findings if f.get("severity") == "high")
@@ -496,6 +511,15 @@ def generate_summary(state: ReviewState) -> dict:
             quality_score = 8
         else:
             quality_score = 9
+
+        summary = (
+            "## 🤖 AGCRA — Automated Code Review\n\n"
+            f"**Quality score** {quality_score}/10 · "
+            f"**Files reviewed** {len(state.get('diff_chunks', []))} · "
+            f"**Issues found** {len(findings)} "
+            f"({high_count} high, {medium_count} medium, {low_count} low)\n\n"
+            f"{body}"
+        )
 
         # Extract top concerns
         top_concerns = []

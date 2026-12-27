@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from src.github_client.diff_parser import DiffParser, FileDiff
+from src.github_client.diff_parser import DiffParser, FileDiff, format_diff_for_review
 
 
 @pytest.fixture
@@ -90,6 +90,13 @@ def test_parse_removals(parser):
     removed = result.hunks[0].removed_lines
     assert len(removed) == 2
     assert removed[0].content == "import deprecated_module"
+
+
+def test_review_diff_labels_new_lines_across_deletions_and_hunks(parser):
+    patch = "@@ -1,2 +1,2 @@\n context\n-old\n+new\n@@ -25 +25,2 @@\n more\n+    return x"
+    formatted = format_diff_for_review(parser.parse(patch))
+    assert " L1 | context\n- | old\n+L2 | new" in formatted
+    assert "+L26 |     return x" in formatted
 
 
 def test_parse_empty_patch(parser):

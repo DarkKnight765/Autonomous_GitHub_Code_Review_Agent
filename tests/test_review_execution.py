@@ -61,6 +61,43 @@ async def test_publish_mode_posts_once_to_mock(pipeline):
     client.post_issue_comment.assert_called_once()
 
 
+async def test_inline_review_anchors_to_code_and_renders_markdown(pipeline):
+    _, client, llm = pipeline
+    code = 'def area(w, h):\n    """Calculate area."""\n    return w + h'
+    patch = "@@ -0,0 +1,3 @@\n+" + code.replace("\n", "\n+")
+    client.get_pr_diff.return_value = [FileChange("demo.py", "added", 3, 0, 3, patch)]
+    client.get_file_content.return_value = code
+    llm.side_effect = [
+        json.dumps({"findings": [{
+            "line": 2, "source_line": "return w + h", "severity": "high",
+            "title": "Wrong formula", "body": "Use multiplication.",
+        }]}),
+        "```markdown\nMultiply the dimensions.\n\n```python\nreturn w * h\n```\n```",
+    ]
+    result = await _run_review(review_graph, {"repo": "owner/demo", "pr_number": 1}, False)
+    assert "+L3 |     return w + h" in llm.call_args_list[0].kwargs["user"]
+    assert result["findings"][0]["line"] == 3
+    assert client.post_review.call_args.args[2].comments[0].position == 3
+    summary = client.post_issue_comment.call_args.args[2]
+    assert summary.startswith("## 🤖 AGCRA")
+    assert f"**Quality score** {result['quality_score']}/10" in summary
+    assert "```markdown" not in summary
+    assert summary.endswith("```python\nreturn w * h\n```")
+
+
+def test_ambiguous_and_unmatched_quotes_stay_in_summary():
+    lines = [
+        {"line_type": "add", "new_line_number": n, "content": "return x"}
+        for n in (3, 8)
+    ]
+    lines.append({"line_type": "context", "new_line_number": 4, "content": "pass"})
+    chunk = {"hunks": [{"lines": lines}]}
+    assert nodes._find_added_line(chunk, 4, "return x") is None
+    assert nodes._find_added_line(chunk, 3, "return y") is None
+    assert nodes._find_added_line(chunk, 4, "pass") is None
+    assert nodes._find_added_line(chunk, 8, "return x") == lines[1]
+
+
 async def test_failed_analysis_never_posts_a_clean_review(pipeline):
     _, client, llm = pipeline
     llm.side_effect = RuntimeError("provider unavailable")

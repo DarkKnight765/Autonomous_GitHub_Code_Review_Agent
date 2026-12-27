@@ -247,10 +247,7 @@ class DiffParser:
 
 def format_diff_for_review(file_diff: FileDiff) -> str:
     """
-    Format a FileDiff into a clean string for sending to Claude.
-
-    Includes file path, hunk headers, and all diff lines with
-    line numbers for context.
+    Label each surviving line with its absolute number in the new file.
     """
     parts: list[str] = []
     parts.append(f"### File: {file_diff.file_path}")
@@ -262,12 +259,11 @@ def format_diff_for_review(file_diff: FileDiff) -> str:
         parts.append(hunk.header)
 
         for line in hunk.lines:
-            if line.line_type == "add":
-                parts.append(f"+{line.content}")
-            elif line.line_type == "remove":
-                parts.append(f"-{line.content}")
+            if line.line_type == "remove":
+                parts.append(f"- | {line.content}")
             else:
-                parts.append(f" {line.content}")
+                prefix = "+" if line.line_type == "add" else " "
+                parts.append(f"{prefix}L{line.new_line_number} | {line.content}")
 
         parts.append("```")
         parts.append("")
