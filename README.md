@@ -46,9 +46,11 @@ Use a repository-scoped token and omit `--public` for authenticated reads. Keep 
 
 ## Historical evaluation
 
-[Control flow and execution study](benchmarks/flow/README.md) · [Paired Groq benchmark](benchmarks/recall/README.md) · [Earlier study](benchmarks/README.md) · [Earlier measurements](benchmarks/RESULTS.md)
+[Isolated regression benchmark](benchmarks/regressions/README.md) · [Control flow and execution study](benchmarks/flow/README.md) · [Paired Groq benchmark](benchmarks/recall/README.md) · [Earlier study](benchmarks/README.md) · [Earlier measurements](benchmarks/RESULTS.md)
 
-Specialist reviews now trace Python branches and run bounded checks on boundary inputs. In the latest 111 unseen source changes the deterministic checks missed all 7 known defects and raised no false alerts on 104 comparison changes. They caught 3 of 4 unreachable-code issues in a separate targeted sample. The [study](benchmarks/flow/README.md) reports coverage, an earlier false alert and the limits of these results.
+On **170 previously unused Python changes**, running upstream tests in disposable Docker containers raised deterministic target recall from **0/12 to 2/12**, with zero false alerts on 158 comparison changes in both modes. Tests ran on both revisions for 125 changes. The hosted specialist checks traced objects and calls but added no detections on this sample. Native pytest execution is a [local, opt-in dry run](benchmarks/regressions/README.md#usage).
+
+The previous study traced Python branches and ran bounded checks on boundary inputs. In that study’s final 111 unseen source changes the deterministic checks missed all 7 known defects and raised no false alerts on 104 comparison changes. They caught 3 of 4 unreachable-code issues in a separate targeted sample. The [study](benchmarks/flow/README.md) reports coverage, an earlier false alert and the limits of these results.
 
 We reviewed **114 historical Python changes across six projects** using a compact Groq logic benchmark. One correction duplicated an earlier merge. On the 113 fresh changes, adding Python checks to the same verified model decisions raised target recall from **1/18 to 3/18**, with **3/95 controls flagged incorrectly** in both versions.
 
@@ -70,6 +72,7 @@ python -m scripts.benchmark --profile no-context
 python -m scripts.score_history --check
 python -m scripts.score_recall --check
 python -m scripts.score_flow --check
+python -m scripts.score_regressions --check
 ```
 
 The [offline benchmark](scripts/benchmark.py) generates 12 call/signature patterns under 10 different module and function names. It contains 60 breaking and 60 compatible cases, including keyword-only arguments, aliases, optional parameters and unrelated imports. The scorer checks the inline location and caller citation.

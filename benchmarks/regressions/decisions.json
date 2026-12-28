@@ -1,0 +1,1408 @@
+{
+  "reviewer": "365395081d2285418efb3c4f9b546eb9d8d16ac1ae14dbab869d5a07eeb3f2d2",
+  "manifest": "1aceca6106fd0ea86194e81c2917677a9b846d9d9124fc677ecd317597508bec",
+  "evidence": "afc60680b0d7257b1227c2d736293730764c4c4ebed104a670171f39b58816f3",
+  "labels": {
+    "b923dfcdf9ea32072d49ff9f1527d8826327aef4/flow/463": {
+      "verdict": "other",
+      "reason": "Both arms correctly identify the unreachable second return in the caret branch. Kept outside target recall."
+    },
+    "cac460f2da8a7f31e1f37973e50f11aefd218804/pytest/3639": {
+      "verdict": "target",
+      "reason": "Six CallbackIter tests fail in a fresh process and pass with the corrected lazy import."
+    },
+    "fa25b2866b6adfd689df451571e745498a55fbf1/pytest/111": {
+      "verdict": "target",
+      "reason": "The Rich console test expects separate newline and padding segments. Its original assertion passes after the repair."
+    }
+  },
+  "rows": {
+    "011d37aced80bd24b6744717132b0126aa537967": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "0358e494c8ce847b5ca2864fd796ae81a7b499de": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "03c8a66187da11501dadd63d23278da756536275": {
+      "paired": 31,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "0811fca1c435c1477ee1465578580b491cba6c73": {
+      "paired": 33,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "0e168ed07a7e52a912fa592e358cb73ed29f3dd8": {
+      "paired": 28,
+      "covered": 9,
+      "multiple": 9,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "0e7de71bd66b1a2c656ad367da2bfb71cb07b626": {
+      "paired": 12,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "117d549a45d8b935cefe8f5ebf6293a56f7c670c": {
+      "paired": 35,
+      "covered": 6,
+      "multiple": 6,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "1201d611724132280c9762a39b2930bcb2651a4a": {
+      "paired": 42,
+      "covered": 2,
+      "multiple": 2,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "122dcaeae1c46e4dc31abc8d052494dd54c6c1a7": {
+      "paired": 111,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "17c64d01c2d9837a3b60f67de664de4a2cde7918": {
+      "paired": 13,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "1a015dc6b5fd9300c1176980d03603c8888e8303": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "1e780d8dad0ffb17a9db68db77b92ea8e66497b9": {
+      "paired": 255,
+      "covered": 3,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "1f3663eb8cef765161c04e3bfa6da8c32cbaa6ce": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "1ff77d59a48d82361c7a9d8e87ca04fdb5afc95e": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "258791eb405a36b3b3ed2c180e88f4b08f865e2d": {
+      "paired": 509,
+      "covered": 3,
+      "multiple": 3,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "26850617f906601ee8f84b78ccc199d7043ffcb0": {
+      "paired": 12,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "27349578e607f3a61d6bffc46b7451fdbc3d94a3": {
+      "paired": 614,
+      "covered": 10,
+      "multiple": 10,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "2873144dc5646331e9466893424fd7b42334d25e": {
+      "paired": 7,
+      "covered": 7,
+      "multiple": 7,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "2a7e0207352b1942f298f1194c14f7bc03cb39f2": {
+      "paired": 106,
+      "covered": 3,
+      "multiple": 3,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "2a99446c34a8e5b2048ec5448fff32bf04601534": {
+      "paired": 53,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "2aeffb0448b06151c60b239f95a139d58dc458fd": {
+      "paired": 126,
+      "covered": 21,
+      "multiple": 21,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "2cbbee3154d9011cee873ae3a020cd17c669f6df": {
+      "paired": 36,
+      "covered": 14,
+      "multiple": 14,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "30c52e79b12dd768773ac95460236060ef7f92a2": {
+      "paired": 115,
+      "covered": 1,
+      "multiple": 1,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "387fb7d359a41299de7c4abe278309fb4b28b357": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "38d1a8c0df77a5a3540e32477d5f36d595a68a0f": {
+      "paired": 112,
+      "covered": 2,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "38d4ebe8376f9bada8c8432f0b53ec544bfaa30c": {
+      "paired": 35,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "3b008dca6f668195cc082054bd461a5906a64eb8": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "3b537edfa723505456541e6324494fc68b4f8233": {
+      "paired": 166,
+      "covered": 10,
+      "multiple": 10,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "3c800b067ced822850ec193ea425947c9e6509e7": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "3e4f3936e187cdc9625bc30d9d2b27ecd91d8e59": {
+      "paired": 8,
+      "covered": 2,
+      "multiple": 2,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "42e17a215bc8b0bb768937cb69ab8732bbddeebb": {
+      "paired": 2,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "4332c7e59aa68a10bbf4aac278d336fe29e67013": {
+      "paired": 553,
+      "covered": 7,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "43ebe21b5f55f0218a75074227020fb63dd45e4d": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "4453b32b15d0b21ddfd411be3cef5243147aaad6": {
+      "paired": 28,
+      "covered": 1,
+      "multiple": 1,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "475c5eaf5d0147c72283d2c72f808d770bbd58c4": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "4ae2be62f62863034cbaa11dfc1b397499c971d8": {
+      "paired": 42,
+      "covered": 2,
+      "multiple": 2,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "4bc0edd07fb3210dd382512d6485ef172fcbfb0a": {
+      "paired": 35,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "4e34957662d5f372dd21dc86c5b6acf1a82ba60b": {
+      "paired": 1,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "51921a4812b3304be9625ed004f024935a8036af": {
+      "paired": 120,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "58af52576ef95f4f7d90430448e31b375d44fc90": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "5aeba23f69d2ee4c394f5f7723546f03199f59b8": {
+      "paired": 2,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "5afa76f3ab85f87fc9c6719e3fe78261cf028e8d": {
+      "paired": 7,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "5be161892cf05ea210d927bd585409014169740d": {
+      "paired": 228,
+      "covered": 19,
+      "multiple": 16,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "5ca781f439e8d402ada7f51c31d21ba211f673b6": {
+      "paired": 39,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "5dac491208300fbff4093a25f9a8e13c4150ffe4": {
+      "paired": 1493,
+      "covered": 19,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "5ec85e6e34d95ee7d91d2eca7cbf96630f3cf3b8": {
+      "paired": 125,
+      "covered": 30,
+      "multiple": 6,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "6004bfd349a0707309be52fc4d418fc579dc91d4": {
+      "paired": 35,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "655170417a907987db7529bbc853e8460c19d8ab": {
+      "paired": 23,
+      "covered": 4,
+      "multiple": 4,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "667ba1f244b389b11fc3dd4a2799b3a53ed16982": {
+      "paired": 8,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "69dcb60546446c4a637d5d59754ef922c80dc991": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "6a70f80e8baf8954e32b836eeb8ecbb37f15d5ac": {
+      "paired": 65,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "6c56663fa6a6b43c7fc2be5445fa5c7ba7633fd6": {
+      "paired": 12,
+      "covered": 9,
+      "multiple": 8,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "6f5ced7db567f49075ff9d1ddc769beb17f538a5": {
+      "paired": 80,
+      "covered": 13,
+      "multiple": 13,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "77ae12cea3a4f883fd118274ac64a2c09046b568": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "785fa724dd68fdfb3d8fec77d1d59d5a7a458f84": {
+      "paired": 40,
+      "covered": 2,
+      "multiple": 2,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "78e904b5acee426236214e8c577b3078164a1f90": {
+      "paired": 61,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "7b5d8d38d9b5c0465041e9a79cf2efeaaed1f473": {
+      "paired": 2,
+      "covered": 1,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "7bc51c6ddeed0c644ed52ef23fdfaf10f24dc531": {
+      "paired": 62,
+      "covered": 62,
+      "multiple": 62,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "7fec1ebd7842ae5ed9f76f691bd2df7ee9044032": {
+      "paired": 1,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "818c9b3f1654a8f488c0c6fb828b45fdca0fade6": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "875283640987f413177fe9856d5c80b87f6f308f": {
+      "paired": 11,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "8b755dc607765759cfa1fb3c472d0a21faa5dd43": {
+      "paired": 409,
+      "covered": 17,
+      "multiple": 17,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "8c953ab8cabb147c6921b5d08d262078e22891ec": {
+      "paired": 167,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "906a38cb957e37ada2cb3574102b56a3dbc5e4e9": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "91625e0ab154fc0c3e39c85c631ab0fc640e1a86": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "93459eac061414e1f8ea03942cc0ce12d24b439b": {
+      "paired": 354,
+      "covered": 20,
+      "multiple": 20,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "95e6addbd82afd75f81cb5650f32f6d74af2f1f9": {
+      "paired": 55,
+      "covered": 7,
+      "multiple": 7,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "984526c02448110a8392dde3f5e26096dfd7c729": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "9d5b262149db393f2de2fb11fe3051440a1290b0": {
+      "paired": 144,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "9e88ed992c989bd0e4bfd92a1dd1cbe176407d98": {
+      "paired": 37,
+      "covered": 22,
+      "multiple": 22,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "a0017160daca14a34920ee628af0c1e3b724fc07": {
+      "paired": 17,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "a177fb525e3d558c68f955d5296e60189c2dc5f7": {
+      "paired": 26,
+      "covered": 25,
+      "multiple": 25,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "a8055937f3e3fdf2495e35fa7bdff6449e19375a": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "a9b6d161abe663a6e02b46788e3032727d55750f": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "ad9cc73fa3eeee2c7645cc4d757673c7533dfda7": {
+      "paired": 3,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "b44da4093dff9f4018e51c3b2ec5f8eb49a3ad22": {
+      "paired": 11,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "b4dbe7016be63809a87cff546b5ce93c61ab6f3d": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "b5317af9a7e99e6a86df98320e73be72d5adf0de": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "b923dfcdf9ea32072d49ff9f1527d8826327aef4": {
+      "paired": 40,
+      "covered": 23,
+      "multiple": 23,
+      "regressions": {},
+      "probes": {},
+      "findings": [
+        {
+          "reviewer": "flow",
+          "title": "Statement is unreachable",
+          "line": 463
+        }
+      ]
+    },
+    "bb99238e6f31917f177d5922ab8e62f33d1cc36f": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "bba729bf4539afc993a6410bdf8074b28707004a": {
+      "paired": 17,
+      "covered": 7,
+      "multiple": 7,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "c0780fbbba9655d36de09b872981ffd4a90eb120": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "c0fdf6abab38040947d6fe2e38c507401d5e2350": {
+      "paired": 153,
+      "covered": 2,
+      "multiple": 2,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "c47a5a76e4a2f84b11e1c2c81a437ffe36020778": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "c4cf06d205e443bdbc4fc66b6836a9bf13e5cf21": {
+      "paired": 84,
+      "covered": 22,
+      "multiple": 22,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "c4ee0d6b30a678e315ec302e9b63b87d2a0da487": {
+      "paired": 20,
+      "covered": 5,
+      "multiple": 5,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "c675e3a537ec0561f2835001694bc121e2ddd8ea": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "c72c50c715126a652728f7be83c57d330edbead5": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "cac460f2da8a7f31e1f37973e50f11aefd218804": {
+      "paired": 441,
+      "covered": 6,
+      "multiple": 0,
+      "regressions": {
+        "tests/test_more.py::CallbackIterTests::test_abort": 3639,
+        "tests/test_more.py::CallbackIterTests::test_basic": 3639,
+        "tests/test_more.py::CallbackIterTests::test_callback_kwd": 3639,
+        "tests/test_more.py::CallbackIterTests::test_exception": 3639,
+        "tests/test_more.py::CallbackIterTests::test_no_result": 3639,
+        "tests/test_more.py::CallbackIterTests::test_partial_consumption": 3639
+      },
+      "probes": {},
+      "findings": [
+        {
+          "reviewer": "pytest",
+          "title": "Reproducible upstream test regression",
+          "line": 3639
+        }
+      ]
+    },
+    "cd0a3a87d231033db06a3c222fe893025e398a86": {
+      "paired": 480,
+      "covered": 1,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "ce59c3b235957f88479e4cf59aa54c8a1456a675": {
+      "paired": 106,
+      "covered": 11,
+      "multiple": 10,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "cef391478d92e58b1cefc9ee37bcebb04c94fe7f": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "d10ab4cb1d1ca8090132f205017dfc90473c91cc": {
+      "paired": 41,
+      "covered": 1,
+      "multiple": 1,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "d5ba27df2e9789d8893b64255feada1c3001ce9f": {
+      "paired": 36,
+      "covered": 7,
+      "multiple": 7,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "db55f27cb7c313507e6d46add8c18e5d3f797b13": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "db5db6555764076f6c9c58f98940de77a738fa0d": {
+      "paired": 39,
+      "covered": 1,
+      "multiple": 1,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "dd02c1f57a68870e361a75425f1b04eed5fba400": {
+      "paired": 227,
+      "covered": 4,
+      "multiple": 4,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "ddfbe9f820a2379c440810820aab413900f0bf4b": {
+      "paired": 235,
+      "covered": 3,
+      "multiple": 3,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "e1f185aff1d1e22f0ccc562ef7186685593c99e8": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "e47abfcaa3a760e1c5f07bbe578a20159f9311f7": {
+      "paired": 512,
+      "covered": 85,
+      "multiple": 69,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "e73a85398640beb8354502741a9fccb122161f05": {
+      "paired": 103,
+      "covered": 2,
+      "multiple": 2,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "e81d0600da18b631e617948ff96809199302d7a4": {
+      "paired": 9,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "ea1129af988530ea48020ebda2dbce6371a053f4": {
+      "paired": 49,
+      "covered": 6,
+      "multiple": 6,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "ed1bd2d4706535c3b00f38aa28e104eb26744433": {
+      "paired": 616,
+      "covered": 18,
+      "multiple": 18,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "edd6642ee7ebcb4c66c686f6bb6b66735f577bc7": {
+      "paired": 116,
+      "covered": 5,
+      "multiple": 5,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "ef1f0d1cf8924580b6a6d7cc1f7bcc402e3a9034": {
+      "paired": 166,
+      "covered": 32,
+      "multiple": 32,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "f029601524ab56205990aa0a69621a89de04c43a": {
+      "paired": 33,
+      "covered": 1,
+      "multiple": 1,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "f072dc24bbfd6751176cf61e91ac59026ee1a017": {
+      "paired": 14,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "f0831e7cc4f0dd8eb67cbd3e23491e99827b0af4": {
+      "paired": 50,
+      "covered": 1,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "f0868ccebef331eca60ab1ebdaa2fefe6273b1e0": {
+      "paired": 71,
+      "covered": 11,
+      "multiple": 11,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "f3b90dbdc8ed04b66166343a3c18fd7aaeb2c272": {
+      "paired": 2,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "f55559acfe25e6edf57614a4650b9b7d47bd4879": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "f79f0288c89a419dc5b3bf414e9e66e6e23d969c": {
+      "paired": 3,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "f84d754af1ae86aaa9a891445d6ae5be36668a85": {
+      "paired": 11,
+      "covered": 10,
+      "multiple": 10,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "f90b1fd3584f7a7e9057ee74d65e1a24a36c6ad9": {
+      "paired": 13,
+      "covered": 12,
+      "multiple": 12,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "f9c4f30511b58c543bda7e4c04193fd480f68b24": {
+      "paired": 2,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "fa25b2866b6adfd689df451571e745498a55fbf1": {
+      "paired": 27,
+      "covered": 2,
+      "multiple": 2,
+      "regressions": {
+        "tests/test_padding.py::test_rich_console": 111
+      },
+      "probes": {},
+      "findings": [
+        {
+          "reviewer": "pytest",
+          "title": "Reproducible upstream test regression",
+          "line": 111
+        }
+      ]
+    },
+    "fc13d7c19e236273e8912b845378c8648d4516ad": {
+      "paired": 37,
+      "covered": 3,
+      "multiple": 3,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "fe3425b4040fc58e5a862868ec561d8f5a028bb9": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "ffe21c44d3f7de9c7a89870c8cf1fd7aa583a2ae": {
+      "paired": 164,
+      "covered": 158,
+      "multiple": 158,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "0f30183605ebb1cb43de1a6b8baad5dcd754f685": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "111bf6b15d2df077cc52caad7d21e33d6ebc9f4e": {
+      "paired": 7,
+      "covered": 3,
+      "multiple": 3,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "16c420da874501465030eb61d11012751910d4fc": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "1d055c4ee715307f42dbadfe9e311ea661d80b8a": {
+      "paired": 615,
+      "covered": 19,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "1e5fd784aaa6d61d649d8de46365fc9020e0a7f0": {
+      "paired": 89,
+      "covered": 1,
+      "multiple": 1,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "27a4bc1b6d1da25a38fe8e2c5fb27f22308e3260": {
+      "paired": 20,
+      "covered": 16,
+      "multiple": 16,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "296233cb68cd7182b3ac8645010ae59ac3da2067": {
+      "paired": 53,
+      "covered": 3,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "2c54cb26e6f93fd64b53fb5a358eac864b8ddcb2": {
+      "paired": 426,
+      "covered": 16,
+      "multiple": 16,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "33005e5abf19a5a1f0dd33441d73ff43fa906ca5": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "4d74eb46f507d231faa20f96c4285d36d38e021b": {
+      "paired": 94,
+      "covered": 17,
+      "multiple": 17,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "54aa44292e433a6f7829c383f0fb9cbf5c4f09b3": {
+      "paired": 47,
+      "covered": 2,
+      "multiple": 2,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "57d2e4813d9801f97034559e22428bac6f7c6c9b": {
+      "paired": 165,
+      "covered": 43,
+      "multiple": 43,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "5d001e5b85eb30621e654231cae43d25b3b3bf15": {
+      "paired": 339,
+      "covered": 3,
+      "multiple": 3,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "5e390028df46faccfb77ba78c081cd5efdb49eb3": {
+      "paired": 1,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "61f4521fbd8e335c2f39b847f3248219c490b8f2": {
+      "paired": 166,
+      "covered": 10,
+      "multiple": 10,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "62411c1618493f94b16901746c34e72ad415061e": {
+      "paired": 322,
+      "covered": 9,
+      "multiple": 5,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "62706fd4cb90ebeb9bf85685bad8ab1fa9d0c742": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "680b418fe26f8e7d235c6a4106396baca100f8f2": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "68e1b6386db241d49f7713dae4ba3b59c0d30ba6": {
+      "paired": 7,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "6d89dfa96779eeca96654c48a3d6106942cf1a6c": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "7057dc5fde9858aaed472f6d28c5d002af86256b": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "7c98e002886d62373409b108062fd53f10b4c80d": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "7f65ac270973d67faf56001fe9280c6279a94fd5": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "820f3673e292e2b5fcb0c9504fe79fea0ac5e2e7": {
+      "paired": 16,
+      "covered": 4,
+      "multiple": 3,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "82cafb4d5fdb47d504ffa7e8ec9b9646ee94d456": {
+      "paired": 89,
+      "covered": 21,
+      "multiple": 21,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "8705e2967ee610a36143e2379bf091d75a1ed9b7": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "94b478badf70b01ef02411b435278f9cf86e010e": {
+      "paired": 30,
+      "covered": 25,
+      "multiple": 24,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "967864f89791509f9eb36b22b4579d36b72a6df2": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "9692794b88e352643088c6661ad06d9be6d6061f": {
+      "paired": 49,
+      "covered": 2,
+      "multiple": 2,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "9c496df84e07a38892fad33f8fabf284a3e32bfd": {
+      "paired": 11,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "a2b4a959dcac51ea551953d44f9cbece45c506ee": {
+      "paired": 26,
+      "covered": 23,
+      "multiple": 23,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "a8a75320eb274ed27227b70a3d4d090c4674237d": {
+      "paired": 39,
+      "covered": 8,
+      "multiple": 8,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "abee978e04d526179cfb0561b7fe7bba0147ca8a": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "b11e428af7ee41cebb53bd0b37c58064d5e9df93": {
+      "paired": 38,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "ba11f0ac9156b0cce82a6b43f0544d14e0ba55e9": {
+      "paired": 5,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "bb4b37cfc76ba42707db59a90220bf724393d263": {
+      "paired": 105,
+      "covered": 17,
+      "multiple": 17,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "bcf6f33f21e09dc97398a118b31fd6618615e9fe": {
+      "paired": 28,
+      "covered": 3,
+      "multiple": 3,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "c115317598a022b1ee999c7f0cbe888ab9b25a4e": {
+      "paired": 6,
+      "covered": 2,
+      "multiple": 2,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "cecce62d26ba96c535201eb713012b235cbd4417": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "cedf39c8b1c908e1f6e8c5122eaf77e27e4fe663": {
+      "paired": 535,
+      "covered": 2,
+      "multiple": 2,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "d456411316cca0ea7bf709feee013f5a816d9de6": {
+      "paired": 65,
+      "covered": 65,
+      "multiple": 65,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "db659cdbb8166c2a780947082fe5c80467db4030": {
+      "paired": 510,
+      "covered": 4,
+      "multiple": 4,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "dff665e33c8184d4129e44974ded279a13f7154e": {
+      "paired": 30,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "e41ebfade2f56c814ab4d78d6d07f3be00aa09f5": {
+      "paired": 1,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "f2d58f3236928a0756026006ef9e24b5d76f681f": {
+      "paired": 507,
+      "covered": 8,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "fa2250cd240d1b1b4e5904d0eb37c1c31b79d8af": {
+      "paired": 28,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "fb5b2621f371bf4fd6e6ff59630fb699f2bb0659": {
+      "paired": 0,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "fb80e0f8a84f059dad7d88c3f909cdb957d9478f": {
+      "paired": 253,
+      "covered": 20,
+      "multiple": 20,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "fd503adb7d1da7aa600230ffd7340ae2f23b0cd2": {
+      "paired": 82,
+      "covered": 6,
+      "multiple": 6,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    },
+    "fe1117475db3a0a9153165ea2a7d058726c95fbf": {
+      "paired": 138,
+      "covered": 0,
+      "multiple": 0,
+      "regressions": {},
+      "probes": {},
+      "findings": []
+    }
+  }
+}

@@ -11,3 +11,7 @@ prep
 review_pr*_results.json
 scripts/flow_oracle.py
 scripts/check_oracle.py
+scripts/regression_worker.py
+scripts/isolated_tests.py
+scripts/regression.Dockerfile
+scripts/score_regressions.py

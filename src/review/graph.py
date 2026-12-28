@@ -23,6 +23,7 @@ from src.review.nodes import (
     query_rag,
     review_chunks,
 )
+from src.review.regressions import review_regressions
 from src.review.specialists import FOCUS, analyze, signatures, verify
 from src.review.state import ReviewState
 
@@ -62,6 +63,7 @@ def build_review_graph() -> StateGraph:
     for focus in FOCUS:
         builder.add_node(focus, partial(analyze, focus=focus))
     builder.add_node("verify", verify)
+    builder.add_node("regressions", review_regressions)
     builder.add_node("contracts", lambda s: {"findings": signatures(s)})
 
     def route(state):
@@ -74,7 +76,8 @@ def build_review_graph() -> StateGraph:
 
     builder.add_conditional_edges("load_feedback", route, [*FOCUS, "contracts", "review_chunks"])
     builder.add_edge(list(FOCUS), "verify")
-    builder.add_edge("verify", "aggregate_findings")
+    builder.add_edge("verify", "regressions")
+    builder.add_edge("regressions", "aggregate_findings")
     builder.add_edge("contracts", "aggregate_findings")
     builder.add_edge("review_chunks", "aggregate_findings")
     builder.add_edge("aggregate_findings", "generate_summary")

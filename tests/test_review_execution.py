@@ -161,3 +161,27 @@ async def test_specialist_graph_catches_boundary_when_model_is_silent(pipeline, 
     assert finding["line"] == 2 and "ZeroDivisionError" in finding["body"]
     client.post_review.assert_not_called()
     client.post_issue_comment.assert_not_called()
+
+
+async def test_object_regression_in_specialist_dry_run(pipeline, monkeypatch):
+    _, client, llm = pipeline
+    monkeypatch.setenv("REVIEW_PROFILE","specialists")
+    monkeypatch.setenv("MIN_CONFIDENCE","0.8")
+    before = "class Box:\n    def value(self, n): return n + 1"
+    after = before.replace("+ 1", "+ 2")
+    tests = "from demo import Box\ndef test_box():\n    assert Box().value(2) == 3"
+    patch = "@@ -1,2 +1,2 @@\n class Box:\n-    def value(self, n): return n + 1\n+    def value(self, n): return n + 2"
+    client.get_pr_diff.return_value=[
+        FileChange("demo.py","modified",1,1,2,patch),
+        FileChange("test_demo.py","added",3,0,3,"@@ -0,0 +1,3 @@\n+"+tests.replace("\n","\n+")),
+    ]
+    client.get_file_content.side_effect=lambda repo,path,ref: after if path=="demo.py" else tests
+    llm.side_effect=None
+    llm.return_value=json.dumps({"findings":[]})
+    result=await _run_review(review_graph,{"repo":"owner/demo","pr_number":1},True,True)
+    assert not result.get("errors")
+    (finding,)=result["findings"]
+    assert finding["reviewer"]=="regression" and finding["line"]==2
+    assert "Box.value" in finding["body"]
+    client.post_review.assert_not_called()
+    client.post_issue_comment.assert_not_called()
