@@ -13,6 +13,7 @@ import httpx
 
 from scripts.cloud_suite import GENERATED, alerts, analyze, changes
 from scripts.isolated_tests import SAFE_PATH, compare, files_at, isolated
+from scripts.property_suite import TEST, evaluate
 from scripts.replay_history import git
 from src.execution_bridge import ENDPOINT, REPO, SERVICE, Anchor, Receipt, audience
 from src.review.generated import is_test
@@ -20,7 +21,7 @@ from src.review.generated import is_test
 
 def fetch(directory, repo, revisions):
     """Only the two pinned public repositories. Never check out a PR or invoke its scripts."""
-    if repo not in (REPO, "pytoolz/toolz") or not all(
+    if repo not in (REPO, "pytoolz/toolz", "more-itertools/more-itertools") or not all(
         re.fullmatch(r"[0-9a-f]{40}", r) for r in revisions
     ):
         raise ValueError("Unexpected public source")
@@ -68,6 +69,15 @@ def summary(receipt, path, report):
     receipt.generated += len(report["probes"])
     receipt.paired += sum(report[s]["paired"] for s in ("original", "linked", "generated"))
     signals = list(alerts(report))
+    evidence = report.get("properties", {})
+    checked = len(evidence.get("checks", []))
+    receipt.property_plans += len(evidence.get("plans", []))
+    receipt.checked_properties += checked
+    seen = {a["line"] for a in signals}
+    for item in evidence.get("confirmed", []):
+        if item["line"] not in seen:
+            signals.append(dict(line=item["line"], kind=item["rule"], basis=item["basis"]))
+            seen.add(item["line"])
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as output:
         print(f"### {path}", file=output)
         print(
@@ -75,12 +85,22 @@ def summary(receipt, path, report):
             f"and generated {len(report['probes'])} tests.",
             file=output,
         )
+        if evidence.get("plans"):
+            print(f"Property variants reaching edited lines {checked}.", file=output)
+            for item in evidence["confirmed"]:
+                print(
+                    f"- Reproduced {item['rule']} ({item['basis']}) in "
+                    f"test_law_{item['index']}_{item['sample']}.",
+                    file=output,
+                )
         for signal in signals:
             print(f"- Repeated failure on line {signal['line']} ({signal['kind']})", file=output)
             if len(receipt.findings) < 10:
                 receipt.findings.append(Anchor(file=path, **signal))
         if not signals:
-            if not any(report[s]["paired"] for s in ("original", "linked", "generated")):
+            if not checked and not any(
+                report[s]["paired"] for s in ("original", "linked", "generated")
+            ):
                 print("No comparable tests. This module was not verified.", file=output)
             else:
                 print("No repeated failure on a changed line.", file=output)
@@ -130,6 +150,35 @@ def smoke(directory, run_id):
             file=output,
         )
     summary(receipt, path, report)
+    # A new method has no successful parent call. Check an independent state model.
+    workspace = directory / "cursor"
+    workspace.mkdir()
+    cursor = "b63055332f8af7c907c83e12c3eabf5e189faf47"
+    repair = "080fb1397fc06cb6e0f84a769ef5adec8d47c869"
+    fetch(workspace, "more-itertools/more-itertools", [cursor, repair])
+    path = "more_itertools/more.py"
+    checks = evaluate(workspace, "more_itertools", cursor + "^1", cursor, path, export=target)
+    if not any(c["rule"] == "cursor" and c["basis"] == "new" for c in checks["confirmed"]):
+        raise RuntimeError("Missing new API counterexample")
+    fixed = files_at(workspace, repair, "more_itertools", [])
+    fixed[TEST] = target.read_text(encoding="utf8")
+    rows = isolated(fixed, [TEST], path, set())
+    if not rows or any(row[0] != "passed" for row in rows.values()):
+        raise RuntimeError("State model disagreed with the upstream repair")
+    from scripts.cloud_suite import empty
+
+    summary(
+        receipt,
+        path,
+        dict(
+            properties=checks,
+            original=empty(),
+            linked=empty(),
+            generated=empty(),
+            probes={},
+            additional=[],
+        ),
+    )
     receipt.findings.clear()
     return receipt
 
@@ -169,7 +218,7 @@ def review_pr(directory, event, run_id):
         "diff",
         "--no-ext-diff",
         "--no-textconv",
-        "--diff-filter=M",
+        "--diff-filter=AM",
         "--name-only",
         parent,
         head,
@@ -192,6 +241,11 @@ def review_pr(directory, event, run_id):
             retry_project_suites(directory, package, parent, head, path, report, deadline)
         except (ValueError, UnicodeError, RecursionError):
             continue
+        if time.monotonic() < deadline:
+            try:
+                report["properties"] = evaluate(directory, package, parent, head, path)
+            except (ValueError, UnicodeError, RecursionError):
+                pass
         summary(receipt, path, report)
     return receipt
 

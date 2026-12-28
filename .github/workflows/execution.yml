@@ -13,6 +13,8 @@ on:
       - src/execution_bridge.py
       - src/review/generated.py
       - scripts/cloud*.py
+      - scripts/property*.py
+      - src/review/properties.py
       - scripts/regression_worker.py
       - scripts/regression.Dockerfile
       - scripts/isolated_tests.py

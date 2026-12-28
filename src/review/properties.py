@@ -162,6 +162,46 @@ def function_rules(node):
                 yield "iteration", [seed]
 
 
+def iterator_contract(source, name):
+    """Only treat an iterator as valid when the first input has an affirmative contract."""
+    tree = parse(source)
+    if not tree:
+        return False
+    matches = [n for n in tree.body if isinstance(n, FUNCTION) and n.name == name]
+    if len(matches) != 1:
+        return False
+    node = matches[0]
+    args = node.args.posonlyargs + node.args.args
+    if not args:
+        return False
+    doc = (ast.get_docstring(node) or "").lower()
+    if re.search(
+        r"sliceable|subscriptable|indexable|re-?iterable|reversible|"
+        r"non[- ]?iterator|needs? (?:a )?sequence|must (?:have|support) .{0,12}len",
+        doc,
+    ):
+        return False
+    param = args[0].arg.lower()
+    if args[0].annotation:
+        hint = ast.get_source_segment(source, args[0].annotation) or ""
+        if re.search(r"\b(Sequence|List|Tuple|list|tuple)\b", hint):
+            return False
+        if re.search(r"\b(Iterable|Iterator)\b", hint):
+            return True
+    clean = re.sub(r"[*\x60]", "", doc.split(">>>", 1)[0])
+    if param in ("iterable", "iterator") and re.search(r"\b(iterable|iterator)\b", clean):
+        return True
+    key = re.escape(param)
+    return bool(
+        re.search(
+            rf"\b{key}\s+(?:is\s+(?:an?\s+)?)?(?:iterable|iterator)\b|"
+            rf"\b(?:iterable|iterator)\s+{key}\b|"
+            rf"\b{key}\s*[:(]\s*(?:an?\s+)?(?:iterable|iterator)\b",
+            clean,
+        )
+    )
+
+
 def plans(before, after, added):
     """Exclude ambiguous declarations and preserve a parent requirement for existing APIs."""
     tree = parse(after)

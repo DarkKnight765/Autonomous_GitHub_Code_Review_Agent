@@ -29,7 +29,44 @@ class Anchor(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     file: str = Field(pattern=r"^[A-Za-z_][A-Za-z0-9_/]*\.py$", max_length=220)
     line: int = Field(ge=1, le=1000000)
-    kind: Literal["original", "linked", "field", "iterator", "empty", "zero", "singleton"]
+    kind: Literal[
+        "original",
+        "linked",
+        "field",
+        "iterator",
+        "empty",
+        "zero",
+        "singleton",
+        "width",
+        "cursor",
+        "queue",
+        "stack",
+        "mapping",
+        "strict_zip",
+        "ordering",
+        "search",
+        "chunks",
+        "distinct",
+        "iteration",
+        "examples",
+    ]
+    basis: Literal["paired", "new", "extended"] = "paired"
+
+
+CONTRACTS = {
+    "width": "Splitting mixed-width text must preserve both display widths at every valid cut.",
+    "cursor": "Relative seek must use the current cursor after an absolute seek and read.",
+    "queue": "Dequeuing after mixed writes and reads must preserve FIFO order and queue size.",
+    "stack": "Popping after mixed pushes and pops must preserve LIFO order and stack size.",
+    "mapping": "Key updates and deletions must preserve other entries and the expected size.",
+    "strict_zip": "Strict zip must reject unequal lengths even when the longer input comes first.",
+    "ordering": "Sorting a small integer list must preserve all items in ascending order.",
+    "search": "Search must return the index of each item in a sorted list of distinct integers.",
+    "chunks": "Chunks must preserve input order and retain the final partial chunk.",
+    "distinct": "Deduplication must preserve the first occurrence of each value.",
+    "iteration": "The documented iterable example must also work with a one-shot iterator.",
+    "examples": "The output differs from an example. Check both the docstring and implementation.",
+}
 
 
 class Receipt(BaseModel):
@@ -42,6 +79,8 @@ class Receipt(BaseModel):
     paired: int = Field(ge=0, le=100000)
     generated: int = Field(ge=0, le=120)
     findings: list[Anchor] = Field(max_length=10)
+    property_plans: int = Field(default=0, ge=0, le=60)
+    checked_properties: int = Field(default=0, ge=0, le=1200)
 
     def key(self):
         return f"{self.pr}/{self.base}/{self.head}" if self.pr else "smoke"
@@ -119,7 +158,17 @@ def attach(app):
         return {
             "worker": "github-actions",
             "last_self_test": {
-                k: row[k] for k in ("run", "head", "paired", "generated", "tested") if k in row
+                k: row[k]
+                for k in (
+                    "run",
+                    "head",
+                    "paired",
+                    "generated",
+                    "tested",
+                    "property_plans",
+                    "checked_properties",
+                )
+                if k in row
             },
         }
 
@@ -148,22 +197,37 @@ def incorporate(state, receipt):
     results = []
     for anchor in receipt.findings:
         line = lines.get((anchor.file, anchor.line))
-        if not line or not receipt.paired:
+        if not line:
             continue
-        rule = {
-            "field": "renamed record fields",
-            "iterator": "a one-shot iterator",
-            "zero": "zero",
-            "empty": "empty input",
-            "singleton": "a single element",
-            "original": "a repository test",
-            "linked": "a test in a dependent module",
-        }[anchor.kind]
         link = f"https://github.com/{REPO}/actions/runs/{receipt.run}"
-        body = (
-            f"The check with {rule} passed on the merge base and failed on the PR head twice. "
-            f"It executed this changed line. Inspect the [worker run]({link}) to reproduce."
-        )
+        if anchor.kind in CONTRACTS:
+            if not receipt.checked_properties or not receipt.property_plans:
+                continue
+            scope = {
+                "new": "The API is new. A control example passed on the PR head.",
+                "extended": "The newly documented option passed its example on the PR head.",
+                "paired": "The same property passed on the merge base.",
+            }[anchor.basis]
+            body = (
+                f"{CONTRACTS[anchor.kind]} {scope} The property failed twice after "
+                f"reaching this edited line. Inspect the [worker run]({link})."
+            )
+        else:
+            if not receipt.paired or anchor.basis != "paired":
+                continue
+            rule = {
+                "field": "renamed record fields",
+                "iterator": "a one-shot iterator",
+                "zero": "zero",
+                "empty": "empty input",
+                "singleton": "a single element",
+                "original": "a repository test",
+                "linked": "a test in a dependent module",
+            }[anchor.kind]
+            body = (
+                f"The check with {rule} passed on the merge base and failed on the PR head twice. "
+                f"It executed this changed line. Inspect the [worker run]({link}) to reproduce."
+            )
         results.append(
             dict(
                 file=anchor.file,
@@ -171,17 +235,31 @@ def incorporate(state, receipt):
                 position=line["diff_position"],
                 source_line=line["content"].strip(),
                 category="bug",
-                severity="medium",
+                severity="low" if anchor.kind == "examples" else "medium",
                 reviewer="execution",
                 confidence=0.93,
-                title="Reproducible test regression",
+                title="Documented example mismatch"
+                if anchor.kind == "examples"
+                else "Reproducible contract violation"
+                if anchor.kind in CONTRACTS
+                else "Reproducible test regression",
                 body=body,
                 evidence=body,
             )
         )
     return dict(
         findings=_append_checks(state.get("findings", []), results),
-        execution={k: getattr(receipt, k) for k in ("run", "tested", "paired", "generated")},
+        execution={
+            k: getattr(receipt, k)
+            for k in (
+                "run",
+                "tested",
+                "paired",
+                "generated",
+                "property_plans",
+                "checked_properties",
+            )
+        },
     )
 
 

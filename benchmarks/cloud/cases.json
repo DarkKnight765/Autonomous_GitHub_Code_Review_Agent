@@ -3246,7 +3246,7 @@
     ],
     "fix": "395bdfc00db80a36b36662a3bddf1f453289adf6",
     "patch": "7bc82046a1bf601ac5e0859b371b096c39aa413de1cae5e9bc84e1d7e2dfb6f6",
-    "contract": "Broadcasting a scalar with an infinite and a finite iterable must stop at the shortest iterable.",
+    "contract": "Strict zip broadcasting must reject unequal lengths even when the longer iterable comes first.",
     "reference": "tests/test_more.py",
     "cohort": "frozen"
   }

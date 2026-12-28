@@ -1,5 +1,7 @@
 # Historical review benchmark
 
+[Stateful tests and new API validation](properties/README.md) compare the old and new deterministic checks on 117 library edits and 53 algorithm-repository edits, with a separate 107-change applicability sample.
+
 [The cloud execution study](cloud/README.md) measures generated tests and cross-file test selection on 172 development changes and 111 further changes selected after the detector was frozen. It separates coverage from defect recall and includes a GitHub Actions replay.
 
 [The isolated regression study](regressions/README.md) compares the previous deterministic reviewer, the hosted object and caller checks, and optional local pytest execution on 170 new changes.

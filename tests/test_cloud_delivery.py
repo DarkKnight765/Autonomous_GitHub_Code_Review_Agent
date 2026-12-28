@@ -42,6 +42,7 @@ def test_worker_tracks_current_open_pr_and_uses_its_merge_base(monkeypatch, tmp_
         return {"additional": [], "linked": {"paired": 0}}
 
     monkeypatch.setattr(worker, "analyze", analyze)
+    monkeypatch.setattr(worker, "evaluate", lambda *a: {})
     monkeypatch.setattr(worker, "summary", lambda receipt, path, report: None)
     receipt = worker.review_pr(tmp_path, event, 125)
     assert receipt.key() == f"7/{base}/{head}"

@@ -9,7 +9,7 @@ from pathlib import Path
 from scripts.cloud_suite import changes
 from scripts.isolated_tests import files_at, isolated
 from src.review.generated import module
-from src.review.properties import plans
+from src.review.properties import iterator_contract, plans
 
 TEST = "test_agcra_contract_cases.py"
 TEMPLATE = Path(__file__).with_name("property_runtime.py")
@@ -104,6 +104,16 @@ def evaluate(repo, package, base, head, path, *, export=None):
         return isolated(files, [TEST], path, lines)
 
     result = assess(rules, old, new, added, run)
+    # A mention in a cross-reference cannot establish support for a one-shot input.
+    rejected = [
+        item
+        for item in result["confirmed"]
+        if item["rule"] == "iteration"
+        and not iterator_contract(new[path], rules[item["index"]]["symbol"])
+    ]
+    if rejected:
+        result["withheld"] = rejected
+        result["confirmed"] = [item for item in result["confirmed"] if item not in rejected]
     result["source"] = sha256(body.encode()).hexdigest()
     result["plans"] = [{k: plan[k] for k in ("symbol", "rule", "basis")} for plan in rules]
     return result

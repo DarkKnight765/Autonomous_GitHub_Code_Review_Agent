@@ -18,3 +18,6 @@ scripts/score_regressions.py
 scripts/cloud_suite.py
 scripts/cloud_worker.py
 scripts/score_cloud.py
+scripts/property_suite.py
+scripts/property_runtime.py
+scripts/score_properties.py

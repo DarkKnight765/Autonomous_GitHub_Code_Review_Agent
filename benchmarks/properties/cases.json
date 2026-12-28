@@ -1,0 +1,2550 @@
+[
+  {
+    "repo": "tkem/cachetools",
+    "sha": "6c829a41d5e0b78f40bcc77ef35f17ad443cc75a",
+    "path": "cachetools/rrcache.py",
+    "package": "cachetools",
+    "patch": "f48450b737f2fc24e57326459250eb5a5db024cd2a4ca1e3520dcf2907fbe552",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "sha": "9a6cb65aae884cff1b1287d5288ff43c751a6f32",
+    "path": "cachetools/func.py",
+    "package": "cachetools",
+    "patch": "a6427732cb23a513a8ad45e11285e75f70683b8cd15f395740c45236a696daa6",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "sha": "9b7fe6ca659382158897723205882f0b4126241e",
+    "path": "src/cachetools/_cached.py",
+    "package": "cachetools",
+    "patch": "bfaa220e6df6199c686745f0a7522b41e8e7ed20f7e7c51705360eedbd8c8eb4",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "sha": "e016abd740cb908977cb7b7dc91c342d2289dfe8",
+    "path": "cachetools/fifo.py",
+    "package": "cachetools",
+    "patch": "1156065015126c04a649dec7d9c7f3e536cfea8767cebe4c0df7dce9a978f25f",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "sha": "7a7c836a200325320676fd7640c02e789764cd41",
+    "path": "cachetools/cache.py",
+    "package": "cachetools",
+    "patch": "13b51bc3093b6f9209ceeab76a55495f4d353dc80a56d24c32ecde8f43da138b",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "sha": "4953b0be1f852c607d95e5725327d2dce9f6337e",
+    "path": "cachetools.py",
+    "package": "cachetools",
+    "patch": "65826fb7365685bef0aab04b3635d4ae1e284ba2fea2c8f2f89e2f48fcd16dbf",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "sha": "668fdb331d1169c0e37bda699b3f0fbb9bbadc79",
+    "path": "cachetools/lfu.py",
+    "package": "cachetools",
+    "patch": "63f141f64b7e7ddccfa9070bf8f18f7f319800789c192267df548152ed8f6192",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "sha": "e626ad022e89811dbeb33720a011a53840562e18",
+    "path": "cachetools/decorators.py",
+    "package": "cachetools",
+    "patch": "b1580daf391247cf6529230495ef2dc7522edb3627e4fd1e0cb3227775781956",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "sha": "fad89ed62e58f5d543d92b4d96f86b309d9e12ec",
+    "path": "cachetools.py",
+    "package": "cachetools",
+    "patch": "c221a240045542221cc49425c15331b05f01988d6dc8f1aff96cb13496e15794",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "sha": "b210c14c7fb336205625be8d29ece52c2fba6abe",
+    "path": "cachetools.py",
+    "package": "cachetools",
+    "patch": "9599912b777dc49a3187f0c1f4e6e5293aecd4e048ec5c062e4d7f96e3e9a122",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "python-semver/python-semver",
+    "sha": "3dfd54f8a05058259614eb5f07f445f984f11acd",
+    "path": "semver.py",
+    "package": "semver",
+    "patch": "e2b068c5089a0dcfd178a3a37b9d23ba8e5e7c6ac7bb074a88ad90d76359a2be",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "python-semver/python-semver",
+    "sha": "e5f2c0fb238d788eee7383b683f4df4e33f72b23",
+    "path": "src/semver/version.py",
+    "package": "semver",
+    "patch": "d94e7a4a7f31c3e5a137db8bbde167c6f5c766b0ab5e140f00d9d900482eedf5",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "python-semver/python-semver",
+    "sha": "06975846ce8925abf5f4af42d0ffb92184fa5266",
+    "path": "semver.py",
+    "package": "semver",
+    "patch": "ca95fa63dbedc3bd42366a1a397870f327b21d763a78ce2699b94cced6272ad4",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "python-semver/python-semver",
+    "sha": "7993a98cd1caf7223588ca628c4d6338a7c38405",
+    "path": "semver.py",
+    "package": "semver",
+    "patch": "e907f784431a10638c5f112d207e0e09be453d5bd19bd5773a0fe72f78ed1061",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "python-semver/python-semver",
+    "sha": "5d0dfafaa8ba27f5450621f66ec98aac9848bc8e",
+    "path": "semver.py",
+    "package": "semver",
+    "patch": "e622a0b4b292e04bc30531ecb8ae09a5635dfe8ec2693c5a3e89fafc815f34e3",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "python-semver/python-semver",
+    "sha": "373af82cebee874709662257df6831977d2b9cae",
+    "path": "semver.py",
+    "package": "semver",
+    "patch": "dcacac9748944f0f45b7e3177eda439c3aacb8fc464a6eb44f40ff594b65a7c8",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "python-semver/python-semver",
+    "sha": "61cfbac9d90789425611401b49e505ed000a26eb",
+    "path": "semver.py",
+    "package": "semver",
+    "patch": "3caff18296155b480fe8904bac1a2ff7c297fa892b8eeaccf200feda275b23a3",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "rbarrois/python-semanticversion",
+    "sha": "fcda834a18405bee937198daf154a94a3993cbcc",
+    "path": "src/semantic_version/base.py",
+    "package": "semantic_version",
+    "patch": "4e64f2973d49baa4e042ff4d122612e4202235d75c7a9286a43dc516d3d081dc",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "rbarrois/python-semanticversion",
+    "sha": "407d8b94706ff7758749c1825ddc5029a995114c",
+    "path": "semantic_version/base.py",
+    "package": "semantic_version",
+    "patch": "4bc4a0c229a360da90f177df82d06cb41aac1b869a12966a423fcb441669ebfe",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "rbarrois/python-semanticversion",
+    "sha": "4691a44b37b94f36fd8e9027137065e076c3c35c",
+    "path": "src/semantic_version/base.py",
+    "package": "semantic_version",
+    "patch": "3b54b852fc0d43070ee6df97a149242b963f41b3d150e527d0ed5a4b72d68b48",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "rbarrois/python-semanticversion",
+    "sha": "870060605e3955114766a979de1afadbea4dc603",
+    "path": "semantic_version/base.py",
+    "package": "semantic_version",
+    "patch": "41f94c80b0803d87ea480a0772df1fc7dcb91db9cb306184be84322912793303",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "rbarrois/python-semanticversion",
+    "sha": "a42ddd7467425ab76a0ebecd85ed1d6f7aa5ec7e",
+    "path": "src/semantic_version/base.py",
+    "package": "semantic_version",
+    "patch": "be33d14ce4fc0a347f8f7c726dbebaef37d5b4db07917b2ff7f14deaee1a0d52",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "rbarrois/python-semanticversion",
+    "sha": "e1ea37642d0fd9bffb865da4122706e7349afec1",
+    "path": "semantic_version/base.py",
+    "package": "semantic_version",
+    "patch": "7f51a82808801f1374eb5ba48cfb31d14e828f556aa3dba770fb9323a70c3a82",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "rbarrois/python-semanticversion",
+    "sha": "91c9a669be54373df350f5677fd172642d154e8e",
+    "path": "src/semantic_version/base.py",
+    "package": "semantic_version",
+    "patch": "c6bfa9d4e77a862f45d9da7e5e64ea7743e9471a69b799326452d2fa549c7e33",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "rbarrois/python-semanticversion",
+    "sha": "caa1c01858be241bf2a726c780c2f7e8174ecff2",
+    "path": "src/semantic_version/base.py",
+    "package": "semantic_version",
+    "patch": "680afe97c151528affa10e2f2b858382114ee4daa129b3860015e0c84ebd397f",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "rbarrois/python-semanticversion",
+    "sha": "7688b54c4a6005a75301a2e6a477f402311a6a2d",
+    "path": "semantic_version/base.py",
+    "package": "semantic_version",
+    "patch": "937dbcf104e877c57fc6bacb3e9e98a05db13bd2c9034cefcac28db9ecdb2bee",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "rbarrois/python-semanticversion",
+    "sha": "a9dae494c1de1271bf75b8aacb2a52b4bcaa5a67",
+    "path": "src/semantic_version/base.py",
+    "package": "semantic_version",
+    "patch": "988cc348dd3fee24fda11cb7154a51f21fc3767f6e665dfb8b315d0beb7c724a",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "b28b47766290bba58549c54ec9e989ad80a9c16c",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "256199b1e47b9076fe9050bf0254b85a792966a98ad545604d26aee665cd68cf",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "51e201a6699da1191987c63874031e52aa631d5c",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "b010a7c5b0cd044a651f9bb086a58b13dbaac8b404add01b636158ee6c02bf02",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "48fd2a38f7436d092044ca2577484b3deb4ab205",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "37b4ebfdbc7b9c3aa4c6d11d7827e2976a763af789eb3df8bbd3ecb0085ec029",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "dccb7e97e556a7a57481eeec552db20f8787546a",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "a91950282589005325cde484b4db4ce15053e253fad616eb585382319e8a47cf",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "1adde8f0eeb703ea61d5af2b4a9b65deefb6b9a4",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "c2e85cab0e69385a9af76b286da9a83f8ea71460b2c1b733a09e37b54650729d",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "60d23f8b7f198aabb665f4d47161a7c26b1bdcfb",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "81a04f6656f696ad2e3f0ad999dcaae00bdbacfc14bb835fc4ea69f0deba56c4",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "52b49d4a1f4d0a0752caf5beac21516d0a066262",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "5cec0a4d27aa668fb661ee514373431c9f87cf6600cdbc74a1f8f52b0c2d6284",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "6b58ea73265ddcbb86020844d1b8bd3aae436f4c",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "4c8548b07553ca0f07d28047aa0bc998d497f9acecd310ce0b89f8d8a729df76",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "ba7ef9425f6983deaf0aedb616e8cdf0ece2f517",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "9640a65566d286c25fad6370b037fbb4b5bfa1eaedff17e47fed9ea3e37a35e7",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "304ae8b4ca8f9216a6d133c91316bf2f4ebd36ef",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "4a73c9b883ca1b624dcc71de91b57d6400eba5c5972c3687a7c8366d56d36a88",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "06eebf4dd66e15c63c680c26fa35d7737482c50f",
+    "path": "toolz/functoolz.py",
+    "package": "toolz",
+    "patch": "351a39b26d78043295720228cb1a3439ced3b9fbefa582d485d498631862ccf7",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "c696ac6f3c2962b370fe8dda78c64cf2564e1457",
+    "path": "toolz/dicttoolz.py",
+    "package": "toolz",
+    "patch": "74a3f046f3eec72259cc57eaea80c99f3f609e70e7dab3e35b068098402ff0b2",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "89665afc3f92cc67c6ea2da337729c31e1145d37",
+    "path": "toolz/functoolz.py",
+    "package": "toolz",
+    "patch": "2a29e4b346e826efb56c966f2d7a2379a262c720f09a8da375a888778552a637",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "0307f216afaf95675e589070c08a6229a2ccdae7",
+    "path": "toolz/itertoolz.py",
+    "package": "toolz",
+    "patch": "3169e81440e3dcf87fe5d7f9956c088135303add79e4725e19d88917c2c3a199",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "5b222b35f1875048c0940fa27733e216c64a2e34",
+    "path": "toolz/functoolz.py",
+    "package": "toolz",
+    "patch": "508a87048546f7d7e278ea38ffec0410fc8c6fd4a706a547a97e9a2928683152",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "8a48ebe3854e94e0ecbd1b2135cdf89b3b19055b",
+    "path": "toolz/functoolz/core.py",
+    "package": "toolz",
+    "patch": "93384d8d6c3867d676b1fceb511f450dc7cede5d0ae39ebdf951b2a5a00fa37b",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "1b538f84afa3d2b2615dac8c10287e8110d96030",
+    "path": "toolz/itertoolz/core.py",
+    "package": "toolz",
+    "patch": "f517377b6fe1c68ae05a41fe933ac08cf40df5bcf400a4f4d48a3210dca67b81",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "33f67d09b7788c0b261d3ec92d5d313662a1cc8c",
+    "path": "toolz/curried.py",
+    "package": "toolz",
+    "patch": "f312f039716765bd496020d5d8a773fbc356f602666f570d9227a7d82043c091",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "20e21a443daa93a705c87d10d8d1fb5cd59ae892",
+    "path": "toolz/itertoolz/core.py",
+    "package": "toolz",
+    "patch": "3088abe2a3f3c21c7583fd93c7062c1fa17b1b21184481df9842d71d0a280ae6",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "7ea44464c80e58804ab8830e245b69e87328db9c",
+    "path": "toolz/itertoolz/core.py",
+    "package": "toolz",
+    "patch": "178f64831d08598c00c0510264860c2137e4b6e7d375dc16da6d8c0ec3984091",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "8ec9395945d20fed310a6a00fe2c421b23c06cf1",
+    "path": "boltons/iterutils.py",
+    "package": "boltons",
+    "patch": "5eb9115ba043c860f78b393e3f2fb675b625ed51bf530ccb891cc1290318b16e",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "78ec98572de257c2731c60b559da41eb3bdd1fa7",
+    "path": "boltons/iterutils.py",
+    "package": "boltons",
+    "patch": "4498b420934ccef1daf9627a1d3a66865ae0908e7edd3bb1de91050f8c5e22ec",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "466e0a9af7fd0805d83c9ac514e1b5feb9ae8e65",
+    "path": "boltons/setutils.py",
+    "package": "boltons",
+    "patch": "f99f998cace1bc9a6bc4b50b0457094e1181e6de660293989ee5a85f60d978a2",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "69ef72d51cec8864980d2a766c46ab831eec03af",
+    "path": "boltons/iterutils.py",
+    "package": "boltons",
+    "patch": "22d2fe8551700121b8741d4cbb4495309525e2f01363ea17a2dba45a95babe7f",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "66859e8017d988e7d5294085caa6b4358a00a974",
+    "path": "boltons/queueutils.py",
+    "package": "boltons",
+    "patch": "f5bb8f26c90e1d1f794976ded2d824a1dce7d5702f68957c6873fb77ec8216f2",
+    "created": true,
+    "sample": "libraries"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "5372c9fda7fe6abd394cbb29f1a7198650d4fbba",
+    "path": "boltons/iterutils.py",
+    "package": "boltons",
+    "patch": "0afd8509bef41d64aacf99a21a6f0c70f5476bd68f67c0bb0411806153d9de28",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "95b1ba93f11119d694b24ce2b8bd5e983dcc4275",
+    "path": "boltons/iterutils.py",
+    "package": "boltons",
+    "patch": "79a22b410f6771214427902857824adf2453f2cd45fbfebca6f5edf8c74b9015",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "4a446fae0289e466449f5a996b49d8b5439d4433",
+    "path": "boltons/setutils.py",
+    "package": "boltons",
+    "patch": "ce1ed69190353c250b4d433cdcf9f9736aaaa3be962381a0dd4be2c247ba32ad",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "1e61524a798ea73632029a013a7686036d5c126f",
+    "path": "boltons/strutils.py",
+    "package": "boltons",
+    "patch": "9838ca6ed67ce1b3313efea0a56e3224715bb5231465c804f260b32860b7c2db",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "99680138852c4ab91688e327f7780b77e348a77c",
+    "path": "boltons/listutils.py",
+    "package": "boltons",
+    "patch": "930a48d77bdc476388077948c10e0aa2b3e7535cf18552ccbf57140df0ac78b2",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "c93e5008fff2066ff44ea924f10680060eaf0c20",
+    "path": "pydash/objects.py",
+    "package": "pydash",
+    "patch": "1dced497d164d13d83023972502ec921f9914e5eb2db973cbd314991a03c0752",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "ebc34c22c41803803023fcbd402e37692562822e",
+    "path": "src/pydash/helpers.py",
+    "package": "pydash",
+    "patch": "c50645a54f18861a2fb030663f13e4aca6bff00a57b1bd98fcd928b81f0aa39f",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "222c66fa5798e875d14912072b40a83ef91ee3d1",
+    "path": "src/pydash/arrays.py",
+    "package": "pydash",
+    "patch": "dff5163a3cb10ced71d2c4c15d88c427738c0ef632ec51125b1ec3daaae7cc91",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "74eac46bf56a29d3a6245c07a4ea94b3dabc481f",
+    "path": "pydash/utilities.py",
+    "package": "pydash",
+    "patch": "c346cda097035ad8e21a9cac58d6227316ac0c3d3d39780efb1576953215dbbf",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "0c118a10f4689f7e67ffe16f8f56bffd3e155379",
+    "path": "pydash/__meta__.py",
+    "package": "pydash",
+    "patch": "aeb9a25cbe86878924e067b4f7034a2ef6e12cf8db2b9507cfc53c3d4f3d1214",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "b8676c4dd66f40433f2f6b09f0bb085d26460b26",
+    "path": "pydash/objects.py",
+    "package": "pydash",
+    "patch": "a85af915d487394f03f5ddb9878b708ffeb0dc0506f1818fb777f15dec2653e8",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "f7dadadc63ebf921e653766a9fd08598be7a35b3",
+    "path": "pydash/arrays.py",
+    "package": "pydash",
+    "patch": "b21ebadf9daaed8a54501e8803d97f7297ead84c03489ab39d98d1135e93f4af",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "e9f461f28b354131ca2496cc9b275ce4d51ffc0c",
+    "path": "pydash/helpers.py",
+    "package": "pydash",
+    "patch": "82ec4887c9d303a811c90b8d82a315a1b5d45685df19e3fe0bfe09c5793bce4b",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "bebb02970b63972de16d85594c3691897c6f8e2c",
+    "path": "pydash/objects.py",
+    "package": "pydash",
+    "patch": "10b0ddeda37853023aea2bb3f045dc1c0a8908dbd21ed9ad20c3c3eea1c107c4",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "899fa9c5200706afadbcfc5595eb7c0a4500d5f3",
+    "path": "pydash/__meta__.py",
+    "package": "pydash",
+    "patch": "f1539a75e5bfa08bd31a33abe0b8809646f803c4e9411af1a06ce9be1d68320d",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "sha": "414fe735ed08224ab2749b285f8a44695c20b4c1",
+    "path": "src/humanize/number.py",
+    "package": "humanize",
+    "patch": "3c21cba8cceaf81a753d69627fb36b5030431101c0d189b42fcf510d5af5eda7",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "sha": "a197516574b124206ad094a235d4122dfb5a2c4f",
+    "path": "src/humanize/i18n.py",
+    "package": "humanize",
+    "patch": "5d78131c4cc8f561531a97ac7705446edc915380ad343c6d5f6de5edcd8d2956",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "sha": "89ea236cc53c534a8c44951cac7e381dbee41afa",
+    "path": "humanize/i18n.py",
+    "package": "humanize",
+    "patch": "4d6964fa3d630d108d00db147008b387874ddc5ac258789933773036971a67d0",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "sha": "b39dcc91d1b8039c47aa8c930a7b6356a33e4530",
+    "path": "src/humanize/time.py",
+    "package": "humanize",
+    "patch": "5a997ef313f19f587bfd81f80eb6375260392189da4c19ae222ae2936ccb461a",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "sha": "6fe88de1a3e3cf9e9d20a42c95185b79a633c199",
+    "path": "humanize/filesize.py",
+    "package": "humanize",
+    "patch": "cfc88e77b93f3c262e6860297315c5638480443b6ddcf8347a8dac1934963b0e",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "sha": "1bf3f4c741979c7b5be62ef302ecbb858bbff83b",
+    "path": "humanize/time.py",
+    "package": "humanize",
+    "patch": "504942027df46249855d2e94cff29d27384738fb0c8f28838a8a6f8950c1b44f",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "sha": "ae62af9c4d4dea520bdf595ca2d176407ed14e07",
+    "path": "humanize/i18n.py",
+    "package": "humanize",
+    "patch": "ae0cdc71f967e4a954a7b0118d20663d0253d0fc0d583750b74fb29ba00a6f8f",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "sha": "bbdd173b9083b9606eb0eeed25790f83c33b7c14",
+    "path": "src/humanize/time.py",
+    "package": "humanize",
+    "patch": "2624d58347b526544b0b5a3727780f30f4548a4f88113f44aeed49dce90190ae",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "sha": "fb2e5178ca8adfde880d5fe6a8fec5d1197b0c36",
+    "path": "humanize/time.py",
+    "package": "humanize",
+    "patch": "2002378497af3550c473382817b7021688ece7532dacb2f4127d0a16b7dab10a",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "sha": "1f4d52d27ee8e755db2d23f76a5e5c97907a3e33",
+    "path": "src/humanize/i18n.py",
+    "package": "humanize",
+    "patch": "a42bf830efc34852f4d373c69156202ee7f1017cdd1bf4fc7afa95730e1b016f",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "d354d177832d7a19dc58ec489e1bc3ea383d0317",
+    "path": "rich/text.py",
+    "package": "rich",
+    "patch": "f559028b0b231cf40f514ecc7bbbb71e5c907020ac8f3dc29b70dcdddcc0a43d",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "4346d3199fb5c283f685408c8b529c51121b514d",
+    "path": "rich/pretty.py",
+    "package": "rich",
+    "patch": "b6c3de52d093da1244f605b621fd98926acdd4fbe5bb3d652844859328dfda9a",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "30fa5c65ee32e8cdd8823ec825a29f7a748f6da2",
+    "path": "rich/style.py",
+    "package": "rich",
+    "patch": "6b366bdd594513ebb4b65f7345e6767e5a22f2ec88ec7f546bca7e2786219796",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "6fb7d4b8567e2007b42cac09c5bb8708087497bb",
+    "path": "rich/pretty.py",
+    "package": "rich",
+    "patch": "c062f1683e024762bfd92ddb2faa21aea9f445e1c10cc8cbb62c16ac55776c51",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "ac283976c0e15a183b16710acbf192136c128b88",
+    "path": "rich/pretty.py",
+    "package": "rich",
+    "patch": "669f78882b62c5b9ace36a9045c5581ec571279b7753ffb8a4804be2ce4e012d",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "7e029e343b57fec53c861429e309cb563b8968ea",
+    "path": "rich/table.py",
+    "package": "rich",
+    "patch": "d1db9aec61f48f4842bd7eeca559575a0ac918e71da3c940b033a3afeb925b85",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "87e7ca27d0f8047e2d22c6ee9f7cf2c59e4c96af",
+    "path": "rich/cells.py",
+    "package": "rich",
+    "patch": "0121b2d62a3206fb345b3e1a81eee8c8128b0d0cc0a2e72d77d8436fabb8a8ef",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "7657a8e8f90f8b4a1841fa7811d42d1fdd933af1",
+    "path": "rich/pretty.py",
+    "package": "rich",
+    "patch": "19dc742b1e6c1f54c028a832e8415d7feb326de01eb139b577a950589572322c",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "8ad293cf5f6b5454217355e46bc624ef68e8644c",
+    "path": "rich/table.py",
+    "package": "rich",
+    "patch": "e68b66783847b58b24eff2c10a38940bba181c8be510086adaf2536b0f1c97c6",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "106225f22c9546f3a5abdadb9e0d25871cfaf3f4",
+    "path": "rich/pretty.py",
+    "package": "rich",
+    "patch": "13f683dc1b21bde9eb10477d8a450b2f6b67cb6ef830bb3035f81409e80d0578",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "grantjenks/python-sortedcontainers",
+    "sha": "53ab610cc4615888f3fcf2fa1d5d340440247a2a",
+    "path": "sortedcontainers/sortedlist.py",
+    "package": "sortedcontainers",
+    "patch": "5641fb8c96c66b20bf52469d49bb2cbf369bbe4473f4177008703459e5c95107",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "grantjenks/python-sortedcontainers",
+    "sha": "b3d0737180c10f9e9a1f3853b26d15d690d93b10",
+    "path": "sortedcontainers/sorteddict.py",
+    "package": "sortedcontainers",
+    "patch": "27c29fdcabaddc5a93f1e2f2474868dae0cecc8071a01010012724abc8a69c62",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "grantjenks/python-sortedcontainers",
+    "sha": "cced9d53c86d5a2387ae188923fe08850df8d9a3",
+    "path": "sortedcontainers/sortedset.py",
+    "package": "sortedcontainers",
+    "patch": "c58faf44d9a8f31c11035a0f62124c3569d7898252fe4728cf0fdbf2acb4b5d1",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "grantjenks/python-sortedcontainers",
+    "sha": "245a3dd969b61b562d1397f041007ad5321494e6",
+    "path": "sortedcontainers/sortedlist.py",
+    "package": "sortedcontainers",
+    "patch": "58169646562b1cc62931aa5b53533ecae496b0b33be25a4d93afdcf0a6850e25",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "grantjenks/python-sortedcontainers",
+    "sha": "dac6a7205a5fd1fe3fad0d98870c18143eb764b8",
+    "path": "sortedcontainers/sortedlist.py",
+    "package": "sortedcontainers",
+    "patch": "99dd4288cd1104d76672aa20b4813aa3ccacf7023fd267a2c072401e8df1a6f9",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "grantjenks/python-sortedcontainers",
+    "sha": "b3cae1040a510d95b86d5f5be0b1ab71bf89adf1",
+    "path": "sortedcontainers/sortedlist.py",
+    "package": "sortedcontainers",
+    "patch": "30c1cfc398da61ab6c4ec6f958245c28e3ad56859aa51902b0263c87a5c0049c",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "grantjenks/python-sortedcontainers",
+    "sha": "c04ff65317940f324bb83586ee12d9371840e9ac",
+    "path": "sortedcontainers/sortedlist.py",
+    "package": "sortedcontainers",
+    "patch": "4f0c085e10432dfafa0f6246800d50e04042cfbd14978e30a524d951e3bcb7b4",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "grantjenks/python-sortedcontainers",
+    "sha": "8ea2b705bb1307679a7f077f613097c7e9ed908f",
+    "path": "sortedcontainers/sorteddict.py",
+    "package": "sortedcontainers",
+    "patch": "1c442c002324cb51cb17e1be8762158c48d2a5c79be0493e3c694a975f399409",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "grantjenks/python-sortedcontainers",
+    "sha": "3367ea58432ef5ee7f34ca566c3120dc2b57c4cc",
+    "path": "sortedcontainers/sorteddict.py",
+    "package": "sortedcontainers",
+    "patch": "94c05c89787daacf3de6220848792a3ad3914982b0cb603332766f962fc5cc64",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "grantjenks/python-sortedcontainers",
+    "sha": "e9a2597be637c27ca3bb21d60e34ea75816c94db",
+    "path": "sortedcontainers/sortedlist.py",
+    "package": "sortedcontainers",
+    "patch": "ea9f14309ee1547a9f5acf3d46d789624c1164fb81b6ca2f08b720266cd1438e",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "jab/bidict",
+    "sha": "25832845f9f0cb481d8ca3c55f3f4a98a12b721d",
+    "path": "bidict/_base.py",
+    "package": "bidict",
+    "patch": "f9d17f53c812fc5ee51f4cd10ac3a5d63a8353460d61ef048be85333b26f0438",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "jab/bidict",
+    "sha": "7f56e47c8467467ebdcd37c15e430e2f995200d8",
+    "path": "bidict/_base.py",
+    "package": "bidict",
+    "patch": "1e99b6f7056a71d529980b7c29010670c3be3e707a96918d5e8a2f4798bab6eb",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "jab/bidict",
+    "sha": "7ca069d231f61675ac7b6929225bba5a9b342f7d",
+    "path": "bidict/_base.py",
+    "package": "bidict",
+    "patch": "17017062670f7304bab2145b822dc879cfe8a40b6e3623c1f744480f51d623c8",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "jab/bidict",
+    "sha": "f21c7e6673c5fd48cde0db6e488ba63e7091d286",
+    "path": "bidict/_orderedbase.py",
+    "package": "bidict",
+    "patch": "0ad7f6c365e6ab94eb81adb6b61b7f324588e694ad3e0af039ed37463e65fc6e",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "jab/bidict",
+    "sha": "a3fd16b6f77afb554ae9fdf6ee11c64f0a885d84",
+    "path": "bidict/compat.py",
+    "package": "bidict",
+    "patch": "1eb526028cccc6f2de54a30403a2c4d889546df6b36eb63f551abe4d5222e191",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "jab/bidict",
+    "sha": "821c6a814cfa8b6da3ffeeaa6829c1279ea99bfe",
+    "path": "bidict/_frozen.py",
+    "package": "bidict",
+    "patch": "7949d6ede7195053658f6737157a52e9f1dc96ce965e7f1d23331ac8d90a9b09",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "jab/bidict",
+    "sha": "3a9fea9d2fff66f5ea11832f02c6153eb412d163",
+    "path": "bidict/_named.py",
+    "package": "bidict",
+    "patch": "e36932678903e6bd8455f0b639f8a171a0d42b5a3aa2d90fc1fe6dea73ebf19e",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "jab/bidict",
+    "sha": "5428ebf88f2b0baa245b46217bb2cd4d3f9ce4d8",
+    "path": "bidict/_orderedbase.py",
+    "package": "bidict",
+    "patch": "664b57de268f90c52a289692ed6616f3cc1528dabbb4737e6980875828ed3b69",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "jab/bidict",
+    "sha": "7b32a7d8f7c9ae4eee02afe3c670d69219e1a6ad",
+    "path": "bidict/_ordered.py",
+    "package": "bidict",
+    "patch": "0dfe41cc21f986deabc4cd812168b9df46a889c3238c2963825822aba08dd7a0",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "jab/bidict",
+    "sha": "c89fd7f82dd14f9d38db81b9df28f170ba14267a",
+    "path": "bidict/_orderedbase.py",
+    "package": "bidict",
+    "patch": "11e6fedee82e7f1c2fe8f759ef2d1252029d2d7d37e9e94bbc9f6d9a9d957db0",
+    "created": false,
+    "sample": "libraries"
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "b8f9dca0a6515f77dc9a4daf346ed952ea8cb07f",
+    "path": "algorithms/string/is_palindrome.py",
+    "package": "algorithms",
+    "patch": "64194568e48f17e6f27577f7c832e4779f56e2af5c4eb60edea9e47f6543d39d",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "77cfed5c2a67cb81d3f3cf3650f190231d0b932e",
+    "path": "algorithms/search/ternary_search.py",
+    "package": "algorithms",
+    "patch": "07cb29ce917f55e70e9ee2fb1dab8a6abfb0d5a95ef9cb232c9493c7079c9900",
+    "created": true,
+    "sample": "exercises"
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "e0cc8c339e67f31cea92a57eda458387e6f82b09",
+    "path": "algorithms/stack/is_sorted.py",
+    "package": "algorithms",
+    "patch": "a9dd3e0d7036f43e77700178d05f141b3b46e4d23a13c35383929ab4850cde21",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "c760a1b72538501e97fc1dbf59e0f6b44235b467",
+    "path": "algorithms/string/longest_palindromic_substring.py",
+    "package": "algorithms",
+    "patch": "9c5daf61105b58f121438f09c17512708cb1168cbad4eaef4a8ab3b5cdb5682a",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "c93a546c9620035e9c85a9e9c3bfebc15c5dc76f",
+    "path": "algorithms/stack/switch_pairs.py",
+    "package": "algorithms",
+    "patch": "6dcad88eb92db572e54b0fee120c549469786adb48d12791a086a4e589305ebf",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "ab5de86b01fd7a8b166aadac92db056f8a048928",
+    "path": "algorithms/search/interpolation_search.py",
+    "package": "algorithms",
+    "patch": "bffc738ae7a168de3fb1ff1940f10509fc926dcde0da714541b650d357d4ee75",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "65cc8551d86d7e065069d165dd8bf9baf10345a0",
+    "path": "algorithms/stack/stack.py",
+    "package": "algorithms",
+    "patch": "3b40a33cf1eb2cb15536e11fdb8a5eb8902428cd5dbc0885e1d44cadd91bff98",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "f39a07ee95664ec3c1c15b947f5cd2d5134188ef",
+    "path": "algorithms/string/roman_to_int.py",
+    "package": "algorithms",
+    "patch": "e2ad1216ff8672c526bba6a9758c27031931471426ea0e7951c47155ae520271",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "eb989c08cdbf82e1a4db6481371f3e9ccb3bcf99",
+    "path": "data_structures/arrays/find_triplets_with_0_sum.py",
+    "package": "data_structures",
+    "patch": "374f8643ac808e8f5f4c1ac8309a2405eb5945fef05e755857b824a754dda111",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "3c40fda6a3ed8f59f1afc11b653be505557a41ef",
+    "path": "sorts/merge_sort.py",
+    "package": "sorts",
+    "patch": "e15aa7604d83218623e868c2f9e28d69515aec922fd2aa50387972a406d24401",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "00fab97a291d41f5ceab356eec7886cd131917a1",
+    "path": "searches/exponential_search.py",
+    "package": "searches",
+    "patch": "456edda53b2b19b2d2742e920f91205119754be9df3345084d87809d00f0f81d",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "9b3f7c36d0e116fac5df72fa35aa2fe74bb1b927",
+    "path": "sorts/bubble_sort.py",
+    "package": "sorts",
+    "patch": "1c5e8eb3cdec3d2be66b197aa0a6b791b42b75e67aa005f0eac079769d98aad6",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "e5f92c73c162faa755862811c62e99234dd380ae",
+    "path": "data_structures/linked_list/merge_sort_linked_list.py",
+    "package": "data_structures",
+    "patch": "7e444e56dc7fe379d2775ee0edba0396d843c0e31c96ca557e3f8c558a683d96",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "4607cd48b6e3ded8be0c2d1915c9388367d79147",
+    "path": "data_structures/stacks/prefix_evaluation.py",
+    "package": "data_structures",
+    "patch": "8e842c8cae1523e35c01e7a9f3501d5192f3e2d374991b85a6fcc209944d7fb5",
+    "created": true,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "9489e8512df9e073ac019c75f827c03fe64242dd",
+    "path": "sorts/bubble_sort.py",
+    "package": "sorts",
+    "patch": "e62b27509e3be821f8f22a71f5ffdcab4481e7389dbed3afbf1b339528946d7c",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "80a885c97563ffc3d93a0678bd7219945be1a166",
+    "path": "data_structures/stacks/stack.py",
+    "package": "data_structures",
+    "patch": "1430d8f53fab068976ce455c0c01339c3728945ddf38ecf2638cfd145d37b732",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "d927d67c4afafe82bddb4765c7f660b56e1b31e0",
+    "path": "data_structures/linked_list/from_sequence.py",
+    "package": "data_structures",
+    "patch": "3d2bbf5b3979a4eaec08fcb66098efb7c01ee7b91cc56edeab04a374f85af530",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "7dbc8a19dac1abb32c1de96a3a6746ad4b14ab2c",
+    "path": "sorts/tree_sort.py",
+    "package": "sorts",
+    "patch": "065e10ef5a7e1259ccd07ce450bef120b35c2e19e5f4f8810606ceee17462c01",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "bad39cd15439f4adeab06707c7ceab2de85adb7f",
+    "path": "sorts/intro_sort.py",
+    "package": "sorts",
+    "patch": "6c1512e06c7c9524f20dcc9333121f1bf85ae0a36e18b1e244fe772443624a8f",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "b212a59754c8ac6c1293db402c263160a4bc76c0",
+    "path": "data_structures/linked_list/deque_doubly.py",
+    "package": "data_structures",
+    "patch": "627ec04e55d1f7ebf65ed4fe15787153c858910b44ad31f39c5bd862119017c7",
+    "created": true,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "788d95b4101389617ca9f7fd043998089f98df78",
+    "path": "data_structures/arrays/rotate_array.py",
+    "package": "data_structures",
+    "patch": "c978e2e0d028118e9134ce7868da5cc6e157935ceb2f3d693027ef399a415d4d",
+    "created": true,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "d4fc55c5fc4859490584c5f023a18e1c514226c8",
+    "path": "sorts/recursive_bubble_sort.py",
+    "package": "sorts",
+    "patch": "5a4eda6006d037996fcef4c3b9a76f07b38a851e48523bdd0c29d8d75840e4c5",
+    "created": true,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "a0d5c9aaf0f573ff11beacb6a30a91f90312dd08",
+    "path": "sorts/BitonicSort.py",
+    "package": "sorts",
+    "patch": "bf5226ce2bcd6f1e7c15bb38f88fae67f1ce6ede557664141e127e7aaa5c19ae",
+    "created": true,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "a04d5c5e1e17c60f7dae0c240ac78972e8a9bf2d",
+    "path": "sorts/bubble_sort.py",
+    "package": "sorts",
+    "patch": "3d307926061b89a15450cdbe9eb6b7e179e5ca3c81b3329ea4214288d5596ca7",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "a8cfc14737bab805a7102accf24afafe565ef3f9",
+    "path": "data_structures/stacks/balanced_parentheses.py",
+    "package": "data_structures",
+    "patch": "e29090f2cba76d992cb553d94e953be81f87cd1a1bad573a5ad1db145150cd03",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "0c8cf8e9871a5f91182d767adf173dccf87c2c0f",
+    "path": "data_structures/linked_list/doubly_linked_list_two.py",
+    "package": "data_structures",
+    "patch": "8e487ec277db6a3be798ca9e0527bcc6c898f38055053f58202d9c86015d959d",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "16b0d62f2843b51f3bd983ea574b6ba553e391ae",
+    "path": "sorts/topological_sort.py",
+    "package": "sorts",
+    "patch": "ae883a73b887b33df4ac2d4799a16e5c3829667d06d6586f9edba6a956eeee7c",
+    "created": true,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "5a8655d306d872085112d965067fcdc440286928",
+    "path": "data_structures/stacks/lexicographical_numbers.py",
+    "package": "data_structures",
+    "patch": "5d139f27c865a447f6186d10897035c69adbfbd0d67835f07639fde7af69b793",
+    "created": true,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "137871bfef005f8c53d9c2f20cc8ba7b5d944eeb",
+    "path": "data_structures/linked_list/singly_linked_list.py",
+    "package": "data_structures",
+    "patch": "178dc70fb81a92dee0a8622cf39d5aea22f2da01387ae2d35ebf2c5b6f759931",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "f24ddba5b2600486f7c3a4c5807cf2aeed421870",
+    "path": "data_structures/arrays/sudoku_solver.py",
+    "package": "data_structures",
+    "patch": "9c05130bc87c94d6a482a78e46a4c43eb85d138c4fb0f7f5d17230e7e08954d4",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "98cc298e61a300493fd2447922908494d028315f",
+    "path": "sorts/selection_sort.py",
+    "package": "sorts",
+    "patch": "30ef2a352e7a3ce05fb2f9eb1e0808e5160c3720f51b88a78fb706a07c805bf7",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "b913a0d83aaf2328108c2fb8b47c5d253116cef3",
+    "path": "sorts/msd_radix_sort.py",
+    "package": "sorts",
+    "patch": "3d8de51ba827b8b332fe7d1f368a2498562aee4af9930a88a34309339dfd6977",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "f564c9d7c6fd630d8a465390dab45cc33fa56f8d",
+    "path": "sorts/wiggle_sort.py",
+    "package": "sorts",
+    "patch": "2e1e3c85f8ab475c5dbe6facec6007746e67f54ed13c2e560a2056d99bc4a3f5",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "9b95e4f662462d167b18d744e36817e9c8849f0e",
+    "path": "data_structures/linked_list/deque_doubly.py",
+    "package": "data_structures",
+    "patch": "9e88488647db51bfe58018951895a3d887c61c6e5815573a9dfb32037904f199",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "6dfe637e317d1e1257802b1df3a1feb03db2c1ff",
+    "path": "data_structures/arrays/dynamic_array.py",
+    "package": "data_structures",
+    "patch": "f0ddb4b7ab123dca26481dbeb9fd1a649146f886b1ebafb450aacaa6c926d5e4",
+    "created": true,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "13f71409f675eec1c59aef6ff2bac9d3b2a74617",
+    "path": "searches/jump_search.py",
+    "package": "searches",
+    "patch": "a6d6693c24cd86f9ab744050a68942d5fa262ca5720b5fb6925decaaf1f46df7",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "5c5057247683d5851f4d34982ea69de0d648b665",
+    "path": "data_structures/stacks/stock_span_problem.py",
+    "package": "data_structures",
+    "patch": "d90b477aed5c525af4b0b79bc3acbc5bf68dbd229ed72e8cae38e893e6bb6699",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "d26311424d2d996a66c56fcb52d97faa14fc2dff",
+    "path": "data_structures/linked_list/swapNodes.py",
+    "package": "data_structures",
+    "patch": "dd255a1ad156ec39d93a9b7448ca40fb4e71ed70a86e72b3bac6370557f85165",
+    "created": true,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "183df6889b6599dfd2c6c159128786805ce77bdf",
+    "path": "sorts/quick_sort.py",
+    "package": "sorts",
+    "patch": "339309412e7e667b17246ce0aff389db5d4d2eacd4b62f09bdbc31a658c7087b",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "4b9a0692a6a98d90c4b1dd4c4a5a98f352b126ad",
+    "path": "data_structures/arrays/merge_intervals.py",
+    "package": "data_structures",
+    "patch": "ebc6e52d79a7f3ee15797fb053fb8e8abbc25a95398d4c59451c279fd7620086",
+    "created": true,
+    "sample": "exercises"
+  },
+  {
+    "repo": "OmkarPathak/pygorithm",
+    "sha": "8be6e2dcfd0483c3f332960babb6c62508c75089",
+    "path": "pygorithm/sorting/bubble_sort.py",
+    "package": "pygorithm",
+    "patch": "26e47aa48ca6f651d20b208d865742af86ac4c7de47337efe241f7e9cd7ee606",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "OmkarPathak/pygorithm",
+    "sha": "6c9fecc27d9f1b2ab195f8a2ec6d811b52ee3c42",
+    "path": "pygorithm/searching/interpolation_search.py",
+    "package": "pygorithm",
+    "patch": "5847af6ff7a1b86c00c3770433385ce92228d5daf1661cd0f6210d975d60417c",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "OmkarPathak/pygorithm",
+    "sha": "f2a0762e00ade9fa8535f857a6ff57c52cc4cdba",
+    "path": "pygorithm/sorting/bubble_sort.py",
+    "package": "pygorithm",
+    "patch": "db1266dd0d5fafcfeed31772303175fc632e5595e2ffca3d36dee06eed55db73",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "OmkarPathak/pygorithm",
+    "sha": "447ee3289b6b9bbf72fbcc3f73bae16eb083bc83",
+    "path": "pygorithm/searching/binary_search.py",
+    "package": "pygorithm",
+    "patch": "4ed9ed6c9848c1c9e9d7890f227478090f590005ed937517bc2f50bbcea4c7ac",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "OmkarPathak/pygorithm",
+    "sha": "e5a7ef8ee64f5a64720e77a7b68a708940112c36",
+    "path": "pygorithm/data_structures/stack.py",
+    "package": "pygorithm",
+    "patch": "e6df51a18d28c757fde03488c5a5fc5992be4ca1b1713c9519c30fd561f6cf43",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "OmkarPathak/pygorithm",
+    "sha": "2d8a3b4dfbd9cfb6c5368c1b4a04e2bd07e97f18",
+    "path": "pygorithm/data_structures/heap.py",
+    "package": "pygorithm",
+    "patch": "a42f72ec138f847b9b5fc7c47735ece963059d925681b436f7d78e412d710b9c",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "OmkarPathak/pygorithm",
+    "sha": "dae9c10eed7212d52464f4a1783f6143967e0d98",
+    "path": "pygorithm/sorting/merge_sort.py",
+    "package": "pygorithm",
+    "patch": "eae8661aaa2a1b38a3b9ec289809abd963b6984772f3a1be95e15891c3e950bf",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "OmkarPathak/pygorithm",
+    "sha": "3f5c255e799c825202483062ac6d6feb955e0c55",
+    "path": "pygorithm/data_structures/trie.py",
+    "package": "pygorithm",
+    "patch": "e9689e2395236678f6606c0815401f866fb3214978030758231aedba13341d34",
+    "created": true,
+    "sample": "exercises"
+  },
+  {
+    "repo": "OmkarPathak/pygorithm",
+    "sha": "5c28a0fba468154f79828d0b8dbbefa253148e19",
+    "path": "pygorithm/data_structures/linked_list.py",
+    "package": "pygorithm",
+    "patch": "589b68fdeaf3875625fd0ba227868575bef549c0d35dd1924f36d154af8595fe",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "OmkarPathak/pygorithm",
+    "sha": "24210ed4fc6cc2ef165aa3fbe7dbd1c813a69783",
+    "path": "pygorithm/data_structures/linked_list.py",
+    "package": "pygorithm",
+    "patch": "db53a9f1c3d3a98bd3e3fe279f761087766cfbf3423b56ca3b5d2121b1bc35d3",
+    "created": false,
+    "sample": "exercises"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/iterutils.py",
+    "sha": "a0ec2940ccec9b41e34e4ea3b7e0ad16b636e48e",
+    "fix": "40d8d73332186074088e765fb47cc942a61890fd",
+    "package": "boltons",
+    "created": false,
+    "patch": "325c8e8486b986adac463dffa58e758995ef7a629cdf8a9bbf7fbb4c8d10a58f",
+    "contract": "Backoff must recognize an equal but non-interned repeat option.",
+    "sample": "libraries",
+    "references": []
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "6da635a08377641f3059b187642e3a59922d9368",
+    "fix": "33639ecf0f00748fcbef3b4f8dcdf2e57f6f2fcf",
+    "package": "more_itertools",
+    "created": false,
+    "patch": "7b6552b3c4ed7b04a385bd6f50b5c0603729da5b605f62d6b93777f11f26a92a",
+    "contract": "The after hook must run when the before hook raises.",
+    "sample": "libraries",
+    "references": [
+      "more_itertools/tests/test_more.py"
+    ]
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "e08fff0833f6d692da9aa806cec6966bc35e6355",
+    "fix": "a51da8244b6f9ec59ec05f81f1555f943d9506b2",
+    "package": "more_itertools",
+    "created": false,
+    "patch": "1035e927c602c0a941ec38412cfb8e6e42de0950bb5213ad0940356447b1ebe5",
+    "contract": "A numeric range sliced with a negative step must traverse from the high end by default.",
+    "sample": "libraries",
+    "references": []
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/objects.py",
+    "sha": "8db31f0f89a50ee578309d2e3320cdf60aa5cf60",
+    "fix": "6c1007c1071a8dd57c5b98b3ce91950b728cf41f",
+    "package": "pydash",
+    "created": false,
+    "patch": "11b3e8fba16a4713dc5c29600de2c5c0d7b7990931c354f6513593fa05dacd91",
+    "contract": "A deep path can start with or continue through bracketed list indexes.",
+    "sample": "libraries",
+    "references": [
+      "tests/test_objects.py"
+    ]
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "src/pydash/helpers.py",
+    "sha": "3d963d2a0435186aec446c8eab53c43f34f763c4",
+    "fix": "348b87f42f423a210f2d0b8b34419478fbfa5e0b",
+    "package": "pydash",
+    "created": false,
+    "patch": "2af9fd7bd4e149402abe723f3969106ba948a5578ac34f4309f3118cd6a24128",
+    "contract": "A numeric path component must look up an integer dictionary key when available.",
+    "sample": "libraries",
+    "references": [
+      "tests/test_objects.py"
+    ]
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/setutils.py",
+    "sha": "9716df166f50802eda1cb247c689322205b014f3",
+    "fix": "d0a284fc7ef1aebceb54798600d73be4eeb76ed8",
+    "package": "boltons",
+    "created": false,
+    "patch": "385e7ffa319d537b92c215e9c806faf424b9145ce67a55ea575b9f1c5b9833d9",
+    "contract": "An index below minus the IndexedSet size must raise IndexError.",
+    "sample": "libraries",
+    "references": [
+      "tests/test_setutils.py"
+    ]
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/strings.py",
+    "sha": "d12b729c6afd35271772b39dc59c5dbad9cba9c5",
+    "fix": "05bd00286c888598a53c2cd5237720f095a41143",
+    "package": "pydash",
+    "created": false,
+    "patch": "2635530912893d0024f44586737840aacfb65e6aaea8a81406023936a72abcde",
+    "contract": "The successor of a character advances by one code point.",
+    "sample": "libraries",
+    "references": [
+      "tests/test_strings.py"
+    ]
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/arrays.py",
+    "sha": "f6ca9708b56ce6cea00b48a5b54a4ac1d2986860",
+    "fix": "7a01b067daa7f2791119872afc03b00b17820784",
+    "package": "pydash",
+    "created": false,
+    "patch": "dd2cef12cc3aae4a67d6d86e01bf3f9097b3e15952c68f16273b36473247f84b",
+    "contract": "Intersecting one input must retain its elements.",
+    "sample": "libraries",
+    "references": [
+      "tests/test_arrays.py"
+    ]
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/strings.py",
+    "sha": "3d2ea576695d486336212d7e69c07d7014837b8a",
+    "fix": "c13ed71e88665df52ec3b6766638cc1b4ea659e5",
+    "package": "pydash",
+    "created": false,
+    "patch": "40127a5f639bffdd55c54a04c7454c028a70e28aeca1400265179260618a8ef0",
+    "contract": "Start case must preserve already capitalized acronyms.",
+    "sample": "libraries",
+    "references": [
+      "tests/test_strings.py"
+    ]
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/utilities.py",
+    "sha": "979c00977454a84ede5fa7b76902ee6979921fc7",
+    "fix": "1d5f360421a801472d094e51cb9a3d4aca05d2db",
+    "package": "pydash",
+    "created": false,
+    "patch": "287fae3742971aada2864377b864963f120b2739c5e27bdafd893bda80db4164",
+    "contract": "A matching conditional callback must receive the supplied arguments.",
+    "sample": "libraries",
+    "references": [
+      "tests/test_utilities.py"
+    ]
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "path": "strings/remove_duplicate.py",
+    "sha": "3de6f010c364b4d1942a31204e6a8dd348e904f0",
+    "fix": "3a275caf0122474e42f9ac68e57618607bde3b96",
+    "package": "strings",
+    "created": false,
+    "patch": "f6909559a21329a05f4073ad01746ef5d1aefe5b4a7fea3a13fa60d4390b90ec",
+    "contract": "Repeated spaces between words must not introduce an empty word in the deduplicated output.",
+    "sample": "exercises",
+    "references": []
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "path": "sorts/radix_sort.py",
+    "sha": "e823c55f62c8aa1d72ec3bf2b58288b3dd413561",
+    "fix": "edcf6d54b6304d3e3bead3b1d2d7d14d04b70aab",
+    "package": "sorts",
+    "created": true,
+    "patch": "6b0accd33311c9507d4fbcd0c25dd19691536167a463023968c85bc0bdace7ee",
+    "contract": "Radix sort must use integer bucket indexes on Python 3.",
+    "sample": "exercises",
+    "references": []
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "path": "sorts/bucket_sort.py",
+    "sha": "f5abc04176b9635da963ca701f643acde5da24dc",
+    "fix": "023f5e092d38f7e220ae68a23f7183eeb8fd9e04",
+    "package": "sorts",
+    "created": false,
+    "patch": "8e87699a14dd3ff37170fcf80d71c75f67a3059047df9b4ddaabe122c9d601cc",
+    "contract": "An empty list must be handled before computing minimum and maximum bucket values.",
+    "sample": "exercises",
+    "references": []
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "9e23949c86d2bed6e959e0dbe5eac5caf32267ec",
+    "path": "toolz/itertoolz/core.py",
+    "package": "toolz",
+    "patch": "4e195e62c40ed81763dcac418f11639ec1d3dfd8504c96a4cdda422ddfe70b62",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "0e38f6242822e424572969fd6256e7cafecd02f2",
+    "path": "pydash/utilities.py",
+    "package": "pydash",
+    "patch": "709cf3b1effb529808d70ada29861e4261bd00832654c2dcc690764050ea8ccd",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "df02b4f5b1428bed87634b8eb3c025feca3126c0",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "fdf1267cd752c09f3a3c01d3d70188731b95a548b2d665c18dbf73f8734f5b99",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "ad3fb568fe611d6c2f50bc8386af666c8c29665a",
+    "path": "boltons/iterutils.py",
+    "package": "boltons",
+    "patch": "95f34e637fb80318da406180b6f2e420f27f1ff69771d5245d7a8392bbc0aa9c",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "cff2f22812b00255b2af15f0108f9f7425302052",
+    "path": "rich/segment.py",
+    "package": "rich",
+    "patch": "485305d5909d0619af34c023754dbf6057872e8e94bfa2ccdb72aca7acd0d9a2",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "sha": "0a06a3d4a12113cd5f3d0df0cfbb3e27d92499eb",
+    "path": "src/humanize/lists.py",
+    "package": "humanize",
+    "patch": "f8417b76fc189a799dfdce27983c72387222ff304f42513727e2d088aafc3edd",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "404a4c38b7d32ddf1c0fcbcd50f0d64f36a2481c",
+    "path": "toolz/dicttoolz/core.py",
+    "package": "toolz",
+    "patch": "3985c693554a1b9edf4a3d3194274cab09a514f502d31094de181f38e1f657f4",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "c899974cd44873760cb61e7b2ec482cb2b30daad",
+    "path": "src/pydash/utilities.py",
+    "package": "pydash",
+    "patch": "2468505fbf32bf55ecea1d2d972933b5a215e14469c4ce65328158a5fa09d6bb",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "958990e22c4ab6daf434d89cf2b86d7a4a7a9e3c",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "b7e7f2eef8f15b1979613ad01fe9e4d890c2f18e647a51e0416d26df8f9e31ae",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "af6ab9fb9d5da8094f09e789ce81d65854274410",
+    "path": "boltons/strutils.py",
+    "package": "boltons",
+    "patch": "4c0534988d4a9626563dcc3b8020fff433129862a982404dc072e50adc7ca3c0",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "db2e3e89307d30e4096686083f03ef5689572bdf",
+    "path": "rich/segment.py",
+    "package": "rich",
+    "patch": "77d1ada7159a72f3bec6ee1eb5dbad55b4895acda55def086c559323aca91da1",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "sha": "6b33558bb027a3f7f3ffd46f9cb3d10c9bceb432",
+    "path": "src/humanize/number.py",
+    "package": "humanize",
+    "patch": "744679179c1e116165f449af8063d3f6228ef55aecde44fdef2cd344bf157eb9",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "fc58bbc455a0df76293e2e4373ae1b7e13bea57b",
+    "path": "toolz/itertoolz/core.py",
+    "package": "toolz",
+    "patch": "baeb5786696fd7d693c47efe681c5ce503146ac73f17106dd66588046bc3ac40",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "b8b920550a92f336cfc265cecb603c03af693225",
+    "path": "pydash/collections.py",
+    "package": "pydash",
+    "patch": "d6da229cff388e3d998fca4966d93c776231a2841cba72ceed27aefcf2f818f0",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "3bcb05632515a4bcbb0839d375080bcb67450d48",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "5a126bc26648d1d9999955a1085f6fa1522ce75a7c0d26c66a022791c3167dca",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "973b5e097e5c216f71475d520e3b342a0d3d1cd6",
+    "path": "boltons/strutils.py",
+    "package": "boltons",
+    "patch": "6047934f32b1b2df1fa58b265c4c2caf80f00d4c5d7d1fb1d39ad3e82653d719",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "babf74a7eafb0a989efd88dcfb969cfa2922a58d",
+    "path": "rich/segment.py",
+    "package": "rich",
+    "patch": "cab8a7f399150fe7b1265a14720594047380758fb0b05ae83d5f7c4352f3c5ff",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "bc538a0a88f2ea8186e0d46c6310d523a786b7fc",
+    "path": "toolz/itertoolz.py",
+    "package": "toolz",
+    "patch": "ee43857ad5a4d3942e6459aa2f5b6d31cf5a399bff00a62dd1ccee54bcd98bdd",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "717461d5dc2c68c9744c1091f9bb8de4bff2c71a",
+    "path": "pydash/numerical.py",
+    "package": "pydash",
+    "patch": "f54f675cbff7d55c3585dd8976de0e914331036b23eef1144d1540087c2723b4",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "e35235ca22a0f9acbadfcde28b52711747efb349",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "f29a4b1e7cabe51846a4f2b435f2a2f4de215f6589151a760da83477f2c578dd",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "55d70b61414469d8d25fb1ae1d9ba72ff4e44226",
+    "path": "boltons/iterutils.py",
+    "package": "boltons",
+    "patch": "1df09e069f3ebe7c5eb862a2354208f0a2115fdde56d62c4a962179ace0054be",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "874c14a178dd8f58d735ef39f8c7cd9b9edb17ed",
+    "path": "rich/style.py",
+    "package": "rich",
+    "patch": "1eca9cbd2f35357de4d185f8523203ab4a7d45e47229d6e64de591f1a3e8b95e",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "8acf4d730f599ceabde54ffb3075a10c5a33e259",
+    "path": "toolz/dicttoolz.py",
+    "package": "toolz",
+    "patch": "d3f37e2161b13275a068689d4c3625c4c7dac8de442d06e264baf88689490a9c",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "f445f863aa8514ff20b341b1dadacde32c1e7161",
+    "path": "pydash/numerical.py",
+    "package": "pydash",
+    "patch": "0ebea48b1897fc2d79680d32866103b4604769f471eb122e287c2546f8b6209d",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "6b4ad24024c7844028336298e644da94d8758313",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "19224707c703eb9f18bbe76a1a47cf9b6ea13628c33c6fa17a1bc8d7697679f9",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "f57a3abba2fe75bf9c67a008f49fbe8cfd402ce2",
+    "path": "boltons/iterutils.py",
+    "package": "boltons",
+    "patch": "00bbc128f7c7d043a1e215b5595181083083bf333ee7fce66ef16c027f451ce7",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "542cfe1a9681569123366d51d5bb2e53eef8c62c",
+    "path": "rich/segment.py",
+    "package": "rich",
+    "patch": "bd8369fb97315895b65b037a8a3bf6f94e982ab7cda975bb02fd5c9829395675",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "e18443ec810aa177da7870948f20e914a3cbcd03",
+    "path": "toolz/dicttoolz/core.py",
+    "package": "toolz",
+    "patch": "c6857750583a0847e06e0cd2eca3bd7df1a56c55568c84254b20ec02e76928ed",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "277f980155ca73572a3c4be6fecced041242b02c",
+    "path": "src/pydash/predicates.py",
+    "package": "pydash",
+    "patch": "6cb2ab80805d4f37cc0982ed990201190140e8ea119a4a64e2d25b68c7824365",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "1d7ca2db8c1dac47bb9848c1c6faf4b301be50ff",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "05b569fb4ab3add7df0f61d27e8be430734edcc0a09acceccfec83239b9a27ce",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "243de3fb2c9c59c660800f786ddc875628b34027",
+    "path": "boltons/iterutils.py",
+    "package": "boltons",
+    "patch": "5085485dc279e081486865cd17148cacbe7e1a2772c6d7e511532cf4371c4a0d",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "7e3067ed8434820eb674fa4903b205be1036742e",
+    "path": "rich/segment.py",
+    "package": "rich",
+    "patch": "130abc5ea048896169ae968d31a45350ebc4cc4e14e0902cef74e298dd7c03a9",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "a368e4bd8e65d2e572e0b9de080bc5355bb0589b",
+    "path": "toolz/dicttoolz.py",
+    "package": "toolz",
+    "patch": "b4d0c8f648ea4d88f28bd8d8f4033cf12363729a2f435d70bb4e732d9c1f97d8",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "69ba27fdc9a80714333e8690873ee5db229761b0",
+    "path": "src/pydash/strings.py",
+    "package": "pydash",
+    "patch": "8f68e3401b6d0d4aad6829a3c046ef458f84a7d1b3dcb4b19027e71c33f0fd4f",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "203981987cb2175513400c540f4b72540aee9f70",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "476f8126f55463b3680f41f1b0235686d5dc21f57def57b232442595dd4f500a",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "4aa77cddb5d06def130df6f09aefab4018fa487c",
+    "path": "boltons/iterutils.py",
+    "package": "boltons",
+    "patch": "02a0b08666e71d3081dd5b33df9a2b6a8643467c556b6060365285c521fe90ab",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "783f13f8a234830c280bde4e0664fba922c8a886",
+    "path": "toolz/dicttoolz.py",
+    "package": "toolz",
+    "patch": "739ee886b3f64e0c043a796d0b2d353504c71958208c86b0817b445024cb36d0",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "3be4da4bdc44fc16ff8db2e56cf62b6dadf3578d",
+    "path": "pydash/strings.py",
+    "package": "pydash",
+    "patch": "bbda162ed0e4be9a2724edba5bd76104d5c9c012cd256b8584f82ba1d6561cef",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "88841e9f83ea523ccb1076f0eff10a23a4e24c70",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "6bd7979c2a27eb815ce4baab2129576f6abef3a5b34c12b8785699fc0f627e79",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "6511b03ae90879ef91832b97201db653c05648ba",
+    "path": "boltons/iterutils.py",
+    "package": "boltons",
+    "patch": "bef1929a71c70e39248d2e81f307165e30ff8f2bb0db55f1e4f85d42f2155870",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "c1b9d3490d4adb6944d3ad2f9594e888926b5556",
+    "path": "toolz/itertoolz.py",
+    "package": "toolz",
+    "patch": "beeea4fc5a77d946c72c8f339389d537081f17e90f6b44b8f61f8a4fabeaa8d1",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "531825d188c430ce2fdaddcaa49d8fd9e95925b0",
+    "path": "src/pydash/arrays.py",
+    "package": "pydash",
+    "patch": "8ffc4875dd18298058a9e3784cfbb5483ad1b4d5390dc3c3f8311fdf60790104",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "f7b44bba5c4a73ed42bab52cb8ede9d742d95e16",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "da01077ab112b99c0c08d03c83862c4bc58bec447f35113307ba818a7ad49c3e",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "66cfa22d1771cac79f865ec6de3ce99020f524de",
+    "path": "boltons/strutils.py",
+    "package": "boltons",
+    "patch": "824e7b4cbc8dd3b40732b2bbe7a3aaa5c77faea67103bd8c051188021d2db3b4",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "85579a3903f1440cece7c4d709b66675f20f6cda",
+    "path": "toolz/itertoolz.py",
+    "package": "toolz",
+    "patch": "0fd7b315290de1a4d3c7e19a3033b3e50e337e74684dc8593d448b20859aaec1",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "ee1315a0faba3e7d42dc159a57c22b7f83f1d5be",
+    "path": "pydash/arrays.py",
+    "package": "pydash",
+    "patch": "3c70e9b011eea102ef0e30c19c531fe658d22b9c0eeebeaf4b88f257206d1955",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "1401bd4c24e5d440e59de5fbe81af0dab58a0c01",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "d9565ffe9599dabd97eb398d97634a23e4244c3eed1b8a9dd9a4706651751554",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "cba1215d9596a32362832e252f22cfbe1bb9eda0",
+    "path": "boltons/strutils.py",
+    "package": "boltons",
+    "patch": "1e2291f25cbc81d3d0bb90927aa0d604686acabc9da0c659905bb170c72e8b8d",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "46b17268bbd3c960f5471ea4dc9d68af976fc0cd",
+    "path": "toolz/dicttoolz.py",
+    "package": "toolz",
+    "patch": "7b62b7af5b68af50a9bcf620080aee1ddab9c16cbc60ba6b5b56e558abc205eb",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "58041f7f13c89f420dd4c640229a6b46ea77ebac",
+    "path": "pydash/collections.py",
+    "package": "pydash",
+    "patch": "c69dd8b63e67cd98ed8d2059b8274c0b8da26d24a5d80d818c2b6071bc09bbf1",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "25c42bc6a007e633523796a0ef095956dc2ee393",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "717f22b0f9acbcd87be352b926de0f127b47eb7288797c8626174fbae87012d8",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "1f07518303de8a087cb945c5c0375cbeeb09ba71",
+    "path": "boltons/iterutils.py",
+    "package": "boltons",
+    "patch": "d64995f9e625e0f79c7494f82d172005211a6781b518617f6b6fa639eb647de3",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "211bf3902dce0a960f5409fc1027bfd92f768d1b",
+    "path": "toolz/dicttoolz/core.py",
+    "package": "toolz",
+    "patch": "7602ec1e27e0e96ab86134b72aa3f3b3941ed317927a0b1d71d2b6a9312f9dba",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "8493b506d7bd8bc44f49104b0acc62574f669d90",
+    "path": "src/pydash/arrays.py",
+    "package": "pydash",
+    "patch": "c065ce74da5379da32af8e8bc33cd305bb991e2d63d20ed769fb29b4c27876bd",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "f9d784067f021835c2e5b0e3de60cac009fd2536",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "4270540726cb24f29c8d56fe04c59dcad8dd229e2f47bab17a64813c888bf0aa",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "e79511e6e7a8472b229dd60f1fa7934aec03ab1e",
+    "path": "boltons/iterutils.py",
+    "package": "boltons",
+    "patch": "a015a29f102ee94ed386a9c176a54857df478180c9751c9b3ec86e7795bbacac",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "eb2603027aaa017b558b5946cf4e3911be3c87dc",
+    "path": "toolz/dicttoolz.py",
+    "package": "toolz",
+    "patch": "aa640ba0ebc92331fde8f1c21abaa1483dc92146df3823e7514b373da072e99c",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "462d2c1d962a12f5ac8be0aecfd17bbeae11ecb3",
+    "path": "src/pydash/strings.py",
+    "package": "pydash",
+    "patch": "def3ffde2f255c8629a271126c1b0896174dcd8fbdfde35d2083ec7f4166b867",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "aaf4ffe21386ae9048acd414826bd93f93e24bf5",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "dcaf4416820d0fb4ffa99da260288d2926ccb45d06e4c17808025ab0a430df5a",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "bb0389c34b766a5195707c0d9120a7b5b474d750",
+    "path": "boltons/iterutils.py",
+    "package": "boltons",
+    "patch": "229f0465fc7e84decc621e93b1ad1fd5a58e00c8a6d97f246f172652a8764aa3",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "72aeb80054752821e9d16837a1b97e0beb27aa9f",
+    "path": "toolz/itertoolz.py",
+    "package": "toolz",
+    "patch": "7e5feb3d722574279c0e0a5cb3636e8a1091c108e5d8064ef176e73b33f11f25",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "3cbbbf8da22f133dd39dd901112c7a61fceff767",
+    "path": "pydash/predicates.py",
+    "package": "pydash",
+    "patch": "554a26f9e975a8d2820aeffa7049fe5dfe496fc7f748373448325c7148648117",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "946f4cae9e1c8dd1c119c8474f9cae5cee3e627a",
+    "path": "more_itertools/recipes.py",
+    "package": "more_itertools",
+    "patch": "1e5044a0a1897c6c43d1e72b05c3b9a7005136a6e157a3556af695ba4a419405",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "8c3fc2850693eacd2f2f8c95e7581adbb65b1269",
+    "path": "boltons/strutils.py",
+    "package": "boltons",
+    "patch": "a2acffd151c561af2dc3894c36d7fc814a194f604c0bbf822f57403e3b2057da",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "3579794d45559c04bec07ca3a712a8f8adaf5509",
+    "path": "toolz/itertoolz.py",
+    "package": "toolz",
+    "patch": "71aa737dc4a85ad8430c77a29a358182139704aff59cbb4b9fff503981dbe5e5",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "8f70de82082d3ac1f0d7297c5ba2d4330c26aafc",
+    "path": "pydash/strings.py",
+    "package": "pydash",
+    "patch": "30ad627621baef7d6085a628847c2663c5d743b00ea25743e3d3ec7816088de5",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "ee43ca90b981fa570dc0d855f82ac22fa5756703",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "fe71777d110b6ae5146eee2a774cfb75f52b60bfc76d810153b8816f4530a507",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "cc364279dadab1f88db36237c5b817453328c394",
+    "path": "boltons/iterutils.py",
+    "package": "boltons",
+    "patch": "50486f92f57bd856eadf390ee9651d969b8faaeaceb511878787098aca6b9c51",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "e9e4b4bc5b869e2bf89ff934ade2d28fd20f565f",
+    "path": "toolz/itertoolz.py",
+    "package": "toolz",
+    "patch": "0ecb8c91a0f81c0034a557b523f5640874d55ec79a42f43d8ae9d7bc6d1f8530",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "701dc4aea8de7b933818a852a4dcb22563eea301",
+    "path": "pydash/utilities.py",
+    "package": "pydash",
+    "patch": "2cce69a5f64d10cdb0b3b9f97f47f2bbbcd98ba346f437a18deb6a707f748bc8",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "58fecdb2927e1f3958f40238054e7fcfea7f040d",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "9d0d69cdd41a7021bb38754bd451491474e227b246ffd35ab506370b2575accc",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "3584ac9399f227a2a11b74153140ee171fd49783",
+    "path": "boltons/iterutils.py",
+    "package": "boltons",
+    "patch": "b9de64dab69652391b6af4230c35009cfba6c7c7e96ec227f0aebce6fd2aedb4",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "0653a223cfbf88e86709e5c3b18402b60643f0e2",
+    "path": "toolz/dicttoolz/core.py",
+    "package": "toolz",
+    "patch": "79bb019b2d464bcad41f1efc8cfd75c4ac9dfc5ec7e37e33decf6aa08d7a41c8",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "57fc64b4e069fc12e2494707478a0c7fcc6026e1",
+    "path": "src/pydash/strings.py",
+    "package": "pydash",
+    "patch": "68d1216df00c34296f057133b522fade306ffc2f408a48412c4ec753826d4ded",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "40782d1e2d48ce9ecbf3e021422fff5fd83f0f81",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "c3918366526a9760d4ffdb31b5ca892cfb048ed33c7b5f841b37e60b7ca0397d",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "79858a1cc21f2854e2aa3511e2ef52ffaf44b5f4",
+    "path": "toolz/itertoolz.py",
+    "package": "toolz",
+    "patch": "8c706055dc391cd777b28c22100a2acf137d433f4ba3598c5a246ad549e73153",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "42ee4e7b7ec9658f5fc1d9a20a8de0685c864c4b",
+    "path": "src/pydash/arrays.py",
+    "package": "pydash",
+    "patch": "66ece212bbad5e86cabadc3de84872960090908d102ab4cd5b328e5cd854c731",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "cca32949f12d473fd823e37a5530c30d2faa1332",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "d1e60a921cb358fbdd2ed84a603ae61f84af857b3bb2e510393ff2e7205284bf",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "03cf714895ea317b84e888344d784b1fa4e167d1",
+    "path": "toolz/dicttoolz.py",
+    "package": "toolz",
+    "patch": "590fcbb70dbaddd235c09c0f4fbfc810c2ad37323a71f93b2fa19c182f83838b",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "2086231cf4cd0cf369cd4c9fe1aed2af2cd2810a",
+    "path": "src/pydash/numerical.py",
+    "package": "pydash",
+    "patch": "c2a39f7385f183e69fd71888ff4da98685f799dde0d8ae9c7ff00e61e1cb485e",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "a1d0bdccce56634091daa6f010abaf2349ecd9bf",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "19c77f59de8c6fac10069249144e57d0c36744eacfe1641f107f167061141f2a",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "c51cdc6c732eb51307a3e2c5f88a8b9989437cb1",
+    "path": "pydash/collections.py",
+    "package": "pydash",
+    "patch": "f6846c40fea6718a4677dcb7a7be97e422ac4d323c645b182274f299e8dd72cc",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "bafe069b729fc6456a603bd3a87483e50c36c852",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "fdf1bb3169ca231b1ce8af813edc9d85519ed5f5bd6271e4f129f5b26f9448a6",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "e4104fdfe71645cd3c4c7f99611a63e459f27b4a",
+    "path": "pydash/predicates.py",
+    "package": "pydash",
+    "patch": "b0662adc93f89694f4f821cc36953074945a924efb7eed844d6d562cc9138aa6",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "d29d78c38fdc62a01ed2f33da27921ba91a696ad",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "eabe9ddd4c35105f4741aceb641b02191a7952fb338a30025a5a553e7250e23b",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "9e435f2cd2e967f6bbeeccd8d8505993b0587f45",
+    "path": "src/pydash/strings.py",
+    "package": "pydash",
+    "patch": "aa4786b8a9bd340126c7dba2051d93d0d137328c9c8c95ad81607e952a941f79",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "2a59055cff6d1dc4a62128f0700c045304a09a93",
+    "path": "more_itertools/recipes.py",
+    "package": "more_itertools",
+    "patch": "08be2ec3e1aaeac98a9c916734590d726c26c247bc60363b4656930b2bd68d1b",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "9ec3dadd4075bfdf15bcedc3f3e8025e50327061",
+    "path": "src/pydash/predicates.py",
+    "package": "pydash",
+    "patch": "c94e7e9f30e8e7daf47028b6679d27e3a4ded93e7520cc2a49c8fad23942599a",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "528e0356db163dc1fe997a382701d46679413aa3",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "b228fd316ca81cfe63b476387b883b57317945fae21625b03df2dc866c6ea2d8",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "3788348a47b272cd6ddd53ac3da25188d220ff13",
+    "path": "src/pydash/strings.py",
+    "package": "pydash",
+    "patch": "b0e85224f95007f509d1329c6ee9e3a8b5efe7f01f8333f34020f4ec0421d599",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "e733192454b73bbea8645e4dcbee95b13eba714c",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "023f56173eab2ed704590e5ff619b4ebd0cc4bcda398c4b5d5d3b8cf2c19ac44",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "3d14e676a7ce40724f525b4c772392f743861147",
+    "path": "src/pydash/predicates.py",
+    "package": "pydash",
+    "patch": "cf55a39fd103e16d2b405246bc2a17c951a9c1f2f5c6c1f0198605e46c16d214",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "6b865bfcd308f7aa0efb84cdafa62fbe4923e3ce",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "eb8811f0c9e3b49241053ee0758f2fdff53a9fc1e448fe70470698a04a02a8d2",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "8f23d3e4c122f3bded224f00956bde24795c3a78",
+    "path": "pydash/api/arrays.py",
+    "package": "pydash",
+    "patch": "77abbb523cbd43c080faaa67240999be7038b9a095295bde2c6973c4bba9e4d8",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "8c527fd75bfcfe599be76c1cadc28967f66939e3",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "bff1cf2499cccd2220a48e7dfcf5caa2644a0261427d3165ef92eb49c131bd1d",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "747c3cdd8a4c6b337a46e05eb8150c874d7d3100",
+    "path": "pydash/strings.py",
+    "package": "pydash",
+    "patch": "9de35b2944916d977a32296aff8716fed59888a3e553eb9af9eff63356d46a97",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "b6b7c2dc8325d848cf824b98d00a4cf4f11a7038",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "d7120e8def7415c39b95c2492fd7a741884f95ba3812fc6d9b3dd11a0a0b48f8",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "938a9a1af8e0e7cd4c262de15f8dae98a38dee13",
+    "path": "src/pydash/arrays.py",
+    "package": "pydash",
+    "patch": "3f1fa6a6dd1eb3c74d28ed2d4b80dee8990abe0a5a13005da118b7d5162cae5f",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "0709a375096d79dcef73de257d96c5680315ebd0",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "82494a02e13951fe7cbf3bc460c28d7ac43e01f9d2501274900da6bf0672a3a8",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "c692ee545624d0d3b7af0fa47f2b923c8e253c02",
+    "path": "src/pydash/arrays.py",
+    "package": "pydash",
+    "patch": "925a157b37e4fbfcb5cb82f9b315477de6a46ff6f8bf77654af6a84009f51f5f",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "e426d256b90bcef9aa4509ea345fca68ff21ae0c",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "dd51d661121385b4d2b3438af47cf2d2adc0187375c8fa010d05aaac65a9354a",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "020ce3271ddf2b1b0cfd1c7cd11b44734cdb5096",
+    "path": "src/pydash/utilities.py",
+    "package": "pydash",
+    "patch": "c785a1d5ecfc31fde9be0cfbc4deff2ce26b59bffe628d2a256beea0038613b7",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "25aae7ef880451c036f52568ec3827948ff2f5e6",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "a3fc652035ea271a60c7bd79005c53a3593a253201d1e530915d0a0e2dd9c100",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "7d1c44a0b00eae61c4ce9e356f477bca6eabbbf5",
+    "path": "src/pydash/collections.py",
+    "package": "pydash",
+    "patch": "77c8cba1aa3cbbf1f96af42a25247e8b215432bc82c64f1c98c20ee2f86fe3a1",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "d30beddf9f0e24bbc92c067da71bb730b10edb25",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "33845ddae99534688958c2577f697261ce80f096dccecb49eca0404195566499",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "1e068c32707914b31dce7858435993bd6749ac1f",
+    "path": "src/pydash/strings.py",
+    "package": "pydash",
+    "patch": "3774cdc2f2f60cc5e5a81b6e1b12a56aadc08dac8d32d0fa033de8b737a5db2f",
+    "created": false,
+    "sample": "eligible"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "sha": "44a3cc49c7ed4c3068f8e462527fe7aa1cf3342a",
+    "path": "more_itertools/more.py",
+    "package": "more_itertools",
+    "patch": "aff8fa6c494df01ced5062f17c5f73ee5236f6b3fcb1201d0e89b03e04af802e",
+    "created": false,
+    "sample": "eligible"
+  }
+]
