@@ -1,21 +1,37 @@
 # AGCRA setup
 
-## Review a public PR without posting
+## Private GitHub App on Render
 
-Install the [quick start dependencies](../README.md#quick-start). In a new checkout, copy `.env.example` to `.env`. Leave an existing `.env` in place. Set `GROQ_API_KEY` from the [Groq console](https://console.groq.com/keys), `LLM_PROVIDER=groq` and `REVIEW_MODEL=openai/gpt-oss-120b`.
+1. Use the repository Dockerfile for a single free web service with port 8000 and health check `/health`. Set `LLM_PROVIDER=groq`, `GROQ_API_KEY`, `REVIEW_MODEL`, `GROQ_FALLBACK_MODEL` and `TARGET_REPO=owner/repository`. The allowlist accepts comma-separated full names. No wildcard is implied.
+2. Create a dedicated Postgres database with the vector extension available. Set the service's `DATABASE_URL` to the direct TLS connection string. The first startup creates the extension and tables. Leave `REDIS_URL` unset for an embedded worker. Run a single web process in this mode.
+3. Install the production dependencies locally. Run `python -m scripts.register_app --origin https://YOUR-SERVICE.onrender.com --name YOUR-UNIQUE-APP --owner-id YOUR-NUMERIC-GITHUB-ID` and open the loopback URL printed by the command. Review the private GitHub App manifest and select only repositories that should be reviewed.
+4. Transfer the individual keys in the generated `.env.app` to the service environment. Preserve literal backslash-n sequences in the PEM. Keep these files private. The script refuses to overwrite an existing credentials file. The webhook uses `/webhook` and the sign-in callback uses `/auth/callback` on the specified HTTPS origin.
+5. Deploy and check `/health` for the running revision. Open a small test PR. Check for a successful App delivery, one review on that commit, and a completed job in the console. Retire the old repository webhook after the switch. App mode uses short-lived, repository-scoped installation tokens. No personal token is needed for webhook jobs.
+6. Sign in as the configured numeric owner to view the latest 100 jobs across allowlisted repositories. Unauthenticated visitors see only the landing page. Session cookies expire after eight hours. Feedback and rule writes require the configured origin.
 
-```bash
-python scripts/run_review.py --repo DarkKnight765/Autonomous_GitHub_Code_Review_Agent --pr 5 --public --dry-run
+On rollback to a PAT-only build, restore the matching repository webhook secret, token and webhook before sending more events. Preserve the database. Changing an app secret without updating its sender prevents signed deliveries.
+
+## Local operation
+
+Copy `.env.example` to `.env`. For a PAT webhook use a repository-scoped token with read access to contents and read/write access to pull requests, a random webhook secret and the same allowlist. Configure GitHub for JSON pull request events only. Keep the service on loopback unless you have a trusted HTTPS endpoint. The default Compose stack mounts only `.env`. The native Python process also reads `.env.app` when present, with process variables taking precedence.
+
+```sh
+docker compose up --build -d
+curl http://127.0.0.1:8000/health
 ```
 
-The CLI reads public GitHub data anonymously. The selected model receives file contents, the diff and any enabled context. Keep the generated review JSON private.
+For an isolated worker test, stop the local service or choose a different host port with `PORT`. This stack uses a local-only development database and Redis on the Compose network. The check submits a job outside the allowlist, so the worker skips it before calling GitHub or Groq.
 
-## Connect a repository
+```sh
+docker compose -p agcra-check -f compose.yaml -f compose.worker.yaml up -d --build --wait
+docker compose -p agcra-check -f compose.yaml -f compose.worker.yaml exec -T webhook python -m scripts.check_stack
+docker compose -p agcra-check -f compose.yaml -f compose.worker.yaml down
+```
 
-1. Create a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) restricted to the target repository. Grant [Contents read access](https://docs.github.com/en/rest/repos/contents#get-repository-content) and [Pull requests read and write access](https://docs.github.com/en/rest/pulls/reviews#create-a-review-for-a-pull-request) for posting.
-2. Set `GITHUB_TOKEN` and `TARGET_REPO=owner/repository` in `.env`. Generate a separate `GITHUB_WEBHOOK_SECRET` with `python -c "import secrets; print(secrets.token_hex(32))"`.
-3. Run `python start_agent.py --check`. A GitHub 401 means the token is rejected. Check the token before enabling posting. Test an authenticated run with `--dry-run` and without `--public`.
-4. Run `python start_agent.py` to listen on loopback. For a temporary public endpoint, install `pyngrok`, set `NGROK_AUTH_TOKEN` from [ngrok](https://ngrok.com/docs/gateway/agent/authtokens) and run `python start_agent.py --tunnel` instead. Revoke any previously exposed token.
-5. In the target repository's webhook settings, enter the public HTTPS endpoint ending in `/webhook`, choose `application/json`, enter the same webhook secret and select pull request events. The listener rejects missing signatures and unrelated repositories.
+## Operations
 
-Store secrets only in environment variables or the ignored `.env`. Never commit them or paste them into issues. After a key change, restart the listener and update any separately deployed service.
+- **Delivery** handles opened, synchronized, reopened and ready-for-review events for open, non-draft pull requests. Invalid signatures and unlisted repositories are rejected. Jobs have a 180-second lease renewed every 50 seconds, a 15-minute processing timeout, and at most three attempts with 30- and 60-second retry delays. After a final failure, inspect the error and submit a corrected commit. Replaying a completed delivery does not trigger a second review.
+- **Storage** keeps job metadata, finding titles, feedback and rules in SQL. The cache can contain source and generated text. Entries expire logically after seven days and are purged on new work. Database vectors live for eight days. Repository contexts and changed code may be sent to the configured model provider. Only enable this integration for approved repositories.
+- **Scaling** uses the same SQL job table in both modes. With `REDIS_URL`, start `arq src.worker.WorkerSettings` separately. Redis signals pending work and a periodic scan recovers missed signals. Without Redis the embedded worker drains on startup and sleeps until the next job or retry. Health counters reflect the current web process. Use the dashboard for durable history.
+- **Models** use Groq by default. The fallback applies only to unavailable or retired models. Rate limits may defer a review. Set `EMBEDDING_MODE=minilm` only on a larger worker with `sentence-transformers` installed and `all-MiniLM-L6-v2` already cached. The default hash vectors use no model downloads at runtime.
+- **Observability** supports `OTEL_EXPORTER_OTLP_ENDPOINT` for job spans. Set both `USD_PER_M_INPUT` and `USD_PER_M_OUTPUT` for optional single-model cost estimates. The console reports the latest attempt and excludes earlier attempts from token totals. Leave rates empty to omit estimates.

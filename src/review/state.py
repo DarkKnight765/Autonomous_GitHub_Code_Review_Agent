@@ -17,7 +17,7 @@ def _list_reducer(existing: list, new: list) -> list:
 
 
 class ReviewFinding(TypedDict):
-    """A single review finding from Claude's analysis."""
+    """A single review finding from the review pipeline."""
 
     file: str  # path to file
     line: int  # line number in new file version
@@ -41,6 +41,13 @@ class ReviewState(TypedDict, total=False):
     repo: str  # "owner/repo"
     pr_number: int
     dry_run: bool
+    expected_head: str
+    profile: str
+    contexts: dict
+    index_stats: dict
+    rules: dict
+    coverage: list[str]
+    candidates: Annotated[list[dict], _list_reducer]
     public: bool  # Anonymous, read-only GitHub access
 
     # ── Fetched Data (set by fetch nodes) ───────────────────────

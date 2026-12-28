@@ -78,7 +78,7 @@ class PullRequestEvent(BaseModel):
     def is_reviewable(self) -> bool:
         """Check if this event should trigger a review."""
         return (
-            self.action in ("opened", "synchronize")
+            self.action in ("opened", "synchronize", "ready_for_review", "reopened")
             and self.pull_request.state == "open"
             and not self.pull_request.draft
         )

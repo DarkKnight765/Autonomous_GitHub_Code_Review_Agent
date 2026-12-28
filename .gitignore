@@ -15,6 +15,12 @@ env/
 
 # ─── Environment Variables (secrets) ────────────────────────────
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*.db-shm
+*.db-wal
 
 # ─── Data (generated at runtime) ────────────────────────────────
 data/

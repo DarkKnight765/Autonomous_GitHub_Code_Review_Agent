@@ -10,9 +10,16 @@ from __future__ import annotations
 import json
 import logging
 import os
+import threading
+import time
 
 from src.config import load_settings
-from src.github_client.client import GitHubReviewClient, ReviewComment, ReviewSubmission
+from src.github_client.client import (
+    GitHubReviewClient,
+    ReviewComment,
+    ReviewSubmission,
+    github_token,
+)
 from src.github_client.diff_parser import DiffParser, format_diff_for_review
 from src.review.prompts import (
     CHUNK_REVIEW_SYSTEM,
@@ -20,9 +27,11 @@ from src.review.prompts import (
     SUMMARY_SYSTEM,
     SUMMARY_USER,
 )
+from src.review.specialists import account, memoized, signatures
 from src.review.state import ReviewState
 
 logger = logging.getLogger(__name__)
+_groq_slots = threading.BoundedSemaphore(2)
 
 
 def call_llm(system: str, user: str) -> str:
@@ -40,35 +49,55 @@ def call_llm(system: str, user: str) -> str:
         from groq import APIStatusError, Groq
 
         def complete(model_id: str) -> str:
-            response = client.chat.completions.create(
-                model=model_id,
-                messages=[
-                    {"role": "system", "content": system},
-                    {"role": "user", "content": user},
-                ],
-                max_tokens=4096,
-            )
+            options = {"reasoning_effort": "low"} if model_id.startswith("openai/gpt-oss-") else {}
+            with _groq_slots:
+                for attempt in range(3):
+                    try:
+                        response = client.chat.completions.create(
+                            model=model_id,
+                            messages=[
+                                {"role": "system", "content": system},
+                                {"role": "user", "content": user},
+                            ],
+                            max_completion_tokens=2048,
+                            **options,
+                        )
+                        break
+                    except APIStatusError as exc:
+                        wait = exc.response.headers.get("retry-after")
+                        if (
+                            attempt == 2
+                            or exc.status_code != 429
+                            or not wait
+                            or not wait.isdigit()
+                            or int(wait) > 65
+                        ):
+                            raise
+                        time.sleep(int(wait) + 1)
+            account(response, model_id)
             return response.choices[0].message.content
 
-        with Groq(api_key=settings.groq_api_key) as client:
+        with Groq(api_key=settings.groq_api_key, timeout=45.0, max_retries=0) as client:
             try:
-                return complete(model)
+                return memoized(system, user, model, lambda: complete(model))
             except APIStatusError as exc:
                 fallback = settings.groq_fallback_model
                 body = exc.body if isinstance(exc.body, dict) else {}
                 error = body.get("error", body)
                 code = error.get("code") if isinstance(error, dict) else None
                 unavailable = exc.status_code == 404 or code in (
-                    "model_decommissioned", "model_not_found",
+                    "model_decommissioned",
+                    "model_not_found",
                 )
                 if not unavailable or not fallback or fallback == model:
                     raise
                 logger.warning("Groq model %s unavailable, using %s", model, fallback)
-                return complete(fallback)
+                return memoized(system, user, fallback, lambda: complete(fallback))
 
     elif provider == "gemini":
         from google import genai
         from google.genai import types
+
         api_key = settings.gemini_api_key
         client = genai.Client(api_key=api_key)
         response = client.models.generate_content(
@@ -83,6 +112,7 @@ def call_llm(system: str, user: str) -> str:
 
     else:  # anthropic
         from anthropic import Anthropic
+
         api_key = settings.anthropic_api_key
         client = Anthropic(api_key=api_key)
         response = client.messages.create(
@@ -96,6 +126,7 @@ def call_llm(system: str, user: str) -> str:
 
 # ── Node 1: Fetch Diff ─────────────────────────────────────────
 
+
 def fetch_diff(state: ReviewState) -> dict:
     """
     Fetch the PR diff and metadata from GitHub.
@@ -106,12 +137,20 @@ def fetch_diff(state: ReviewState) -> dict:
     pr_number = state["pr_number"]
     logger.info(f"📥 Fetching diff for {repo} PR #{pr_number}")
 
-    token = None if state.get("public") else load_settings().github_token
+    token = None if state.get("public") else github_token()
 
     with GitHubReviewClient(token=token) as client:
         # Fetch metadata
         pr_metadata = client.get_pr_metadata(repo, pr_number)
 
+        if state.get("expected_head") and (
+            pr_metadata.get("head_sha") != state["expected_head"]
+            or pr_metadata.get("state") != "open"
+            or pr_metadata.get("draft")
+        ):
+            from src.worker import Superseded
+
+            raise Superseded()
         # Fetch file changes
         file_changes = client.get_pr_diff(repo, pr_number)
 
@@ -122,29 +161,31 @@ def fetch_diff(state: ReviewState) -> dict:
     # Convert to serializable dicts for state
     diff_chunks = []
     for fd in file_diffs:
-        diff_chunks.append({
-            "file_path": fd.file_path,
-            "total_additions": fd.total_additions,
-            "total_deletions": fd.total_deletions,
-            "formatted": format_diff_for_review(fd),
-            "hunks": [
-                {
-                    "old_start": h.old_start,
-                    "new_start": h.new_start,
-                    "section_header": h.section_header,
-                    "lines": [
-                        {
-                            "content": ln.content,
-                            "line_type": ln.line_type,
-                            "new_line_number": ln.new_line_number,
-                            "diff_position": ln.diff_position,
-                        }
-                        for ln in h.lines
-                    ],
-                }
-                for h in fd.hunks
-            ],
-        })
+        diff_chunks.append(
+            {
+                "file_path": fd.file_path,
+                "total_additions": fd.total_additions,
+                "total_deletions": fd.total_deletions,
+                "formatted": format_diff_for_review(fd),
+                "hunks": [
+                    {
+                        "old_start": h.old_start,
+                        "new_start": h.new_start,
+                        "section_header": h.section_header,
+                        "lines": [
+                            {
+                                "content": ln.content,
+                                "line_type": ln.line_type,
+                                "new_line_number": ln.new_line_number,
+                                "diff_position": ln.diff_position,
+                            }
+                            for ln in h.lines
+                        ],
+                    }
+                    for h in fd.hunks
+                ],
+            }
+        )
 
     logger.info(
         f"📋 Parsed {len(diff_chunks)} files, "
@@ -153,6 +194,7 @@ def fetch_diff(state: ReviewState) -> dict:
 
     return {
         "diff_chunks": diff_chunks,
+        "coverage": [f.filename for f in file_changes if not f.patch or not f.additions],
         "pr_metadata": pr_metadata,
         "errors": [],
     }
@@ -160,11 +202,12 @@ def fetch_diff(state: ReviewState) -> dict:
 
 # ── Node 2: Fetch File Context ─────────────────────────────────
 
+
 def fetch_file_context(state: ReviewState) -> dict:
     """
     Fetch full file content for each changed file.
 
-    Gives Claude surrounding context beyond just the diff hunk.
+    Gives the reviewer surrounding context beyond just the diff hunk.
     Populates: file_contents
     """
     repo = state["repo"]
@@ -174,7 +217,7 @@ def fetch_file_context(state: ReviewState) -> dict:
 
     logger.info(f"📄 Fetching file contents for {len(diff_chunks)} files")
 
-    token = None if state.get("public") else load_settings().github_token
+    token = None if state.get("public") else github_token()
 
     file_contents: dict[str, str] = {}
     errors: list[str] = []
@@ -190,8 +233,8 @@ def fetch_file_context(state: ReviewState) -> dict:
                         content = content[:15000] + "\n\n... (truncated, file too large)"
                     file_contents[file_path] = content
             except Exception as e:
-                logger.warning(f"Could not fetch {file_path}: {e}")
-                errors.append(f"Could not fetch {file_path}: {e}")
+                logger.warning(f"Could not fetch {file_path}: {type(e).__name__}")
+                errors.append(f"Could not fetch {file_path}: {type(e).__name__}")
 
     logger.info(f"📄 Fetched content for {len(file_contents)}/{len(diff_chunks)} files")
 
@@ -203,53 +246,30 @@ def fetch_file_context(state: ReviewState) -> dict:
 
 # ── Node 3: Query RAG ──────────────────────────────────────────
 
+
 def query_rag(state: ReviewState) -> dict:
-    """
-    Query ChromaDB for similar code patterns.
-
-    Populates: similar_patterns
-    """
-    diff_chunks = state.get("diff_chunks", [])
-    logger.info("🔍 Querying RAG for similar patterns...")
-
-    similar_patterns: list[str] = []
-
-    # Skip RAG if explicitly disabled or if chroma_db doesn't exist (e.g. cloud deploy)
-    rag_enabled = os.getenv("RAG_ENABLED", "true").lower() != "false"
-    chroma_path = os.getenv("CHROMA_DB_PATH", "./data/chroma_db")
-    if not rag_enabled or not os.path.exists(chroma_path):
-        logger.info("⏭ RAG skipped (not available on this deployment).")
-        return {"similar_patterns": similar_patterns}
+    """Retrieve per-file citations from the current PR head, including unchanged callers."""
+    if os.getenv("RAG_ENABLED", "true").lower() == "false" or state.get("profile") == "baseline":
+        return {}
+    from src.rag.repository import index_snapshot
+    from src.storage import store
 
     try:
-        from src.rag.retriever import PatternRetriever
+        with GitHubReviewClient(token=None if state.get("public") else github_token()) as client:
+            entries, read = client.snapshot(state["repo"], state["pr_metadata"]["head_sha"])
+            contexts, stats = index_snapshot(
+                state["repo"],
+                entries,
+                read,
+                store(),
+                state["diff_chunks"],
+                os.getenv("EMBEDDING_MODE", "hash"),
+            )
+            return {"contexts": contexts, "index_stats": stats}
+    except Exception as exc:
+        logger.warning("Repository context unavailable (%s)", type(exc).__name__)
+        return {"index_stats": {"unavailable": True}}
 
-        retriever = PatternRetriever()
-
-        # Query for each diff chunk
-        for chunk in diff_chunks[:5]:  # limit to 5 files to avoid overloading
-            formatted = chunk.get("formatted", "")
-            if formatted:
-                results = retriever.find_similar(formatted, n_results=3)
-                for r in results:
-                    pattern = f"[{r.get('file_path', 'unknown')}]\n{r.get('content', '')}"
-                    if pattern not in similar_patterns:
-                        similar_patterns.append(pattern)
-
-        logger.info(f"🔍 Found {len(similar_patterns)} similar patterns")
-
-    except ImportError:
-        logger.info("⏭ RAG not available (ChromaDB not indexed). Skipping.")
-    except Exception as e:
-        logger.warning(f"⚠ RAG query failed: {e}")
-
-    return {
-        "similar_patterns": similar_patterns,
-        "errors": [],
-    }
-
-
-# ── Node 4: Load Feedback ──────────────────────────────────────
 
 def load_feedback(state: ReviewState) -> dict:
     """
@@ -265,22 +285,32 @@ def load_feedback(state: ReviewState) -> dict:
     try:
         from src.feedback.store import FeedbackStore
 
-        store = FeedbackStore()
-        past_dismissed = store.get_dismissed_patterns(repo, limit=50)
+        with FeedbackStore() as feedback:
+            past_dismissed = feedback.get_dismissed_patterns(repo, limit=50)
+        from src.storage import store
+
+        db = store()
+        for job in db.history([repo.lower()], limit=20):
+            past_dismissed.extend(
+                f["title"] for f in job.get("findings", []) if f.get("vote") == "dismissed"
+            )
+        rules = db.rules(repo)
         logger.info(f"📚 Loaded {len(past_dismissed)} dismissed patterns")
 
     except ImportError:
         logger.info("⏭ Feedback store not available. Skipping.")
     except Exception as e:
-        logger.warning(f"⚠ Feedback load failed: {e}")
+        logger.warning(f"⚠ Feedback load failed: {type(e).__name__}")
 
     return {
         "past_dismissed": past_dismissed,
+        "rules": locals().get("rules", {}),
         "errors": [],
     }
 
 
 # ── Node 5: Review Chunks (Core AI Node) ───────────────────────
+
 
 def review_chunks(state: ReviewState) -> dict:
     """
@@ -288,7 +318,7 @@ def review_chunks(state: ReviewState) -> dict:
 
     This is the core AI node. For each changed file, builds a prompt
     with the diff, file context, similar patterns, and dismissed
-    patterns, then calls Claude and parses the structured JSON response.
+    patterns, then calls the configured model and parses the structured JSON response.
 
     Populates: findings
     """
@@ -301,16 +331,18 @@ def review_chunks(state: ReviewState) -> dict:
     logger.info(f"🤖 Reviewing {len(diff_chunks)} file diffs with LLM...")
 
     # Build dismissed patterns context
-    dismissed_text = "None" if not past_dismissed else "\n".join(
-        f"- {p}" for p in past_dismissed[:20]
+    dismissed_text = (
+        "None" if not past_dismissed else "\n".join(f"- {p}" for p in past_dismissed[:20])
     )
 
     # Build similar patterns context
-    patterns_text = "No codebase patterns indexed." if not similar_patterns else "\n\n".join(
-        similar_patterns[:10]
+    patterns_text = (
+        "No codebase patterns indexed."
+        if not similar_patterns
+        else "\n\n".join(similar_patterns[:10])
     )
 
-    all_findings: list[dict] = []
+    all_findings: list[dict] = signatures(state)
     errors: list[str] = []
 
     for chunk in diff_chunks:
@@ -320,12 +352,18 @@ def review_chunks(state: ReviewState) -> dict:
         if not formatted_diff.strip():
             continue
 
+        if state.get("contexts"):
+            from src.review.specialists import evidence
+
+            patterns_text = evidence(state, file_path)
         # Get full file context
         file_context = file_contents.get(file_path, "(full file content not available)")
 
         # Build the system prompt with dismissed patterns
         system_prompt = CHUNK_REVIEW_SYSTEM.format(dismissed_patterns=dismissed_text)
 
+        if state.get("rules", {}).get("guidance"):
+            system_prompt += "\nRepository guidance: " + state["rules"]["guidance"]
         # Build the user prompt
         user_prompt = CHUNK_REVIEW_USER.format(
             pr_title=pr_metadata.get("title", ""),
@@ -350,7 +388,9 @@ def review_chunks(state: ReviewState) -> dict:
             # Add diff position mapping for each finding
             for finding in findings:
                 finding["file"] = file_path  # ensure correct file path
-                anchor = _find_added_line(chunk, finding.get("line"), finding.pop("source_line", ""))
+                anchor = _find_added_line(
+                    chunk, finding.get("line"), finding.pop("source_line", "")
+                )
                 if anchor:
                     finding["line"] = anchor["new_line_number"]
                 # Leave ambiguous locations in the summary instead of guessing.
@@ -358,9 +398,7 @@ def review_chunks(state: ReviewState) -> dict:
 
             all_findings.extend(findings)
 
-            logger.info(
-                f"  📝 {file_path}: {len(findings)} findings"
-            )
+            logger.info(f"  📝 {file_path}: {len(findings)} findings")
 
         except json.JSONDecodeError as e:
             logger.error(f"  ❌ Failed to parse model response for {file_path}: {e}")
@@ -396,6 +434,7 @@ def _find_added_line(chunk: dict, number: int | None, source: str) -> dict | Non
 
 # ── Node 6: Aggregate Findings ─────────────────────────────────
 
+
 def aggregate_findings(state: ReviewState) -> dict:
     """
     Deduplicate, sort, and filter findings.
@@ -412,17 +451,14 @@ def aggregate_findings(state: ReviewState) -> dict:
 
     settings = load_settings(public=bool(state.get("public")))
     max_findings = settings.max_findings_per_pr
-    min_severity = settings.min_severity
+    min_severity = state.get("rules", {}).get("min_severity", settings.min_severity)
 
     # Severity ordering
     severity_rank = {"high": 0, "medium": 1, "low": 2}
     min_rank = severity_rank.get(min_severity, 2)
 
     # Filter by minimum severity
-    filtered = [
-        f for f in findings
-        if severity_rank.get(f.get("severity", "low"), 2) <= min_rank
-    ]
+    filtered = [f for f in findings if severity_rank.get(f.get("severity", "low"), 2) <= min_rank]
 
     # Deduplicate by file + line + title
     seen = set()
@@ -451,11 +487,12 @@ def aggregate_findings(state: ReviewState) -> dict:
 
 # ── Node 7: Generate Summary ───────────────────────────────────
 
+
 def generate_summary(state: ReviewState) -> dict:
     """
     Generate the final summary comment with quality score.
 
-    Calls Claude to produce a polished markdown summary based on
+    Calls the configured model to produce a polished markdown summary based on
     all aggregated findings.
 
     Populates: summary, quality_score, top_concerns
@@ -468,6 +505,14 @@ def generate_summary(state: ReviewState) -> dict:
     if state.get("errors"):
         return {"summary": "Review incomplete. No comments posted.", "review_posted": False}
     logger.info("Generating review summary...")
+
+    count = sum(bool(chunk.get("total_additions", 1)) for chunk in state.get("diff_chunks", []))
+    if not count and state.get("coverage"):
+        return {
+            "summary": "No added text lines to review. Binary changes and deletions require manual review.",
+            "top_concerns": [],
+            "errors": [],
+        }
 
     # Build findings JSON for the prompt
     findings_json = json.dumps(findings, indent=2) if findings else "No issues found."
@@ -486,8 +531,11 @@ def generate_summary(state: ReviewState) -> dict:
     try:
         body = call_llm(system=SUMMARY_SYSTEM, user=user_prompt).strip()
         lines = body.splitlines()
-        if (len(lines) >= 2 and lines[0].strip().lower() in {"```markdown", "```md", "```"}
-                and lines[-1].strip() == "```"):
+        if (
+            len(lines) >= 2
+            and lines[0].strip().lower() in {"```markdown", "```md", "```"}
+            and lines[-1].strip() == "```"
+        ):
             body = "\n".join(lines[1:-1]).strip()
         if not body:
             raise ValueError("Empty review summary")
@@ -515,12 +563,19 @@ def generate_summary(state: ReviewState) -> dict:
         summary = (
             "## 🤖 AGCRA — Automated Code Review\n\n"
             f"**Quality score** {quality_score}/10 · "
-            f"**Files reviewed** {len(state.get('diff_chunks', []))} · "
+            f"**Files reviewed** {count} · "
             f"**Issues found** {len(findings)} "
             f"({high_count} high, {medium_count} medium, {low_count} low)\n\n"
             f"{body}"
         )
 
+        skipped = state.get("coverage", [])
+        if skipped:
+            summary += f"\n\n_Excluded {len(skipped)} files without reviewable additions._"
+        if state.get("index_stats", {}).get("unavailable"):
+            summary += "\n\n_Repository context was unavailable. Reviewed the patch only._"
+        elif state.get("index_stats", {}).get("skipped"):
+            summary += "\n\n_Repository context was limited by the indexing budget._"
         # Extract top concerns
         top_concerns = []
         for f in findings[:3]:
@@ -537,7 +592,7 @@ def generate_summary(state: ReviewState) -> dict:
         }
 
     except Exception as e:
-        logger.error(f"❌ Summary generation failed: {e}")
+        logger.error(f"❌ Summary generation failed: {type(e).__name__}")
         # Fallback summary
         return {
             "summary": (
@@ -547,11 +602,12 @@ def generate_summary(state: ReviewState) -> dict:
             ),
             "quality_score": 5,
             "top_concerns": [],
-            "errors": [f"Summary generation failed: {e}"],
+            "errors": [f"Summary generation failed: {type(e).__name__}"],
         }
 
 
 # ── Node 8: Post Results ───────────────────────────────────────
+
 
 def post_results(state: ReviewState) -> dict:
     """
@@ -571,7 +627,7 @@ def post_results(state: ReviewState) -> dict:
         return {"review_posted": False}
     logger.info("Posting review to %s #%s", repo, pr_number)
     settings = load_settings()
-    token = settings.github_token
+    token = github_token()
     review_event = settings.review_event
 
     try:
@@ -604,8 +660,22 @@ def post_results(state: ReviewState) -> dict:
                         )
                     )
 
-            # Post the review with inline comments
-            if inline_comments:
+            # Publish inline findings and summary in one commit-pinned request for webhook jobs.
+            head = state.get("expected_head")
+            if head:
+                marker = f"<!-- agcra:{head} -->"
+                if not client.already_reviewed(repo, pr_number, marker):
+                    client.post_review(
+                        repo,
+                        pr_number,
+                        ReviewSubmission(
+                            body=summary + "\n\n" + marker,
+                            event=review_event if inline_comments else "COMMENT",
+                            comments=inline_comments,
+                            commit_sha=head,
+                        ),
+                    )
+            elif inline_comments:
                 submission = ReviewSubmission(
                     body=f"AGCRA found {len(findings)} issue(s) in this PR.",
                     event=review_event,
@@ -614,7 +684,7 @@ def post_results(state: ReviewState) -> dict:
                 client.post_review(repo, pr_number, submission)
 
             # Post the summary as a separate issue comment
-            if summary:
+            if summary and not head:
                 client.post_issue_comment(repo, pr_number, summary)
 
         logger.info(
@@ -642,7 +712,7 @@ def post_results(state: ReviewState) -> dict:
         }
 
     except Exception as e:
-        logger.error(f"❌ Failed to post results: {e}", exc_info=True)
+        logger.error(f"❌ Failed to post results: {type(e).__name__}")
         return {
             "review_posted": False,
             "errors": [f"Failed to post results: {e}"],

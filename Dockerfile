@@ -12,6 +12,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements-prod.txt .
 RUN pip install --no-cache-dir -r requirements-prod.txt
 
+ENV TIKTOKEN_CACHE_DIR=/app/token-cache
+RUN python -c "import tiktoken; tiktoken.get_encoding('cl100k_base')"
+
 # Copy source code
 COPY src/ ./src/
 COPY scripts/ ./scripts/
@@ -28,4 +31,4 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
     CMD python -c "import httpx; httpx.get('http://localhost:8000/health').raise_for_status()" || exit 1
 
 # Run the webhook server
-CMD ["python", "-m", "uvicorn", "src.webhook.app:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["python", "-m", "uvicorn", "src.webhook.app:app", "--no-access-log", "--host", "0.0.0.0", "--port", "8000"]

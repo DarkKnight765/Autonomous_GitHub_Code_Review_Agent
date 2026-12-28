@@ -1,0 +1,46 @@
+# Isolated development stack. Only the web port is published.
+x-queue: &queue
+  DATABASE_URL: postgresql://review:local-dev@postgres:5432/reviews
+  REDIS_URL: redis://redis:6379/0
+  REVIEW_PROFILE: specialists
+  RAG_ENABLED: "true"
+
+x-ready: &ready
+  postgres:
+    condition: service_healthy
+  redis:
+    condition: service_healthy
+
+services:
+  webhook:
+    environment: *queue
+    depends_on: *ready
+  worker:
+    build: .
+    command: ["arq", "src.worker.WorkerSettings"]
+    environment: *queue
+    depends_on: *ready
+    volumes:
+      - ./.env:/app/.env:ro
+    healthcheck:
+      disable: true
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: review
+      POSTGRES_PASSWORD: local-dev
+      POSTGRES_DB: reviews
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "review", "-d", "reviews"]
+      interval: 3s
+      retries: 15
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 15
+volumes:
+  pgdata:

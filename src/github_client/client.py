@@ -7,7 +7,10 @@ review pipeline: fetching PRs, reading diffs, posting review comments.
 
 from __future__ import annotations
 
+import base64
 import logging
+import os
+from contextvars import ContextVar
 from dataclasses import dataclass, field
 
 from github import Auth, Github
@@ -15,6 +18,29 @@ from github.PullRequest import PullRequest
 from github.Repository import Repository
 
 logger = logging.getLogger(__name__)
+installation_token = ContextVar("installation_token", default=None)
+
+
+def github_token():
+    return installation_token.get() or os.getenv("GITHUB_TOKEN") or None
+
+
+def app_credential(settings, installation: int, repo: str) -> str:
+    """Mint a short-lived credential scoped to this repository."""
+    import httpx
+
+    auth = Auth.AppAuth(settings.app_id, settings.app_key)
+    result = httpx.post(
+        f"https://api.github.com/app/installations/{int(installation)}/access_tokens",
+        headers={"Authorization": "Bearer " + auth.create_jwt()},
+        json={
+            "repositories": [repo.split("/")[1]],
+            "permissions": {"contents": "read", "pull_requests": "write"},
+        },
+        timeout=20,
+    )
+    result.raise_for_status()
+    return result.json()["token"]
 
 
 @dataclass
@@ -46,6 +72,7 @@ class ReviewSubmission:
     body: str  # summary comment
     event: str = "COMMENT"  # COMMENT, APPROVE, REQUEST_CHANGES
     comments: list[ReviewComment] = field(default_factory=list)
+    commit_sha: str = ""
 
 
 class GitHubReviewClient:
@@ -73,6 +100,41 @@ class GitHubReviewClient:
 
     # ── Read Operations ─────────────────────────────────────────
 
+    def snapshot(self, repo: str, head: str):
+        """Use blob IDs instead of checking out or executing a contributor's code."""
+        project = self._get_repo(repo)
+        tree = project.get_git_tree(head, recursive=True)
+        if tree.truncated:
+            raise ValueError("GitHub returned an incomplete tree")
+        entries = [
+            (item.path, item.sha, item.size or 0)
+            for item in tree.tree
+            if item.type == "blob" and item.mode in {"100644", "100755"}
+        ]
+
+        def read(path, sha):
+            try:
+                return base64.b64decode(project.get_git_blob(sha).content).decode("utf-8")
+            except UnicodeDecodeError:
+                return ""
+
+        return entries, read
+
+    def already_reviewed(self, repo: str, number: int, marker: str) -> bool:
+        slug = os.getenv("GITHUB_APP_SLUG", "").lower()
+        author = slug + "[bot]" if installation_token.get() and slug else None
+        for review in self._get_pr(repo, number).get_reviews():
+            if marker not in (review.body or "") or not review.user:
+                continue
+            if not author:
+                author = self._gh.get_user().login.lower()
+            if (
+                review.user.login.lower() == author
+                and marker == f"<!-- agcra:{review.commit_id} -->"
+            ):
+                return True
+        return False
+
     def get_pr_metadata(self, repo_full_name: str, pr_number: int) -> dict:
         """
         Get pull request metadata.
@@ -96,6 +158,7 @@ class GitHubReviewClient:
             "html_url": pr.html_url,
             "created_at": str(pr.created_at),
             "draft": pr.draft,
+            "state": pr.state,
         }
 
     def get_pr_diff(self, repo_full_name: str, pr_number: int) -> list[FileChange]:
@@ -122,10 +185,7 @@ class GitHubReviewClient:
                 )
             )
 
-        logger.info(
-            f"Fetched {len(changes)} file changes for "
-            f"{repo_full_name} PR #{pr_number}"
-        )
+        logger.info(f"Fetched {len(changes)} file changes for {repo_full_name} PR #{pr_number}")
         return changes
 
     def get_pr_file_list(self, repo_full_name: str, pr_number: int) -> list[str]:
@@ -189,7 +249,13 @@ class GitHubReviewClient:
             )
 
         # Post the review
+        kwargs = {}
+        if submission.commit_sha:
+            if pr.head.sha != submission.commit_sha or pr.state != "open" or pr.draft:
+                raise ValueError("PR head or reviewable state changed")
+            kwargs["commit"] = self._get_repo(repo_full_name).get_commit(submission.commit_sha)
         pr.create_review(
+            **kwargs,
             body=submission.body,
             event=submission.event,
             comments=comments if comments else [],
@@ -215,9 +281,7 @@ class GitHubReviewClient:
         pr = self._get_pr(repo_full_name, pr_number)
         pr.create_issue_comment(body)
 
-        logger.info(
-            f"💬 Posted issue comment on {repo_full_name} PR #{pr_number}"
-        )
+        logger.info(f"💬 Posted issue comment on {repo_full_name} PR #{pr_number}")
 
     # ── Cleanup ─────────────────────────────────────────────────
 

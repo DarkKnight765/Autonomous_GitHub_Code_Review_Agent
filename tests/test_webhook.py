@@ -26,11 +26,17 @@ class SignedClient(TestClient):
 
 
 @pytest.fixture
-def app():
-    return create_app(settings=Settings(
-        github_token="test-token", groq_api_key="test-key",
-        github_webhook_secret="test-secret", target_repo="owner/repo",
-    ))
+def app(monkeypatch, tmp_path):
+    monkeypatch.setenv("AGCRA_DB", str(tmp_path / "inbox.db"))
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    return create_app(
+        settings=Settings(
+            github_token="test-token",
+            groq_api_key="test-key",
+            github_webhook_secret="test-secret",
+            target_repo="owner/repo",
+        )
+    )
 
 
 @pytest.fixture
@@ -43,6 +49,7 @@ def client(app):
 
 # ── Health Check ────────────────────────────────────────────────
 
+
 def test_health_check(client):
     response = client.get("/health")
     assert response.status_code == 200
@@ -52,6 +59,7 @@ def test_health_check(client):
 
 
 # ── Webhook — Non-PR Events ────────────────────────────────────
+
 
 def test_webhook_ignores_non_pr_events(client):
     response = client.post(
@@ -146,16 +154,22 @@ def test_webhook_handles_invalid_payload(client):
 def test_rejects_unsigned_or_invalid_requests(app):
     with TestClient(app) as client:
         assert client.post("/webhook", json={}).status_code == 403
-        assert client.post("/webhook", json={}, headers={
-            "X-Hub-Signature-256": "sha256=invalid"
-        }).status_code == 403
+        assert (
+            client.post(
+                "/webhook", json={}, headers={"X-Hub-Signature-256": "sha256=invalid"}
+            ).status_code
+            == 403
+        )
 
 
 def test_wrong_repo_is_rejected(client):
     response = client.post(
-        "/webhook", json={**SAMPLE_PR_PAYLOAD, "repository": {
-            **SAMPLE_PR_PAYLOAD["repository"], "full_name": "other/project"
-        }}, headers={"X-GitHub-Event": "pull_request"},
+        "/webhook",
+        json={
+            **SAMPLE_PR_PAYLOAD,
+            "repository": {**SAMPLE_PR_PAYLOAD["repository"], "full_name": "other/project"},
+        },
+        headers={"X-GitHub-Event": "pull_request"},
     )
     assert response.status_code == 403
     client.worker.assert_not_awaited()
@@ -170,12 +184,30 @@ def test_missing_secret_fails_closed():
 
 @pytest.mark.asyncio
 async def test_only_completed_reviews_are_counted(app):
-    from src.webhook.app import _run_review
+    from src.worker import drain
 
     with patch("src.review.graph.review_graph.ainvoke", new_callable=AsyncMock) as run:
         run.side_effect = [{"review_posted": False}, {"review_posted": True}]
-        await _run_review("owner/repo", 1, app)
-        assert app.state.failed_count == 1
-        assert app.state.review_count == 0
-        await _run_review("owner/repo", 2, app)
+        app.state.db.enqueue("owner/repo", 1, "abc")
+        await drain(app.state.db, app.state.settings, app)
+        assert app.state.db.history(["owner/repo"])[0]["status"] == "queued"
+        assert app.state.review_count == app.state.failed_count == 0
+        app.state.db.enqueue("owner/repo", 2, "def")
+        await drain(app.state.db, app.state.settings, app)
         assert app.state.review_count == 1
+
+
+def test_idempotent_commit_and_delivery(client):
+    h = {"X-GitHub-Event": "pull_request", "X-GitHub-Delivery": "a"}
+
+    def submit(payload, headers):
+        return client.post("/webhook", json=payload, headers=headers).json()["review_triggered"]
+
+    assert submit(SAMPLE_PR_PAYLOAD, h)
+    assert not submit(SAMPLE_PR_PAYLOAD, {**h, "X-GitHub-Delivery": "b"})
+    newer = jsonlib.loads(jsonlib.dumps(SAMPLE_PR_PAYLOAD))
+    newer["pull_request"]["head"]["sha"] = "def"
+    assert not submit(newer, h)
+    newer["action"] = "ready_for_review"
+    assert submit(newer, {**h, "X-GitHub-Delivery": "c"})
+    assert client.worker.await_count == 2

@@ -52,8 +52,14 @@ def main():
     )
 
     parser.add_argument(
-        "--public", action="store_true",
+        "--public",
+        action="store_true",
         help="Use anonymous GitHub reads for a public PR. Requires --dry-run.",
+    )
+    parser.add_argument(
+        "--profile",
+        choices=["single", "baseline", "specialists", "contracts"],
+        help="Select a review strategy for local comparisons",
     )
     args = parser.parse_args()
     if args.public and not args.dry_run:
@@ -76,6 +82,7 @@ def main():
     initial_state = {
         "repo": args.repo,
         "pr_number": args.pr,
+        "profile": args.profile or os.getenv("REVIEW_PROFILE", "single"),
     }
 
     # Run the graph
@@ -120,7 +127,8 @@ def main():
         output_path = f"review_pr{args.pr}_results.json"
         with open(output_path, "w", encoding="utf-8") as fp:
             serializable = {
-                k: v for k, v in result.items()
+                k: v
+                for k, v in result.items()
                 if isinstance(v, (str, int, float, bool, list, dict, type(None)))
             }
             json.dump(serializable, fp, indent=2)

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGCRA · Review console</title><link rel="stylesheet" href="/assets/console.css"><script defer src="/assets/console.js"></script></head>
+<body>
+<header><div class="wrap top"><a href="/" class="brand"><span>〈/〉</span> AGCRA</a><div class="top"><a href="https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent">GitHub ↗</a><button id="reload" hidden>Refresh</button><form method="post" action="/auth/logout" id="logout" hidden><button>Sign out</button></form></div></div></header>
+<main class="wrap">
+<p id="message" role="status"></p>
+<section id="welcome" hidden>
+<div><div class="label">AGCRA &nbsp; / &nbsp; GITHUB INTEGRATION</div>
+<h1>Code review<br>in context<span>.</span></h1>
+<p>Trace a change across files, inspect verified findings and follow every review from the first commit to the last.</p>
+<a class="primary" href="/auth/login">Sign in with GitHub &nbsp; →</a>
+<small>The private review console is available to its owner.</small></div>
+<div class="art"><svg viewBox="0 0 430 368" aria-label="A code change branches into four review passes before verification" role="img">
+<g fill="none" stroke="#397063" stroke-width="2"><path d="M42 185 H388"/><path d="M42 185 C112 185 65 48 144 48 H285 C362 48 315 185 388 185 M42 185 C112 185 65 137 144 137 H285 C362 137 315 185 388 185 M42 185 C112 185 65 234 144 234 H285 C362 234 315 185 388 185 M42 185 C112 185 65 321 144 321 H285 C362 321 315 185 388 185"/></g>
+<g fill="#182f2c" stroke="#3c5a56"><rect x="132" y="26" width="166" height="44" rx="8"/><rect x="132" y="115" width="166" height="44" rx="8"/><rect x="132" y="212" width="166" height="44" rx="8"/><rect x="132" y="299" width="166" height="44" rx="8"/></g>
+<g fill="#cdebe1" font-size="14" text-anchor="middle" font-family="monospace"><text x="215" y="53">01 / Logic</text><text x="215" y="142">02 / Security</text><text x="215" y="239">03 / Performance</text><text x="215" y="326">04 / Tests</text></g>
+<circle cx="42" cy="185" r="12" stroke="#80eecc" stroke-width="4" fill="#0b1616"/><circle cx="388" cy="185" r="19" fill="#80eecc"/><path d="M379 185 l6 6 12 -13" stroke="#102e25" stroke-width="3" fill="none"/>
+</svg></div></section>
+<section id="console" hidden>
+<div class="line"><div><div class="label" id="provider"></div><h1>Review activity</h1></div><select id="repo" aria-label="Repository"></select></div>
+<div id="metrics"></div><div class="grid"><div>
+<div class="line"><h2>Review history</h2><select id="filter" aria-label="Filter status"><option value="">All statuses</option><option>done</option><option>running</option><option>queued</option><option>failed</option><option>superseded</option></select></div>
+<div id="history"></div></div><aside><h2>Score trend</h2><div class="panel" id="trend"></div>
+<h2>Repository rules</h2><form class="panel" id="rules"><label>Minimum severity<select name="min_severity"><option>low</option><option>medium</option><option>high</option></select></label>
+<label><input name="include_suggestions" type="checkbox"> Include optional suggestions</label>
+<label>Review guidance<textarea name="guidance" maxlength="600" placeholder="e.g. Prioritize API compatibility" rows="4"></textarea></label>
+<button class="primary">Save rules</button></form><a id="install" hidden>Manage GitHub installation ↗</a></aside></div>
+</section></main></body></html>

@@ -7,14 +7,18 @@ and dispatches reviews to the LangGraph pipeline.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import os
+from contextlib import asynccontextmanager, suppress
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 
+from src import worker
 from src.config import Settings, load_settings, setup_logging
+from src.storage import store
 from src.webhook.models import PullRequestEvent, WebhookResponse
 from src.webhook.security import verify_webhook_signature
 
@@ -26,10 +30,25 @@ logger = logging.getLogger(__name__)
 def create_app(settings: Settings | None = None) -> FastAPI:
     """Create and configure the FastAPI application."""
 
+    @asynccontextmanager
+    async def lifespan(api):
+        worker.telemetry()
+        task = None
+        if api.state.settings and not os.getenv("REDIS_URL"):
+            task = asyncio.create_task(worker.service(api))
+        try:
+            yield
+        finally:
+            if task:
+                task.cancel()
+                with suppress(asyncio.CancelledError):
+                    await task
+
     app = FastAPI(
+        lifespan=lifespan,
         title="AGCRA — Autonomous GitHub Code Review Agent",
         description="Receives GitHub webhook events and triggers AI-powered code reviews",
-        version="0.1.0",
+        version="0.2.0",
     )
 
     # Store settings on app state for access in routes
@@ -42,7 +61,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         logger.error("Webhook configuration unavailable: %s", exc)
         settings = None
 
+    app.state.db = store()
+    app.state.wake = asyncio.Event()
     app.state.settings = settings
+    from src.dashboard import attach
+
+    attach(app)
     app.state.review_count = 0
     app.state.failed_count = 0
 
@@ -56,7 +80,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return {
             "status": "healthy",
             "service": "AGCRA",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "revision": os.getenv("RENDER_GIT_COMMIT", "local")[:12],
             "reviews_processed": app.state.review_count,
             "reviews_failed": app.state.failed_count,
@@ -91,14 +115,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         try:
             payload = json.loads(body)
             event = PullRequestEvent(**payload)
-        except Exception as e:
-            logger.error(f"Failed to parse webhook payload: {e}")
+        except (ValueError, TypeError):
             return JSONResponse(
                 status_code=400,
-                content={"ok": False, "message": f"Invalid payload: {e}"},
+                content={"ok": False, "message": "Invalid payload"},
             )
 
-        if event.repo_full_name.casefold() != settings.target_repo.casefold():
+        if event.repo_full_name.casefold() not in settings.repositories:
             raise HTTPException(status_code=403, detail="Unexpected repository")
 
         # 4. Check if this PR event should trigger a review
@@ -113,19 +136,24 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 pr_number=event.pr_number,
             )
 
-        # 5. Dispatch review as a background task
-        logger.info(
-            f"🚀 Triggering review for PR #{event.pr_number} "
-            f"in {event.repo_full_name} "
-            f"({event.pull_request.additions}+/{event.pull_request.deletions}-)"
+        installation = (payload.get("installation") or {}).get("id")
+        if settings.app_id and not installation:
+            raise HTTPException(403, "Missing installation")
+        if not settings.app_id:
+            installation = None
+        job = await asyncio.to_thread(
+            app.state.db.enqueue,
+            event.repo_full_name,
+            event.pr_number,
+            event.pull_request.head.sha,
+            request.headers.get("X-GitHub-Delivery", ""),
+            installation,
         )
-
-        background_tasks.add_task(
-            _run_review,
-            repo=event.repo_full_name,
-            pr_number=event.pr_number,
-            app=app,
-        )
+        if not job:
+            return WebhookResponse(
+                message="Duplicate delivery or commit", pr_number=event.pr_number
+            )
+        background_tasks.add_task(_run_review, app=app)
 
         return WebhookResponse(
             message=f"Review triggered for PR #{event.pr_number}",
@@ -136,21 +164,22 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     return app
 
 
-async def _run_review(repo: str, pr_number: int, app: FastAPI) -> None:
-    """Count successful posts separately from failed or incomplete reviews."""
-    try:
-        from src.review.graph import review_graph
+async def _run_review(app: FastAPI) -> None:
+    """Wake the worker after commit. Startup recovers missed notifications."""
+    if os.getenv("REDIS_URL"):
+        from arq import create_pool
+        from arq.connections import RedisSettings
 
-        result = await review_graph.ainvoke({"repo": repo, "pr_number": pr_number})
-        if not result.get("review_posted") or result.get("errors"):
-            app.state.failed_count += 1
-            logger.error("Incomplete review for %s #%s", repo, pr_number)
-            return
-        app.state.review_count += 1
-        logger.info("Review complete for %s #%s", repo, pr_number)
-    except Exception:
-        app.state.failed_count += 1
-        logger.exception("Review failed for %s #%s", repo, pr_number)
+        try:
+            pool = await create_pool(RedisSettings.from_dsn(os.environ["REDIS_URL"]))
+            try:
+                await pool.enqueue_job("consume")
+            finally:
+                await pool.aclose()
+        except Exception:
+            logger.warning("Redis wakeup unavailable, pending job retained for scheduled worker")
+    else:
+        app.state.wake.set()
 
 
 # ── Entrypoint ──────────────────────────────────────────────────

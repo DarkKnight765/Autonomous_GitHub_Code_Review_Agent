@@ -5,7 +5,9 @@ services:
     ports:
       - "127.0.0.1:${PORT:-8000}:8000"
     environment:
-      RAG_ENABLED: "false"
+      RAG_ENABLED: "true"
+      REVIEW_PROFILE: specialists
+      AGCRA_DB: /app/data/agcra.db
       FEEDBACK_DB_PATH: /app/data/feedback.db
     volumes:
       - type: bind

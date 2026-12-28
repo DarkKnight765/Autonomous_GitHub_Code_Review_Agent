@@ -17,6 +17,7 @@ from dotenv import load_dotenv
 
 # Load .env file from project root
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(_PROJECT_ROOT / ".env.app")
 load_dotenv(_PROJECT_ROOT / ".env")
 
 logger = logging.getLogger(__name__)
@@ -34,6 +35,12 @@ class Settings:
     github_token: str = ""
     github_webhook_secret: str = ""
     target_repo: str = ""
+    app_id: str = ""
+    app_key: str = ""
+
+    @property
+    def repositories(self) -> tuple[str, ...]:
+        return tuple(r.strip().lower() for r in self.target_repo.split(",") if r.strip())
 
     # ── Anthropic / Claude ──────────────────────────────────────
     anthropic_api_key: str = ""
@@ -53,9 +60,7 @@ class Settings:
     log_level: str = "INFO"
 
     # ── Storage Paths ───────────────────────────────────────────
-    chroma_db_path: str = field(
-        default_factory=lambda: str(_PROJECT_ROOT / "data" / "chroma_db")
-    )
+    chroma_db_path: str = field(default_factory=lambda: str(_PROJECT_ROOT / "data" / "chroma_db"))
     feedback_db_path: str = field(
         default_factory=lambda: str(_PROJECT_ROOT / "data" / "feedback.db")
     )
@@ -69,11 +74,17 @@ class Settings:
         """Validate that all required settings are present. Raises ConfigError on failure."""
         missing: list[str] = []
 
-        if (webhook or not public) and not self.github_token.strip():
+        if webhook and bool(self.app_id) != bool(self.app_key):
+            raise ConfigError("Set both GITHUB_APP_ID and GITHUB_APP_PRIVATE_KEY for App mode")
+        if (
+            (webhook or not public)
+            and not self.github_token.strip()
+            and not (self.app_id and self.app_key)
+        ):
             missing.append("GITHUB_TOKEN")
         if webhook and not self.github_webhook_secret.strip():
             missing.append("GITHUB_WEBHOOK_SECRET")
-        if webhook and not self.target_repo.strip():
+        if webhook and not self.repositories:
             missing.append("TARGET_REPO")
 
         if self.llm_provider not in ("groq", "anthropic", "gemini"):
@@ -110,6 +121,8 @@ def load_settings(*, webhook: bool = False, public: bool = False) -> Settings:
         github_token=os.getenv("GITHUB_TOKEN", ""),
         github_webhook_secret=os.getenv("GITHUB_WEBHOOK_SECRET", ""),
         target_repo=os.getenv("TARGET_REPO", ""),
+        app_id=os.getenv("GITHUB_APP_ID", ""),
+        app_key=os.getenv("GITHUB_APP_PRIVATE_KEY", "").replace("\\n", "\n"),
         anthropic_api_key=os.getenv("ANTHROPIC_API_KEY", ""),
         review_model=os.getenv("REVIEW_MODEL", default_model).strip(),
         gemini_api_key=os.getenv("GEMINI_API_KEY", ""),
@@ -119,12 +132,8 @@ def load_settings(*, webhook: bool = False, public: bool = False) -> Settings:
         host=os.getenv("HOST", "127.0.0.1"),
         port=int(os.getenv("PORT", "8000")),
         log_level=os.getenv("LOG_LEVEL", "INFO"),
-        chroma_db_path=os.getenv(
-            "CHROMA_DB_PATH", str(_PROJECT_ROOT / "data" / "chroma_db")
-        ),
-        feedback_db_path=os.getenv(
-            "FEEDBACK_DB_PATH", str(_PROJECT_ROOT / "data" / "feedback.db")
-        ),
+        chroma_db_path=os.getenv("CHROMA_DB_PATH", str(_PROJECT_ROOT / "data" / "chroma_db")),
+        feedback_db_path=os.getenv("FEEDBACK_DB_PATH", str(_PROJECT_ROOT / "data" / "feedback.db")),
         review_event=os.getenv("REVIEW_EVENT", "COMMENT"),
         max_findings_per_pr=int(os.getenv("MAX_FINDINGS_PER_PR", "20")),
         min_severity=os.getenv("MIN_SEVERITY", "low"),
