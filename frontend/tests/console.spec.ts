@@ -34,6 +34,51 @@ test('public example, theme and isolated interactive demo', async ({ page }) => 
   expect(requests.every((r) => r === 'session')).toBeTruthy()
 })
 
+test('Overview counts high-severity findings and Analytics shows model tokens', async ({ page }) => {
+  const review = {
+    id: 'abc',
+    repo: 'org/demo',
+    pr: 1,
+    head: 'abcd1234',
+    title: 'Review checkout',
+    created: Date.now() / 1000,
+    attempts: 1,
+    status: 'done',
+    findings: [{ severity: 'high' }, { severity: 'medium' }, { severity: 'high' }],
+    tokens_in: 48000,
+    tokens_out: 1500,
+  }
+  await page.route('**/api/session', (r) =>
+    r.fulfill({ json: { configured: true, signed_in: true } }),
+  )
+  await page.route('**/api/reviews', (r) =>
+    r.fulfill({
+      json: {
+        model: 'sample',
+        rules: { 'org/demo': {} },
+        rows: [
+          review,
+          { ...review, id: 'old', created: review.created - 10 * 86400 },
+          { ...review, id: 'failed', status: 'failed' },
+        ],
+      },
+    }),
+  )
+  await page.goto('/#dashboard')
+  const metrics = page.getByLabel('Review metrics')
+  const high = metrics.getByRole('article').filter({ hasText: 'High-severity issues' }).locator('b')
+  await expect(high).toHaveText('4')
+  await expect(high).not.toHaveAttribute('title')
+  await expect(page.getByText('Model tokens')).toHaveCount(0)
+  await page.getByLabel('Time range for metrics').selectOption('7')
+  await expect(high).toHaveText('2')
+  await page.getByRole('link', { name: 'Analytics' }).click()
+  const tokens = metrics.getByRole('article').filter({ hasText: 'Model tokens' }).locator('b')
+  await expect(tokens).toHaveText('49.5K')
+  await expect(tokens).toHaveAttribute('title', '49,500')
+  await expect(page.getByText('Model usage')).toBeVisible()
+})
+
 test('mobile navigation, chart and repository selector fit the viewport', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await page.goto('/#demo')

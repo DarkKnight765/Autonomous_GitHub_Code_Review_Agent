@@ -196,18 +196,6 @@ select option {
   font-size: 13px;
   font-weight: 490;
 }
-.metrics svg {
-  color: var(--mint);
-}
-.metrics article:nth-child(2) svg {
-  color: var(--amber);
-}
-.metrics article:nth-child(3) svg {
-  color: var(--blue);
-}
-.metrics article:nth-child(4) svg {
-  color: var(--purple);
-}
 .metrics b,
 .extra b {
   display: block;

@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import { CircleAlert, Cpu, GitPullRequest, Star } from 'lucide-react'
+import { CircleAlert, Cpu, GitPullRequest, Star, TriangleAlert } from 'lucide-react'
 import { summary, type Review } from './reviews'
 
 export default function Analytics({ rows, expanded }: { rows: Review[]; expanded: boolean }) {
@@ -27,20 +27,26 @@ export default function Analytics({ rows, expanded }: { rows: Review[]; expanded
     .slice(0, expanded ? 100 : 15)
     .reverse()
     .map((r) => ({ pr: '#' + r.pr, score: r.score, head: r.head.slice(0, 7) }))
-  const severities = ['high', 'medium', 'low'].map((s, i) => ({
+  const counts = { high: 0, medium: 0, low: 0 }
+  for (const finding of findings) counts[finding.severity]++
+  const severities = (['high', 'medium', 'low'] as const).map((s, i) => ({
     name: s,
-    value: findings.filter((f) => f.severity === s).length,
+    value: counts[s],
     color: ['var(--red)', 'var(--amber)', 'var(--blue)'][i],
   }))
   const metrics = [
-    ['Reviewed commits', done.length, GitPullRequest],
-    ['Findings', findings.length, CircleAlert],
-    ['Average score', average?.toFixed(1) ?? '—', Star],
-    [
-      'Model tokens',
-      new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(tokens),
-      Cpu,
-    ],
+    ['Reviewed commits', done.length, GitPullRequest, 'var(--mint)'],
+    ['Findings', findings.length, CircleAlert, 'var(--amber)'],
+    ['Average score', average?.toFixed(1) ?? '—', Star, 'var(--blue)'],
+    expanded
+      ? ([
+          'Model tokens',
+          new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(tokens),
+          Cpu,
+          'var(--purple)',
+          tokens.toLocaleString(),
+        ] as const)
+      : (['High-severity issues', counts.high, TriangleAlert, 'var(--red)'] as const),
   ] as const
   return (
     <>
@@ -56,13 +62,13 @@ export default function Analytics({ rows, expanded }: { rows: Review[]; expanded
         </select>
       </div>
       <section aria-label="Review metrics" className="metrics">
-        {metrics.map(([title, value, Icon], i) => (
+        {metrics.map(([title, value, Icon, color, tooltip], i) => (
           <article className="panel" key={title}>
             <div>
               {title}
-              <Icon size={18} />
+              <Icon size={18} color={color} />
             </div>
-            <b title={i === 3 ? tokens.toLocaleString() : undefined}>
+            <b title={tooltip}>
               {value}
               {i === 2 && average != null && <small> / 10</small>}
             </b>
