@@ -44,3 +44,6 @@ htmlcov/
 # ─── Misc ────────────────────────────────────────────────────────
 *.log
 review_pr*_results.json
+frontend/node_modules/
+frontend/test-results/
+frontend/playwright-report/

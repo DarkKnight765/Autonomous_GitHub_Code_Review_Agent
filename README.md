@@ -2,7 +2,11 @@
 
 AGCRA is a GitHub App that reviews pull requests when you open or update them. It uses Groq and LangGraph to check the diff against related code across the repository, then posts one review with inline comments and suggested fixes.
 
-[**See a review on GitHub**](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent/pull/7#pullrequestreview-6526450794) · [Live site](https://autonomous-github-code-review-agent.onrender.com/) · [Service health](https://autonomous-github-code-review-agent.onrender.com/health) · [Run locally](#run-locally) · [Deployment guide](docs/setup_guide.md)
+[**Explore the dashboard**](https://autonomous-github-code-review-agent.onrender.com/#demo) · [See a review on GitHub](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent/pull/7#pullrequestreview-6526450794) · [Live site](https://autonomous-github-code-review-agent.onrender.com/) · [Run locally](#run-locally) · [Deployment guide](docs/setup_guide.md)
+
+![AGCRA demo dashboard showing sample review scores, severity breakdown and recent pull requests](docs/workspace.png)
+
+Try **Fix checkout pricing → Files changed** to see the feedback alongside the code. The interactive demo uses sample data and resets when you reload. No sign-in required.
 
 ## A review in action
 
@@ -20,7 +24,8 @@ After the author [updated the helper](https://github.com/DarkKnight765/Autonomou
 - **Cross-file analysis.** AGCRA retrieves related functions and callers, including code outside the diff. For Python, it can flag a signature change that breaks an unchanged caller and cite the caller's file and line.
 - **Four specialist reviewers.** Groq models examine logic, security, performance, and test coverage separately. A second pass checks proposed comments against the changed line and surrounding code.
 - **Repository rules.** Set a minimum severity, choose whether to include optional suggestions, and add guidance such as “Prioritize backwards compatibility for public APIs.”
-- **Review history and feedback.** The owner dashboard shows job status, score trends, review time, and token usage. Mark findings as correct, flag false positives, or dismiss comments to guide future reviews.
+- **Review dashboard.** Search by pull request, commit, or finding. Follow active reviews, inspect diffs with inline comments, and track score trends, severity, token usage, and feedback by repository.
+- **Finding feedback.** Confirm issues, mark false positives, or dismiss comments. The dashboard shows how many findings have explicit ratings and what share of those were marked false.
 - **Isolated Python checks.** For eligible changes in this repository, [GitHub Actions](.github/workflows/execution.yml) runs regression cases in disposable containers. The Render service verifies signed results and never executes pull request code.
 
 ## How it works
@@ -48,10 +53,13 @@ flowchart LR
 | AI review | LangGraph, Groq API |
 | Code search | Python AST, Tree-sitter for JavaScript and TypeScript, pgvector |
 | Storage | PostgreSQL on Neon, SQLite for local development |
-| Dashboard | HTML, CSS, JavaScript, GitHub sign-in |
+| Dashboard | React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Lucide |
+| Data and charts | TanStack Query, Recharts |
 | Deployment and automation | Docker, Render, GitHub Actions |
 
 ## Run locally
+
+For the dashboard alone, follow the [frontend quick start](docs/setup_guide.md#frontend-development). To run a review from the command line, follow the steps below.
 
 You can review a public pull request with Python 3.12 and a Groq API key. The dry run uses Groq quota and sends the diff and relevant code to Groq. It needs no GitHub token and posts no comments.
 
@@ -75,7 +83,7 @@ The CLI prints a summary and saves `review_pr7_results.json` locally. It reviews
 
 ## Deployment and limitations
 
-The hosted service runs FastAPI and an embedded worker on Render with Neon PostgreSQL. The landing page and health report are public. The GitHub App is private, and only the owner can sign in to the dashboard. Follow the [setup guide](docs/setup_guide.md) to connect your own repositories or run a separate worker.
+The hosted service runs FastAPI and an embedded worker on Render with Neon PostgreSQL. The landing page, demo, and [health report](https://autonomous-github-code-review-agent.onrender.com/health) are public. The GitHub App is private, and only the owner can sign in to the live workspace. Follow the [setup guide](docs/setup_guide.md) to connect your own repositories or run a separate worker.
 
 AGCRA can miss defects in large files, dynamic calls, and code outside the retrieved context. Review deletions and binary changes manually. The quality score reflects the severity of reported findings. It cannot tell you whether a change is safe to merge.
 

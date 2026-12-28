@@ -49,7 +49,10 @@ async def pulse(db, job, task):
 
 def report(state, meter, elapsed):
     requests = meter["requests"]
+    metadata = state.get("pr_metadata") or {}
     return {
+        "base": metadata.get("base_sha"),
+        "title": (metadata.get("title") or "")[:256],
         "score": state.get("quality_score"),
         "profile": state.get("profile", "single"),
         "duration": round(elapsed, 2),

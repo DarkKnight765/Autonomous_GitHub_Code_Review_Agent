@@ -181,6 +181,18 @@ class Store:
             result.append({**item, **details})
         return result
 
+    def review_revision(self, repos, job):
+        """Look up the recorded revisions without exposing installation IDs to the browser."""
+        with self.tx() as run:
+            row = run(
+                "SELECT repo,pr,installation,head,result FROM jobs WHERE id=?", (job,)
+            ).fetchone()
+            if not row or row["repo"] not in repos:
+                return None
+            revision = dict(row)
+            revision["base"] = json.loads(revision.pop("result") or "{}").get("base")
+            return revision
+
     def rate(self, repos, job, idx, vote):
         with self.tx() as run:
             row = run("SELECT repo,result FROM jobs WHERE id=?", (job,)).fetchone()

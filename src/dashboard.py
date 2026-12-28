@@ -13,9 +13,11 @@ from urllib.parse import urlencode
 import httpx
 import jwt
 from fastapi import HTTPException, Request
-from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+
+from src.dashboard_diff import load_diff
 
 
 class Rules(BaseModel):
@@ -29,7 +31,7 @@ class Feedback(BaseModel):
 
 
 def attach(app):
-    assets = Path(__file__).parent / "ui"
+    dist = Path(__file__).resolve().parents[1] / "frontend" / "dist"
     origin = os.getenv("DASHBOARD_URL", "").rstrip("/")
     secret = os.getenv("DASHBOARD_SECRET", "")
     client = os.getenv("GITHUB_CLIENT_ID", "")
@@ -40,10 +42,11 @@ def attach(app):
     enabled = bool(
         origin.startswith("https://") and len(secret) >= 32 and client and client_secret and owner
     )
-    app.mount("/assets", StaticFiles(directory=str(assets)), name="assets")
+    if (dist / "assets").is_dir():
+        app.mount("/assets", StaticFiles(directory=str(dist / "assets")), name="assets")
 
     def authorize(request, write=False):
-        if not enabled:
+        if not enabled or not app.state.settings:
             raise HTTPException(503, "GitHub sign-in is not configured")
         try:
             user = jwt.decode(
@@ -61,18 +64,49 @@ def attach(app):
 
     @app.middleware("http")
     async def security_headers(request, call_next):
+        if request.url.path == "/":
+            request.state.style_nonce = secrets.token_urlsafe(24)
         response = await call_next(request)
-        response.headers["Cache-Control"] = "no-store"
+        if (
+            request.url.path == "/auth/callback"
+            and response.status_code == 403
+            and "text/html" in request.headers.get("accept", "")
+        ):
+            response = RedirectResponse("/#access", status_code=303)
+            response.delete_cookie("flow")
+        # All Vite assets have content hashes. Never cache the session, HTML or private data.
+        response.headers["Cache-Control"] = (
+            "public, max-age=31536000, immutable"
+            if request.url.path.startswith("/assets/") and response.status_code == 200
+            else "no-store"
+        )
         response.headers["Referrer-Policy"] = "no-referrer"
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'"
         )
+        if request.url.path == "/":
+            response.headers["Content-Security-Policy"] += (
+                f"; style-src 'self' 'nonce-{request.state.style_nonce}'"
+            )
         response.headers["X-Content-Type-Options"] = "nosniff"
         return response
 
     @app.get("/", include_in_schema=False)
-    def dashboard():
-        return FileResponse(assets / "index.html")
+    def dashboard(request: Request):
+        if not (dist / "index.html").is_file():
+            raise HTTPException(
+                503, "Run npm ci and npm run build in frontend before starting the server"
+            )
+        html = (dist / "index.html").read_text(encoding="utf-8")
+        return HTMLResponse(html.replace("AGCRA_STYLE_NONCE", request.state.style_nonce))
+
+    @app.get("/api/session")
+    def session(request: Request):
+        try:
+            authorize(request)
+        except HTTPException as error:
+            return {"signed_in": False, "configured": error.status_code != 503}
+        return {"signed_in": True, "configured": True}
 
     @app.get("/auth/login", include_in_schema=False)
     def login():
@@ -133,7 +167,7 @@ def attach(app):
             )
             if user.status_code != 200 or str(user.json().get("id")) != owner:
                 raise HTTPException(403, "Owner access required")
-        response = RedirectResponse("/")
+        response = RedirectResponse("/#dashboard")
         response.delete_cookie("flow")
         session = jwt.encode(
             {"aud": "dashboard", "sub": owner, "exp": int(time.time()) + 28800},
@@ -171,6 +205,13 @@ def attach(app):
             if re.fullmatch("[a-z0-9-]+", slug)
             else None,
         }
+
+    @app.get("/api/reviews/{job}/diff")
+    def diff(request: Request, job: str):
+        revision = app.state.db.review_revision(authorize(request), job)
+        if not revision:
+            raise HTTPException(404, "Review not found")
+        return load_diff(app.state.settings, revision)
 
     @app.put("/api/rules/{account}/{name}")
     def rules(request: Request, account: str, name: str, value: Rules):

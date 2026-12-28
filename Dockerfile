@@ -1,3 +1,10 @@
+FROM node:22-bookworm-slim AS console
+WORKDIR /console
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci --no-fund --no-audit
+COPY frontend/ ./
+RUN npm run build
+
 FROM python:3.12-slim
 
 # Set working directory
@@ -20,6 +27,7 @@ COPY src/ ./src/
 COPY scripts/ ./scripts/
 COPY benchmarks/ ./benchmarks/
 COPY pyproject.toml .
+COPY --from=console /console/dist ./frontend/dist
 
 # Create data directory for ChromaDB and SQLite
 RUN mkdir -p data/chroma_db

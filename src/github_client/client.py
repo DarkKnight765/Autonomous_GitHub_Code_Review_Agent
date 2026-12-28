@@ -25,7 +25,7 @@ def github_token():
     return installation_token.get() or os.getenv("GITHUB_TOKEN") or None
 
 
-def app_credential(settings, installation: int, repo: str) -> str:
+def app_credential(settings, installation: int, repo: str, *, read_only=False) -> str:
     """Mint a short-lived credential scoped to this repository."""
     import httpx
 
@@ -35,7 +35,7 @@ def app_credential(settings, installation: int, repo: str) -> str:
         headers={"Authorization": "Bearer " + auth.create_jwt()},
         json={
             "repositories": [repo.split("/")[1]],
-            "permissions": {"contents": "read", "pull_requests": "write"},
+            "permissions": {"contents": "read", "pull_requests": "read" if read_only else "write"},
         },
         timeout=20,
     )

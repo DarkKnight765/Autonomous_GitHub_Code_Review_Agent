@@ -1,5 +1,21 @@
 # AGCRA setup
 
+## Frontend development
+
+Use Node.js 22.12+ and npm. Run these commands from the repository root.
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+Open the printed Vite URL with `/#demo` appended. The sample workspace needs no credentials. The development server forwards API and authentication requests to FastAPI on port 8000. For owner sign-in, use the configured HTTPS origin.
+
+Run `npm run build` inside `frontend` before starting FastAPI directly. The server reads `frontend/dist` on startup. Docker builds the frontend automatically and copies the compiled assets into the Python image. Keep GitHub, model, and database credentials on the server.
+
+For the browser suite, run `npx playwright install chromium` and `npm test` after building. The tests use local fixtures for the private workspace.
+
 ## Private GitHub App on Render
 
 1. Use the repository Dockerfile for a single free web service with port 8000 and health check `/health`. Set `LLM_PROVIDER=groq`, `GROQ_API_KEY`, `REVIEW_MODEL`, `GROQ_FALLBACK_MODEL` and `TARGET_REPO=owner/repository`. The allowlist accepts comma-separated full names. No wildcard is implied.
@@ -29,6 +45,9 @@ docker compose -p agcra-check -f compose.yaml -f compose.worker.yaml down
 ```
 
 ## Operations
+
+- **Workspace** checks the most recent 100 jobs every five seconds while work is queued or running and every 30 seconds when idle in an active tab. Select a review to see findings, file changes, or run details. The time range applies to metrics for the selected repository within that history.
+- **File previews** use GitHub's comparison API on demand. New jobs record the pull request title and base commit alongside the head commit. For older reviews the preview uses the current base only if the head still matches. Large or binary patches may be omitted. Source diffs are never stored by the preview endpoint.
 
 - **Delivery** handles opened, synchronized, reopened and ready-for-review events for open, non-draft pull requests. Invalid signatures and unlisted repositories are rejected. Jobs have a 180-second lease renewed every 50 seconds, a 15-minute processing timeout, and at most three attempts with 30- and 60-second retry delays. After a final failure, inspect the error and submit a corrected commit. Replaying a completed delivery does not trigger a second review.
 - **Finding ratings** distinguish confirmed and false-positive votes from dismissals. The console uses only explicit decisions on completed reviews for the selected repository in its loaded history. Click the active vote to unset it. Historical Helpful votes remain stored but do not imply a correctness decision. The rating share does not measure missed defects.

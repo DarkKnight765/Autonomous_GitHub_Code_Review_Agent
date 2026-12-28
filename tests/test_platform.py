@@ -93,8 +93,12 @@ def test_dashboard_owner_rules_and_feedback(db, monkeypatch):
     job = db.enqueue("org/repo", 1, "abc")
     db.finish(db.claim(), "done", {"findings": [{"title": "example"}]})
     db.enqueue("different/repo", 1, "abc")
+    assert client.get("/api/session").json() == {"configured": True, "signed_in": False}
+    assert client.get(f"/api/reviews/{job}/diff").status_code == 401
     assert client.get("/api/reviews").status_code == 401
     assert client.get("/auth/callback?state=fake&code=fake").status_code == 403
+    denied = client.get("/auth/callback", headers={"accept": "text/html"}, follow_redirects=False)
+    assert denied.status_code == 303 and denied.headers["location"] == "/#access"
 
     def sign(owner):
         client.cookies.set(
@@ -108,7 +112,17 @@ def test_dashboard_owner_rules_and_feedback(db, monkeypatch):
 
     sign("99")
     assert client.get("/api/reviews").status_code == 403
+    assert client.get(f"/api/reviews/{job}/diff").status_code == 403
     sign("12")
+    assert client.get("/api/session").json()["signed_in"]
+    other = db.enqueue("off/list", 42, "def")
+    assert client.get(f"/api/reviews/{other}/diff").status_code == 404
+    assert client.get("/api/reviews/missing/diff").status_code == 404
+    fetch = MagicMock(return_value={"files": []})
+    monkeypatch.setattr("src.dashboard.load_diff", fetch)
+    diff = client.get(f"/api/reviews/{job}/diff")
+    assert diff.json() == {"files": []} and diff.headers["cache-control"] == "no-store"
+    assert fetch.call_args.args[1]["head"] == "abc"
     url = "/api/rules/org/repo"
     value = {"min_severity": "high"}
     assert client.put(url, json=value).status_code == 403
