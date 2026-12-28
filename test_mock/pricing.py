@@ -1,4 +1,7 @@
-"""Small pricing fixture for the integration demo."""
+"""Compute order subtotals in cents.
+
+All prices and quantities are positive integers.
+"""
 
 
 def subtotal(unit_price: int, quantity: int) -> int:
