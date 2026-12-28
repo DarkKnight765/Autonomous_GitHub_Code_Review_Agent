@@ -36,7 +36,12 @@ def test_worker_tracks_current_open_pr_and_uses_its_merge_base(monkeypatch, tmp_
     seen = []
     monkeypatch.setattr(worker, "fetch", lambda *args: seen.append(args))
     monkeypatch.setattr(worker, "git", lambda *args: "pkg/cart.py\ntests/test_cart.py\n")
-    monkeypatch.setattr(worker, "analyze", lambda *args, **kw: seen.append((args, kw)))
+
+    def analyze(*args, **kw):
+        seen.append((args, kw))
+        return {"additional": [], "linked": {"paired": 0}}
+
+    monkeypatch.setattr(worker, "analyze", analyze)
     monkeypatch.setattr(worker, "summary", lambda receipt, path, report: None)
     receipt = worker.review_pr(tmp_path, event, 125)
     assert receipt.key() == f"7/{base}/{head}"
@@ -46,6 +51,34 @@ def test_worker_tracks_current_open_pr_and_uses_its_merge_base(monkeypatch, tmp_
     ]
     pr["head"] = {"sha": "d" * 40}
     assert worker.public_pr(event) is None
+
+
+def test_retry_preserves_comparable_suites_and_stops_at_deadline(monkeypatch):
+    from scripts.cloud_suite import empty
+
+    tests = ["tests/test_a.py", "tests/test_b.py"]
+    report = {"linked": empty(), "additional": tests}
+    monkeypatch.setattr(worker, "changes", lambda *a: {7})
+    monkeypatch.setattr(worker, "files_at", lambda *a: {"pkg.py": "content"})
+    calls = []
+
+    def compare(old, new, group, path, added):
+        calls.append(group)
+        return (
+            empty()
+            if group == tests[:1]
+            else dict(paired=3, covered=2, multiple=1, regressions={tests[1] + "::test_case": 7})
+        )
+
+    monkeypatch.setattr(worker, "compare", compare)
+    args = (None, "pkg", "a" * 40, "b" * 40, "pkg.py", report)
+    worker.retry_project_suites(*args, 0)
+    assert not calls
+    worker.retry_project_suites(*args, float("inf"))
+    worker.retry_project_suites(*args, float("inf"))
+    assert calls == [[tests[0]], [tests[1]]]
+    assert report["linked"]["paired"] == 3
+    assert report["linked"]["regressions"] == {tests[1] + "::test_case": 7}
 
 
 def test_delivery_binds_identity_to_exact_report_bytes(monkeypatch):

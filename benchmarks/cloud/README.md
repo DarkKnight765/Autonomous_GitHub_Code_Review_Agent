@@ -27,7 +27,7 @@ We count each change once per metric. A test is comparable when it passes on the
 | Changes with additional suites selected | 86 | 127 |
 | Changes with a comparable additional suite | 40 | 66 |
 
-These tables use the original local Docker run. The first hosted replay matched every alert across all 283 revisions. It collected 38,715 comparable test pairs on 209 changes, versus 37,458 pairs on 208 locally. Two changes showed coverage differences. The jobs enforce the same test inputs and repeat failures, while bounded execution can yield different coverage totals.
+These tables use the original local Docker run. The first hosted replay matched every alert across all 283 revisions. It collected 38,715 comparable test pairs on 209 changes, versus 37,458 pairs on 208 locally. Two More Itertools snapshots differed. Individual local reruns of `4348a0e` and `7df0f55` recovered 627 and 630 original test pairs respectively. The [second hosted replay](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent/actions/runs/52272892493) reproduced all original local counts exactly. The reason for the variability is unconfirmed. Both hosted runs matched the same findings.
 
 The counts sum test IDs within each change. An upstream test can recur across revisions. The 95% Wilson intervals on frozen target recall and comparison false alerts extend to 49.0% and 3.5% respectively. In development the intervals were 1.8–40.4% for enhanced recall and 0.11–3.41% for false alerts. Related commits and purposive selection limit how far these numbers generalize. A sample with zero additional false alerts cannot establish a zero population rate.
 
@@ -58,6 +58,8 @@ A promising next experiment is to generate short method sequences and check expl
 ## Live worker
 
 The [execution workflow](../../.github/workflows/execution.yml) runs on a standard GitHub-hosted Ubuntu runner for this public repository only. [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) covers the free public-repository allowance. The job reads the trusted main branch, locates the open PR, fetches pinned Git objects, and compares the merge base with the PR head. It does not check out the PR, load PR artifacts or install its dependencies. The project image uses dependencies from main.
+
+If a batch of two or three application test files yields no comparable tests, the live worker retries each file separately within the remaining budget. A missing import in one test can otherwise block the other tests from loading. This operational change came after the study. On a separate [local replay of the 62 affected batches](retries.json), individual retries recovered 103 development and 128 frozen test pairs with no repeated failures. Those 231 pairs are excluded from the main tables. The additional check allowed each retry to finish without the PR deadline.
 
 The worker considers up to three modified Python modules and checks a 90-second budget between modules. It follows up to three import edges, examines up to 28 candidate test paths, and selects up to three suites per module. In live reviews these suites are selected automatically. The benchmark also includes the pinned baseline test list to measure incremental value. Generation is limited to 24 probes per module. Rules cover one-shot iteration, record-field renaming, and selected zero, empty and singleton inputs.
 

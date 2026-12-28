@@ -11,8 +11,8 @@ from pathlib import Path
 
 import httpx
 
-from scripts.cloud_suite import GENERATED, alerts, analyze
-from scripts.isolated_tests import SAFE_PATH, files_at, isolated
+from scripts.cloud_suite import GENERATED, alerts, analyze, changes
+from scripts.isolated_tests import SAFE_PATH, compare, files_at, isolated
 from scripts.replay_history import git
 from src.execution_bridge import ENDPOINT, REPO, SERVICE, Anchor, Receipt, audience
 from src.review.generated import is_test
@@ -134,6 +134,27 @@ def smoke(directory, run_id):
     return receipt
 
 
+def retry_project_suites(directory, package, parent, head, path, report, deadline):
+    """One missing application dependency can prevent a whole pytest batch collecting."""
+    tests = report["additional"]
+    linked = report["linked"]
+    if len(tests) < 2 or linked["paired"]:
+        return
+    added = changes(directory, parent, head, path)
+    for test in tests:
+        if time.monotonic() >= deadline:
+            return
+        group = [test]
+        old = files_at(directory, parent, package, group)
+        if path not in old:
+            continue
+        new = files_at(directory, head, package, group)
+        result = compare(old, new, group, path, added)
+        for key in ("paired", "covered", "multiple"):
+            linked[key] += result[key]
+        linked["regressions"].update(result["regressions"])
+
+
 def review_pr(directory, event, run_id):
     info = public_pr(event)
     if not info:
@@ -168,6 +189,7 @@ def review_pr(directory, event, run_id):
             package = path.split("/")[1].removesuffix(".py")
         try:
             report = analyze(directory, dict(path=path, sha=head, tests=[]), package, base=parent)
+            retry_project_suites(directory, package, parent, head, path, report, deadline)
         except (ValueError, UnicodeError, RecursionError):
             continue
         summary(receipt, path, report)
