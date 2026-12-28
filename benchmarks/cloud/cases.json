@@ -1,0 +1,3253 @@
+[
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/number.py",
+    "sha": "03863fed6c2ba02cfd13d5b1e0b161f680c7b966",
+    "tests": [
+      "tests/test_number.py",
+      "tests/test_time.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "38e159596e70f7cca560e4264c6ba8057a8fc5b99c079fef23bfc8aec9f5e1e5",
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "05ab1ef5a64af11a875531c8edc629d43a05ede3",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "patch": "943e39f445fa170b7b42a53eb35c3c9bf35fd5569a266fef0f37ca1405e48ddf",
+    "cohort": "development"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/filesize.py",
+    "sha": "06145d2e900649dce73a99fb56415509cf825eef",
+    "tests": [
+      "tests/test_filesize.py",
+      "tests/test_time.py",
+      "tests/test_number.py"
+    ],
+    "patch": "e311b994d5464912c2935b293ff5dc85e405f6e881763f14b788e9014b965f34",
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/recipes.py",
+    "sha": "099da68d7adf160cf052a9c6cc4922908e8f96ee",
+    "tests": [
+      "tests/test_recipes.py"
+    ],
+    "patch": "eda11f27f4fe84e3c0b386f1fead6028b5a17ee106f64fa6089cef22970b3cf5",
+    "cohort": "development"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/tableutils.py",
+    "sha": "0c88f25323de3ff85bcca844b9ce6cd171a80392",
+    "tests": [
+      "tests/test_tableutils.py"
+    ],
+    "patch": "7c7514b711c84d8b2ec095a2d899bcb02a71cd341c6e3a8c913464cfa014974a",
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "src/pydash/arrays.py",
+    "sha": "0d1ede3715eb41b42a831f77eaab1c153da03952",
+    "tests": [
+      "tests/test_arrays.py",
+      "tests/test_objects.py"
+    ],
+    "patch": "861559e5afe177b33cb74485b692d667e77d995c060cecc46676a59226466296",
+    "cohort": "development"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/filesize.py",
+    "sha": "11e62eeedb8990298c3612af82376dc2344d24f8",
+    "tests": [
+      "tests/test_filesize.py",
+      "tests/test_time.py",
+      "tests/test_lists.py",
+      "tests/test_number.py"
+    ],
+    "patch": "2722dcd3761ac44dcba051e7a40ed7ae84e4310f022c941bc96e263f1edcde3d",
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "src/cachetools/_cachedmethod.py",
+    "sha": "18e5930ced2cf107c273b81d949dbab8ce3f48e1",
+    "tests": [
+      "tests/test_cachedmethod.py",
+      "tests/test_cache.py",
+      "tests/test_rr.py",
+      "tests/test_lfu.py",
+      "tests/test_lru.py",
+      "tests/test_ttl.py",
+      "tests/test_fifo.py"
+    ],
+    "patch": "1777a1bc96cc173bc9a22b442218bd44da968c905d19d605440b32f4a2ac25de",
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "src/cachetools/func.py",
+    "sha": "197b73b6d988ded289c8a5ce482b5d1d47da69af",
+    "tests": [
+      "tests/test_func.py",
+      "tests/test_cache.py"
+    ],
+    "patch": "f9a44bcbcab969c1cb57dfd8a074012163a8f384c0b038dc99cfdeb01e7a6d54",
+    "cohort": "development"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/time.py",
+    "sha": "1afc39e78689ef2d735d2f7bbb4ce5eb6bd31705",
+    "tests": [
+      "tests/test_time.py",
+      "tests/test_number.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "bf80252dc0c7c2ca475db6410b022aed83c6a2cc201b22d26b10f24fcb645711",
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/table.py",
+    "sha": "1c5e03eb32020011f5b13174e186c588d09d749c",
+    "tests": [
+      "tests/test_table.py",
+      "tests/test_columns.py"
+    ],
+    "patch": "01fab129e452a0e3f91d7e73f542a5e94e82ed4a16255b5017f1e95bfa6c66b8",
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "src/pydash/functions.py",
+    "sha": "1f72e602660c05e77be39e54cdd49c561533ca20",
+    "tests": [
+      "tests/test_functions.py"
+    ],
+    "patch": "8e8b4f5a540211a73f1867121b627ae7fe8b9a6f1b3bd65dc9a03c4b6ec26de3",
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "src/cachetools/_descriptor.py",
+    "sha": "2155487f3171047bb83f8117ebe20e37e9c6e1a5",
+    "tests": [
+      "tests/test_cachedmethod.py",
+      "tests/test_cache.py",
+      "tests/test_rr.py",
+      "tests/test_lfu.py",
+      "tests/test_lru.py",
+      "tests/test_ttl.py",
+      "tests/test_fifo.py"
+    ],
+    "patch": "5de40857d8b892a0d7567db8b49899cb7f99812cdab658edaddcea66e7e750ec",
+    "cohort": "development"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/number.py",
+    "sha": "2f179b6b5c1e2eb88240e3ec42ff9edeb946ea65",
+    "tests": [
+      "tests/test_number.py",
+      "tests/test_time.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "334e8fd1d5807099f513a772e23ff0eaa38805e2cc8714188baa7c2e3ee89300",
+    "cohort": "development"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/dictutils.py",
+    "sha": "31873aebe9df299df76053f7f2e6527ae013de9a",
+    "tests": [
+      "tests/tbutils_test.py",
+      "tests/mathutils_test.py"
+    ],
+    "patch": "0e0ce8de05ba846423f04cb3196d79ad3ff7fcf0603fc14e345ce6c353160dd6",
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "src/cachetools/_cachedmethod.py",
+    "sha": "36d4e87f3fd6ec557323e150dcb40123312f2730",
+    "tests": [
+      "tests/test_cachedmethod.py",
+      "tests/test_cache.py",
+      "tests/test_rr.py",
+      "tests/test_lfu.py",
+      "tests/test_lru.py",
+      "tests/test_ttl.py",
+      "tests/test_fifo.py"
+    ],
+    "patch": "8965f61ae11b56d4eb406c952c2dd98bc9291f368e89c7cb501e50ca3f966aa7",
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/itertoolz.py",
+    "sha": "379a1ae344a5cdafaceb0fe144fd568285f129e1",
+    "tests": [
+      "toolz/tests/test_itertoolz.py"
+    ],
+    "patch": "a24614208aaaba1015058ceb731c0ae7926151e953491b57b0584b7f777892af",
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/curried.py",
+    "sha": "392cf8f05b6c23600e7a61a51494771ab08f2274",
+    "tests": [
+      "toolz/tests/test_curried.py"
+    ],
+    "patch": "6f6248cfd0b9d71f123e4c19c6df2c293609f0a72cd01baa3ab34990d9565302",
+    "legacy": true,
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "3b80ba6c8a46939e807b3b25bfba3472d0327d2b",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "patch": "5ac69c513efc39ee0c1d0936e8940a25296b6967e4eab7d4a039ad4a0f2aad7d",
+    "cohort": "development"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/number.py",
+    "sha": "3c30cf577851b412024eb2e570ff9fbc2596bd21",
+    "tests": [
+      "tests/test_number.py",
+      "tests/test_time.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "3e1e2ea397619aaa5e6b6938c3eb26c3d404b0cbfbc80cd2ff8ed71b6111cbac",
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/align.py",
+    "sha": "3e838d13bdd4fae626dea0b8582ec0ef4d1cf42b",
+    "tests": [
+      "tests/test_align.py",
+      "tests/test_columns_align.py"
+    ],
+    "patch": "165e5a4769a0c2d08a58f569aba0efe0c0d95f4feeaf35db284fdacfe89002de",
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "3f4e2911871c47f96e1f4f2c4e7c14d9ed426ede",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "patch": "f1afc79c4a62f4318e12df3a16f6731e310878293cc1c6295d311afd46db32d2",
+    "fix": "ab72fc8a4e120678525c3e2b67203c6cea462204",
+    "reference": "tests/test_more.py",
+    "contract": "A repeated item outside the configured input window must be yielded again, including adjacent equal values at window size one.",
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "src/pydash/objects.py",
+    "sha": "40a95a96c709b22a1e5dc7343430c35964fd3a87",
+    "tests": [
+      "tests/test_objects.py"
+    ],
+    "patch": "f26da47a51291406fb6a4ab6d0b480a5bf748424d2c319b42d2781dd9c9f8166",
+    "fix": "a1b9b287a3004ccd0291575cf17aab5291cb6c84",
+    "reference": "tests/test_objects.py",
+    "contract": "A deep-clone callback receives the original parent object as its third argument.",
+    "cohort": "development"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/setutils.py",
+    "sha": "40fffc5ba0a84315c79813daa47db35157d64556",
+    "tests": [
+      "tests/test_setutils.py"
+    ],
+    "patch": "d2f674a3f7e8f8a103d98578c01d30057daee8bd79e98c050ad0f99a376e6496",
+    "cohort": "development"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/strutils.py",
+    "sha": "4348a49c1c4b6e536e8b5e4274454514ce1c64d5",
+    "tests": [
+      "tests/test_strutils.py"
+    ],
+    "patch": "5a6eb017dbb6978e5fcab95f89ec0ecd95412a115ab5bbbf2357843d3a3997cc",
+    "cohort": "development"
+  },
+  {
+    "repo": "python-semver/python-semver",
+    "path": "semver.py",
+    "sha": "4405995eb05bc395e7c4c065565b1e4c13a29e72",
+    "tests": [
+      "tests/semver_test.py"
+    ],
+    "patch": "cdbddd0550e0c710636994d559bf3faba935a7fb815bbdadd5ef0124be62cadf",
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/api/chaining.py",
+    "sha": "45859ce63ffb947a905d0854f8d3e67a6e1cf314",
+    "tests": [
+      "tests/test_chaining.py"
+    ],
+    "patch": "590454580f5216593edb387623795e0b512643bd63517418a6cbbe47a7fc2886",
+    "cohort": "development"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/listutils.py",
+    "sha": "471dad1c6e8182baa3337f118a359ef8f768bf3f",
+    "tests": [
+      "tests/test_listutils.py"
+    ],
+    "patch": "eb5eade4f0fee1f907d5ceaa46a6dc25b25e1a903557b5f8ccfd492bb2976e5e",
+    "cohort": "development"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/cacheutils.py",
+    "sha": "4815fc8dd1768da5f2d903846d2ab994aa57b0cf",
+    "tests": [
+      "tests/test_cacheutils.py"
+    ],
+    "patch": "6a621a7c8725e647d8bcff4347ebdc0e4d53a7c92c1110648de6ea4f7ee7e15c",
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/functoolz/core.py",
+    "sha": "485be98bedc0f5b8b3c0a031f596b9da4f38d97d",
+    "tests": [
+      "toolz/dicttoolz/tests/test_core.py",
+      "toolz/functoolz/tests/test_core.py"
+    ],
+    "patch": "1d68ade8f9723e07278b7ff6d12c40a4f37260177134995e72bffb0cca551915",
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "src/pydash/objects.py",
+    "sha": "4b580c7114149bf41db089201ad95cd22f87834c",
+    "tests": [
+      "tests/test_objects.py"
+    ],
+    "patch": "7181b1a56c646f9b62cdd34be63cc555288025ee65c3066b038640526f2b0a55",
+    "cohort": "development"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/number.py",
+    "sha": "4c76d35c30238057d28ae8ecdc7c5f022abcc00e",
+    "tests": [
+      "tests/test_number.py",
+      "tests/test_time.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "b922ba19d67ca4bf16ee3da365780e3f216398235db461702d44c6bb31322ae5",
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/_signatures.py",
+    "sha": "4ea518096537f50dea501ca16c96324c7acb78c4",
+    "tests": [
+      "toolz/tests/test_signatures.py"
+    ],
+    "patch": "5c84b56c2577c39049090200f69f070df5e2b330b132dec741d27d98198b409b",
+    "cohort": "development"
+  },
+  {
+    "repo": "python-semver/python-semver",
+    "path": "src/semver/cli.py",
+    "sha": "4fdf15065b1b201d744333fed3258d7f55a7b7b0",
+    "tests": [
+      "tests/test_semver.py",
+      "tests/test_index.py",
+      "tests/test_bump.py",
+      "tests/test_match.py",
+      "tests/test_format.py",
+      "tests/test_compare.py",
+      "tests/test_parsing.py",
+      "tests/test_replace.py",
+      "tests/test_issue484.py",
+      "tests/test_subclass.py",
+      "tests/test_immutable.py",
+      "tests/test_get_version.py",
+      "tests/test_buffer_types.py",
+      "tests/test_convert2semver.py",
+      "tests/test_strict_parsing.py",
+      "tests/test_prefixed_example.py",
+      "tests/test_bump_build_digitless.py",
+      "tests/test_deprecated_functions.py",
+      "tests/test_optional_native_backend.py",
+      "tests/test_compare_invalid_operands.py",
+      "tests/test_negative_fractional_parts.py",
+      "tests/test_next_version_legacy_order.py"
+    ],
+    "patch": "49b6f066427678038ea6f9413f841ef2ff1d494fa1b024eff7fbe3ff101a2b3b",
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/style.py",
+    "sha": "506a878f9bc1d2b789d1425bfe862480a8f0cd62",
+    "tests": [
+      "tests/test_style.py"
+    ],
+    "patch": "8020a9246308e5f5d18bc8500444997d2ffd12766a9aed01f21255f6934a8d2a",
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/recipes.py",
+    "sha": "52cfcfedc31060138c1a9f691bc6aa20b457ec12",
+    "tests": [
+      "tests/test_recipes.py"
+    ],
+    "patch": "89e9d5e5a40abff1afc0ec4211dc10117ccf20cbdfbadf62269279cee93c5719",
+    "cohort": "development"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/time.py",
+    "sha": "56ffcc88d6cd0f0351b741fd44825cd8aa4e2505",
+    "tests": [
+      "tests/test_time.py",
+      "tests/test_number.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "54f9771dcafa471903d0382c0a0ea31f16515145389e55050e2a0f22b4f5ff23",
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "src/cachetools/__init__.py",
+    "sha": "595e7af5e22f02d184da89733fb0dfab7cadbba6",
+    "tests": [
+      "tests/test_cache.py",
+      "tests/test_rr.py",
+      "tests/test_lfu.py",
+      "tests/test_lru.py",
+      "tests/test_ttl.py",
+      "tests/test_fifo.py"
+    ],
+    "patch": "700c6b0f2fee25a10cee8e301250a4a185b1b1ff6751ae814030d7eac5c70290",
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "src/pydash/objects.py",
+    "sha": "5af19c8defb4b99232857a414aa2a57512e3884c",
+    "tests": [
+      "tests/test_objects.py"
+    ],
+    "patch": "c476dfe59a2137b12087e4c6119243816f0a7e7e5f00126068f19efce4010ea2",
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/objects.py",
+    "sha": "5b4629bc614b3f61c5d70bf5513d635b74664fcf",
+    "tests": [
+      "tests/test_objects.py"
+    ],
+    "patch": "a21c21f24642d854c3dd06e3abc82cc0066f153be63ad9a6c7c8890e45bf8d9c",
+    "legacy": true,
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "src/cachetools/_descriptor.py",
+    "sha": "5cf074fc11f51f540b1af65d8ec7ad5297c4f66a",
+    "tests": [
+      "tests/test_cachedmethod.py"
+    ],
+    "patch": "6194ef41d723445fd403f04062728868b2fbff4a318c38a2313cac4504429f14",
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/strings.py",
+    "sha": "5daff0637e7eaa91b7b5a2fda698ac42becbf825",
+    "tests": [
+      "tests/test_strings.py"
+    ],
+    "patch": "67e26043b57b1f5ad8afc9db7bc7ee5fa9c04b075b010efac062e5403277ed99",
+    "cohort": "development"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/mathutils.py",
+    "sha": "5eb6cc045560abf320712f262346ae95fb66d448",
+    "tests": [
+      "tests/test_mathutils.py"
+    ],
+    "patch": "3423bb652f95a7de453389dce79bc8016215c9b55340a6aadf77e870f61621d5",
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "63a3bf480957c4589745c72e0c35e88c4b3c9d32",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "patch": "917dfe256c28502417133bc6580d8fa9683d8dee03cec62179e4977810fb8c8c",
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "src/cachetools/__init__.py",
+    "sha": "64558da88d9d5be147b9ffe88445770bd0f8c701",
+    "tests": [
+      "tests/test_cache.py",
+      "tests/test_rr.py",
+      "tests/test_lfu.py",
+      "tests/test_lru.py",
+      "tests/test_ttl.py",
+      "tests/test_fifo.py"
+    ],
+    "patch": "8bec267d958aebc2f0790d25db6b50b6abef07d3dcb68d1084cb4f86e5505a08",
+    "cohort": "development"
+  },
+  {
+    "repo": "python-semver/python-semver",
+    "path": "src/semver/version.py",
+    "sha": "67933209234509b6bb6ac3a68a24bcc9c65f921f",
+    "tests": [
+      "tests/test_semver.py",
+      "tests/test_index.py",
+      "tests/test_bump.py",
+      "tests/test_match.py",
+      "tests/test_format.py",
+      "tests/test_compare.py",
+      "tests/test_parsing.py",
+      "tests/test_replace.py",
+      "tests/test_subclass.py",
+      "tests/test_immutable.py",
+      "tests/test_deprecated_functions.py"
+    ],
+    "patch": "d901ad99de38c0f5c9e5ad191dbc830d73942ab9f4de4dd4efc64de7744a0afa",
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/functoolz.py",
+    "sha": "68a3591f33305d5458c9e72bff015589c7c06d75",
+    "tests": [
+      "toolz/tests/test_functoolz.py"
+    ],
+    "patch": "a62671c4c0804b30ff3eb1f51df48b57b3528c53fc51ecc44e9358b88259dd82",
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/style.py",
+    "sha": "6aa25271fa836edde733b578515c800bf963876a",
+    "tests": [
+      "tests/test_style.py",
+      "tests/test_styled.py"
+    ],
+    "patch": "b07fa6f92aa43ef68e60a502c1fa10e7fea2318c5164156023133e91064a4164",
+    "cohort": "development"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/strutils.py",
+    "sha": "6b535554f65396fc189c5a83507e3174a6d53b1f",
+    "tests": [
+      "tests/test_strutils.py"
+    ],
+    "patch": "48dc029b8a7d0ccfc629b62b90a494c4a31956a5382766e67f09381c223217f1",
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "6c72c62f73c3ef99debaef56e454c28de7635bcd",
+    "tests": [
+      "more_itertools/tests/test_more.py"
+    ],
+    "patch": "2f3a59f6ab5f52213e1d9cde00eb4fb83530c5293a2aa9f70cb67c5bcb9efb09",
+    "legacy": true,
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/itertoolz.py",
+    "sha": "6e04048d2cad70f4e6e682cb33c1071f0402888a",
+    "tests": [
+      "toolz/tests/test_itertoolz.py"
+    ],
+    "patch": "5ff6243f32bebdc92662e948e08916b2cfbae079da5b103f669871024837b43e",
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/text.py",
+    "sha": "720800e6930d85ad027b1e9bd0cbb96b5e994ce3",
+    "tests": [
+      "tests/test_text.py"
+    ],
+    "patch": "a985c754c96c4a2ce064133486fea49c469afb80d66b81157eaee90eb1bf519c",
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/functoolz/core.py",
+    "sha": "72b7f58088e1291d114e14c1da9a31c67528d62d",
+    "tests": [
+      "toolz/functoolz/tests/test_core.py",
+      "toolz/sandbox/tests/test_core.py"
+    ],
+    "patch": "f880aa872098869bd93493ea13865de993ee18373c411888d735da8aa3b2d45e",
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/pretty.py",
+    "sha": "7536d54442bbb6a2882d2d3b3bda098c0fc2411d",
+    "tests": [
+      "tests/test_pretty.py"
+    ],
+    "patch": "20d426cad1dbbb3c82e16eec7b99e77aa205bea3f8006b80d16d8cab0392cd71",
+    "cohort": "development"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/number.py",
+    "sha": "7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4",
+    "tests": [
+      "tests/test_number.py",
+      "tests/test_time.py",
+      "tests/test_lists.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "3498cfc8ae5855f3103b8591576523385811718eaa0efd7218abbb9133d991ea",
+    "fix": "e46732ed235019682b7bfc6c44443e247b332e95",
+    "reference": "tests/test_number.py",
+    "contract": "Rounding across a decimal magnitude must preserve the requested number of significant digits.",
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/pretty.py",
+    "sha": "75d6658f8d7fe383721f4ca296701ce6051e2594",
+    "tests": [
+      "tests/test_pretty.py",
+      "tests/test_repr.py"
+    ],
+    "patch": "9e87c8cce135083f63b3d97b9ae15d3480ae97d8b40cfc6f5f46b053c62a23f7",
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "78405e9b24d0ccdd67785136ecd56774f38ae95e",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "patch": "b63ab16cc6dea201b058d2564b13eb1d9f0a9e4068ddb42624b5e54ee99c500f",
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/panel.py",
+    "sha": "7a38204cb51dee761792a6b086784602899f06df",
+    "tests": [
+      "tests/test_panel.py",
+      "tests/test_style.py"
+    ],
+    "patch": "491c6fb5185207c31b9a86ebc8d5972ba55444e10c610bfb99924af064c5d9fa",
+    "fix": "30e5ed61a6064220fe2ff40f4713463488ee6d07",
+    "reference": "tests/test_panel.py",
+    "contract": "Panel titles must retain the panel background style.",
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "src/cachetools/__init__.py",
+    "sha": "7cfc8121722879e31fd82aa748f915690c336100",
+    "tests": [
+      "tests/test_ttl.py",
+      "tests/test_cache.py",
+      "tests/test_rr.py",
+      "tests/test_lfu.py",
+      "tests/test_lru.py",
+      "tests/test_fifo.py"
+    ],
+    "patch": "cead884182c2e0f51a8ac2b2a6e2b598646827bfd7444b22664bd0430598dfa5",
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/functoolz/core.py",
+    "sha": "7da0371a449d1f3b2c5a5e4df206224e1a801275",
+    "tests": [
+      "toolz/dicttoolz/tests/test_core.py",
+      "toolz/functoolz/tests/test_core.py"
+    ],
+    "patch": "1a39d063983503c467105fe9c847e3666368228fab8556fbb4baeba9f3418147",
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "82080967e4eaf89c448fc033cdb9fdc0ee9bdd2f",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "patch": "260e538173ee8d261580ee2834e593e35f3be282f3162e51823f61d4d2155497",
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "src/cachetools/__init__.py",
+    "sha": "822397a5f03d82340784e3aceb0ab39499ec599c",
+    "tests": [
+      "tests/test_cache.py",
+      "tests/test_rr.py",
+      "tests/test_lfu.py",
+      "tests/test_lru.py",
+      "tests/test_ttl.py",
+      "tests/test_fifo.py"
+    ],
+    "patch": "cd250cf060731d612f5b80356ba65476062edec097a4397f84394bb2866e0ac9",
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/cells.py",
+    "sha": "836ce01aecc78824c805ba5e438000c12472ee35",
+    "tests": [
+      "tests/test_text.py"
+    ],
+    "patch": "98a3718e8b2fe00ccb07725bdd19c053c9267a1f87977636b9839d4f859fbba9",
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/objects.py",
+    "sha": "855f4b63484c527475fc391c02ad09f14eedc521",
+    "tests": [
+      "tests/test_objects.py"
+    ],
+    "patch": "1e28028608776d1d1f262403a28c60d6310885ae16816c212be4f61a76fa3f27",
+    "cohort": "development"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/strutils.py",
+    "sha": "89bb0a8b96e765b464f3e31c171f55360bd3fe7c",
+    "tests": [
+      "tests/test_strutils.py"
+    ],
+    "patch": "2e41d24b9c799e31295290d9fc358f9a6b9549ceddb93a8b4e7c106259f47647",
+    "cohort": "development"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/time.py",
+    "sha": "8c17ed818548c59fac18731d01c67afc11b53de3",
+    "tests": [
+      "tests/test_time.py",
+      "tests/test_number.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "ba42e756ca300fdd4e18badc7d171ab78e4a4c8ead86475fb9d722ed0911eeab",
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/cells.py",
+    "sha": "8d9ef6c9af5bcd761de395a88e5f6c2845df474d",
+    "tests": [
+      "tests/test_text.py",
+      "tests/test_color.py"
+    ],
+    "patch": "b5b6383b539f5111a280fb8b965c701d4ae477c067866f41073c20ef4a454778",
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "src/pydash/functions.py",
+    "sha": "8ee28be26d88e4382582de263b9ada59b734935a",
+    "tests": [
+      "tests/test_functions.py"
+    ],
+    "patch": "36f7a0e8b6aa6970899033f865e4549eeacb1dafa563a7cf85a051c02ccb85fe",
+    "fix": "b6bd031de47134b8e3c3977fbe65bf13cc51a205",
+    "reference": "tests/test_functions.py",
+    "contract": "Binding a middle argument by keyword must leave only the preceding positional arguments available to an iteratee.",
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "src/cachetools/__init__.py",
+    "sha": "91aa4c63f5716d8717ee2f898a01f40ce26986ae",
+    "tests": [
+      "tests/test_ttl.py",
+      "tests/test_cache.py",
+      "tests/test_rr.py",
+      "tests/test_lfu.py",
+      "tests/test_lru.py",
+      "tests/test_mru.py",
+      "tests/test_fifo.py"
+    ],
+    "patch": "61c6656857adac9f96b169dba12fa94710e6f92dbd1f2db31a79efb67020795b",
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "src/cachetools/__init__.py",
+    "sha": "9220c457530816e954137a32b58c0dd6a040e5d0",
+    "tests": [
+      "tests/test_cache.py",
+      "tests/test_keys.py",
+      "tests/test_rr.py",
+      "tests/test_lfu.py",
+      "tests/test_lru.py",
+      "tests/test_ttl.py",
+      "tests/test_fifo.py"
+    ],
+    "patch": "f8e9ef4967c7a3da1f8e568e378102b49d4a1ea111c69e0d8b4c9e824e767e97",
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/functoolz/core.py",
+    "sha": "98e884aa50c4c080c7b6a8481e77914f7917a3c6",
+    "tests": [
+      "toolz/sandbox/tests/test_core.py",
+      "toolz/dicttoolz/tests/test_core.py"
+    ],
+    "patch": "f21b8417c239fdf9027eff414d6fecbc36597eb29824cd0c627f2b6772414207",
+    "fix": "3705d6ad7bfa6dca1ba331c15eed8a2bf204091c",
+    "reference": "toolz/functoolz/tests/test_core.py",
+    "contract": "A composed function built from an iterator must retain its component functions across calls.",
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "9bee43da16ae70519eb45701a239b71a736502a2",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "patch": "56cfd20209972b05ca5d1fe619d7c895307f39fae1c8d1296124154efb6758ed",
+    "cohort": "development"
+  },
+  {
+    "repo": "python-semver/python-semver",
+    "path": "semver.py",
+    "sha": "9c96ff62e1f8556800fd108765b7634fee667772",
+    "tests": [
+      "tests/semver_test.py"
+    ],
+    "patch": "8b12948a89942192edf8c784ed5319be6bbbef096c6ffe00570a2f94c9d796fd",
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "src/cachetools/__init__.py",
+    "sha": "9dda91f99b2adc5aec772bae24908dbb31fdb130",
+    "tests": [
+      "tests/test_method.py",
+      "tests/test_cache.py"
+    ],
+    "patch": "b7ee2f48c0d98cb6072db6a5be72c87c3b509f46fa33fcfaece98e887bbbcc43",
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/strings.py",
+    "sha": "9de7d33cb19f035ec838e1c2a0a94c5c7c359841",
+    "tests": [
+      "tests/test_strings.py"
+    ],
+    "patch": "0332fa1837cff185df572b521d5ed720c592f670db74245791091b7204a5e42f",
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "a0144143d69da947577883d46d91435a2a4ef5a8",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "patch": "b5218501d5868c58d06869de03cb0de4d551f7b97594fb51f96f940fb38d191b",
+    "cohort": "development"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/iterutils.py",
+    "sha": "a0f1b3d29aeafa0240e77e20c6c08cc33fd926bf",
+    "tests": [
+      "tests/test_iterutils.py"
+    ],
+    "patch": "3c9fe20af89f08e205b4d7f0bf68081394677ebdb8c5522205116bd044488003",
+    "legacy": true,
+    "cohort": "development"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/setutils.py",
+    "sha": "a2aeb4c8ca3ff7841cf8e4e045f2e8634ab1a408",
+    "tests": [
+      "tests/test_setutils.py"
+    ],
+    "patch": "4127eca6b4a308a7f35c60fcf606b37fe89e33092afc6c82964ce67526ef5f73",
+    "legacy": true,
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "src/pydash/functions.py",
+    "sha": "a3fe0eebb58f8d089b35c232a05ae3a9efeb16e6",
+    "tests": [
+      "tests/test_functions.py"
+    ],
+    "patch": "34a78a97b36406b37ff3db5209c594c75d5b13ca0e7dbe60b84aaf8c30906730",
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "src/pydash/objects.py",
+    "sha": "a43ea36e46d24000f06eddd75b3fedbe6c9dec28",
+    "tests": [
+      "tests/test_objects.py"
+    ],
+    "patch": "ee4a99d73f934de345a1501340f5e0b8bbd8828617bb0eb539dbe0c7cb78b61a",
+    "cohort": "development"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/time.py",
+    "sha": "a47a89ea9111a5eaba138c391e8a564134a15c60",
+    "tests": [
+      "tests/test_time.py",
+      "tests/test_lists.py",
+      "tests/test_number.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "709a81277a8578197b8541589425d0236deabdba4731752fb5f62a7548d6c8eb",
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/dicttoolz.py",
+    "sha": "a6665b1ea02c266c4412d1a310a300994e953409",
+    "tests": [
+      "toolz/tests/test_dicttoolz.py"
+    ],
+    "patch": "591967404a9506ea2a29a750ce579cd486f1bfc20648b0e6d3f2d5d1db5a4aff",
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/recipes.py",
+    "sha": "a7bac4a4b0471daf68b48c012cfafe086e4cd498",
+    "tests": [
+      "tests/test_recipes.py"
+    ],
+    "patch": "3cde9b9e7c7149ef7b28c71c200edfe07bb83f46bda79b89b3262b2179a85270",
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/segment.py",
+    "sha": "aa0929298bf85b9357edf8af239d715a18ab5ce8",
+    "tests": [
+      "tests/test_segment.py",
+      "tests/test_text.py"
+    ],
+    "patch": "986f1890c014353b6e3d312a375d8b60873348822e85e7ac2d1ad3fa3518299b",
+    "fix": "a8c3b8700bc05222b8e6ca855c618f30a8c8eac8",
+    "reference": "tests/test_segment.py",
+    "contract": "Every valid cell split of mixed-width text must preserve the requested prefix and suffix widths.",
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "src/pydash/numerical.py",
+    "sha": "aaf2b18d6b47d1d97dc9f477f5ed4087d7a1e834",
+    "tests": [
+      "tests/test_numerical.py"
+    ],
+    "patch": "fb8ebcac6d57c9f51a629a1c9670ac0a593e2ea9671537374050577d23c964fe",
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/itertoolz.py",
+    "sha": "ae0f702c5554ef48c295184c4d542ae4bdc3ffa4",
+    "tests": [
+      "toolz/tests/test_itertoolz.py"
+    ],
+    "patch": "492b8cfcbb5a9b1fa4cd26245ed232f00634293991a142dd7e2d80709244909f",
+    "cohort": "development"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/dictutils.py",
+    "sha": "ae222c5f401d0a277a0c7f1f578ab342eef48262",
+    "tests": [
+      "tests/test_dictutils.py"
+    ],
+    "patch": "a7c559fc2561c9e00e8bb1424be932d4533ee226f88067b76ca55e8aca1444cc",
+    "cohort": "development"
+  },
+  {
+    "repo": "python-semver/python-semver",
+    "path": "semver.py",
+    "sha": "b103ab68c55c4d152ca0199b52e4c5eafa36dbc9",
+    "tests": [
+      "tests.py"
+    ],
+    "patch": "01961aceb2a3bede8b701c38be4ded9725f9d9a632c608bee8d328298b945b84",
+    "cohort": "development"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/filesize.py",
+    "sha": "b172d67eac6a623db14020653cb311d29338d01f",
+    "tests": [
+      "tests/test_filesize.py",
+      "tests/test_time.py",
+      "tests/test_lists.py",
+      "tests/test_number.py"
+    ],
+    "patch": "3a88dc6ba8e57ad112671736c61bfb68a5816f3d1f56c7f3625d09c7c41b6b82",
+    "cohort": "development"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/time.py",
+    "sha": "b939b2e50ca7449f89b69d29a057886942e27b36",
+    "tests": [
+      "tests/test_time.py",
+      "tests/test_number.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "26539d7fbe00c9975a7438b0b633d41228e79469b201e07446957a7e1fbefffc",
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/segment.py",
+    "sha": "bb8a384d87ff85614cb51fad129c824b2bd2d972",
+    "tests": [
+      "tests/test_segment.py",
+      "tests/test_text.py"
+    ],
+    "patch": "e583f5f705e824dbe2ad48b9109e5c20052f807931d47a63f3484b31df303d76",
+    "cohort": "development"
+  },
+  {
+    "repo": "python-semver/python-semver",
+    "path": "src/semver/version.py",
+    "sha": "bc41390f388d88114e8529b17fe145c5af390cbb",
+    "tests": [
+      "tests/test_semver.py",
+      "tests/test_subclass.py",
+      "tests/test_index.py",
+      "tests/test_bump.py",
+      "tests/test_match.py",
+      "tests/test_format.py",
+      "tests/test_compare.py",
+      "tests/test_parsing.py",
+      "tests/test_replace.py",
+      "tests/test_immutable.py",
+      "tests/test_deprecated_functions.py"
+    ],
+    "patch": "eca9b58d7400acc090678b974b3d08e6e0a84a9777c4ef7c4e4905d26787d809",
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "bca63e7f81b1b91c9b68d4e299b5af6d0e11fd65",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "patch": "9f00be7f0ceca9621c4e78d5721062f800b30939b5df42092bb3b3ad9bd1af44",
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "bdd8256c84c7310b23f81b1d0e15c27dc4ab90a9",
+    "tests": [
+      "more_itertools/tests/test_more.py"
+    ],
+    "patch": "e12dd28b122731fed28aaa2aea7e5a28975feb2452c58816712e548f446a0966",
+    "fix": "2e81a562fbaccc996c19c069090a53f52ec894fe",
+    "reference": "tests/test_more.py",
+    "contract": "Splitting an empty iterable before matches produces no chunks.",
+    "legacy": true,
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/itertoolz.py",
+    "sha": "bf54b0dcb1ad762a9c1770e53512da0cc199beec",
+    "tests": [
+      "toolz/tests/test_itertoolz.py"
+    ],
+    "patch": "81dc7bb38d1c4c2bc32f4d2e79ecbc131c34960eb57461a567aa08ecb63a8917",
+    "fix": "dd87e4f20f6ef591a57f3d28f43c1d1eb1318794",
+    "reference": "toolz/tests/test_itertoolz.py",
+    "contract": "A zero index supplied as an ordering key must select the first field.",
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/utils.py",
+    "sha": "bfc45c569935086007f10e3ed64a39216e195b79",
+    "tests": [
+      "toolz/tests/test_utils.py"
+    ],
+    "patch": "fb8ad352b5fb3b0a0b17729aba4481f14459ec3ab4d7f8ddb355f73a83e6ab45",
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/itertoolz/core.py",
+    "sha": "c52573c2ffebfa7518e68e0e08f859e568453ba4",
+    "tests": [
+      "toolz/sandbox/tests/test_core.py",
+      "toolz/dicttoolz/tests/test_core.py"
+    ],
+    "patch": "60a10b0dc9ec1bd93ec45185b6b2575453a8dc745679a16a70e694847944bc86",
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/dicttoolz/core.py",
+    "sha": "c92af758399cb5745d70f3fe5c3fa99f1e92192e",
+    "tests": [
+      "toolz/sandbox/tests/test_core.py",
+      "toolz/dicttoolz/tests/test_core.py"
+    ],
+    "patch": "e237aa1e155c7a2130e1494c8f8e527bf64f8fd5af3b0ff5866ddced744cc283",
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "cb0b3bdb6aa7254462168fcac5da82ea92ce2e2c",
+    "tests": [
+      "more_itertools/tests/test_more.py"
+    ],
+    "patch": "ee0970532a977fc39a8040a6ffd750c07fa560d8948a7682495d98a12044e108",
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "src/cachetools/__init__.py",
+    "sha": "ccaa8c8c882b7cb76904ea5ae21aae33cca0c2c1",
+    "tests": [
+      "tests/test_cache.py",
+      "tests/test_rr.py",
+      "tests/test_lfu.py",
+      "tests/test_lru.py",
+      "tests/test_ttl.py",
+      "tests/test_fifo.py"
+    ],
+    "patch": "1bd82063960dfdee52812891753b5f4cda63530b3cfcf27bbb15d45267008c98",
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "src/cachetools/__init__.py",
+    "sha": "d049b50767f7afa28c1d35bade6a8c47a9cb8f18",
+    "tests": [
+      "tests/test_cache.py",
+      "tests/test_rr.py",
+      "tests/test_lfu.py",
+      "tests/test_lru.py",
+      "tests/test_ttl.py",
+      "tests/test_fifo.py"
+    ],
+    "patch": "6cb59ba2fe14c5097ee7bb9e7ffe5ead7331c5ef94731b934d3f9a3620c2ac9a",
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/text.py",
+    "sha": "d17b7f5110564463d94e2b91844c75a9747b46ab",
+    "tests": [
+      "tests/test_text.py"
+    ],
+    "patch": "64cad9263f2e25f6aeecad068aa239bcad82ec8b21fc3f95add19a864f949b51",
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/_signatures.py",
+    "sha": "d70d11033a003b7d64ad4f61a43beb985de8bfb7",
+    "tests": [
+      "toolz/tests/test_signatures.py"
+    ],
+    "patch": "fa82e29455b29de9f84d3babdf2886325797cf458adb67257e1afee03d04ab8b",
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "src/pydash/predicates.py",
+    "sha": "d9db978ca9df2b76c01042bc20999b6c13392220",
+    "tests": [
+      "tests/test_predicates.py",
+      "tests/test_arrays.py"
+    ],
+    "patch": "93258905db462356c467bd9868656c93cd049da3c7abb7d421d8678df838e9f6",
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/itertoolz.py",
+    "sha": "e1d92757267dd3a5dd595d02ff2c96eb8b4187f4",
+    "tests": [
+      "toolz/tests/test_itertoolz.py"
+    ],
+    "patch": "972778f6fc6f4f12f8b474bef9e1f9b341335906e57c0eb10c5e0f33277e68cf",
+    "cohort": "development"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/number.py",
+    "sha": "e40953adff0e301c0c828d01b01529f645e76a26",
+    "tests": [
+      "tests/test_number.py",
+      "tests/test_time.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "633ccbd66ecf96891e1ba66884441d0bc3362083d88d8c531abb6cf00ecfbb25",
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/segment.py",
+    "sha": "e57f4729b03c82e2966581c584009bb00b174ebf",
+    "tests": [
+      "tests/test_segment.py",
+      "tests/test_style.py"
+    ],
+    "patch": "3d9580b1311f9a1a8d2a350d99ad6f731f84f6fbef0716e3b8abee277e5265aa",
+    "cohort": "development"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/cacheutils.py",
+    "sha": "e745b4827958b6563af6328a37b5b6bb57009104",
+    "tests": [
+      "tests/test_cacheutils.py"
+    ],
+    "patch": "0195aba0cc641cc794a747b6d29f870d94816a87b0f9ff132cb6a6b34c90b2f2",
+    "cohort": "development"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/number.py",
+    "sha": "e7c04f429ddf48ac434037d07eb2ca3c7435ea88",
+    "tests": [
+      "tests/test_number.py",
+      "tests/test_time.py",
+      "tests/test_lists.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "0ccffe0b73e75b9c05857db1dde58a64c34642626dc51d2e2b1f4dea2a676392",
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "e8a9797245c838ec45a3c1bbb02af27f4c4f435d",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "patch": "1a124aa947e446157d9e08d555afd630516a67298eee092d7e0d1a9be2c748e0",
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "src/cachetools/func.py",
+    "sha": "ece124b086a2346ab008a611c708924912e3379c",
+    "tests": [
+      "tests/test_func.py",
+      "tests/test_cache.py",
+      "tests/test_rr.py",
+      "tests/test_lfu.py",
+      "tests/test_lru.py",
+      "tests/test_mru.py",
+      "tests/test_ttl.py",
+      "tests/test_fifo.py"
+    ],
+    "patch": "8b0c4813364ad781b59b8c08ec027271e88faf2b388020b0dda49f8611ebcb7a",
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/pretty.py",
+    "sha": "f0b16ba2c2685425ee079d309b374712b2e81cca",
+    "tests": [
+      "tests/test_pretty.py",
+      "tests/test_repr.py"
+    ],
+    "patch": "22b2600ea3e3a0e2e066db5f9876963043849780b3e92af5e27880305ab80570",
+    "cohort": "development"
+  },
+  {
+    "repo": "python-semver/python-semver",
+    "path": "semver.py",
+    "sha": "f332326e54a5582092b50c8fa113d11bbdf1a9e6",
+    "tests": [
+      "test_semver.py"
+    ],
+    "patch": "4eb89a52a87a93184a53eb0926af42d9ea414dbb3866de3777cb71fa671cfdbd",
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/collections.py",
+    "sha": "f46bfd118070941619b1366453eebd72c0bcaf26",
+    "tests": [
+      "tests/test_collections.py"
+    ],
+    "patch": "5128818bf5a7b9a993ccdb3cddec3e8761cb8cbebe0633a18fe460343fca322c",
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "f46d3218b650b0beb7d32feff4e8a787c23ac01b",
+    "tests": [
+      "more_itertools/tests/test_more.py"
+    ],
+    "patch": "8d448503b970be4ed2a875407a944674346682600163d05c3344b924da974f9c",
+    "cohort": "development"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/iterutils.py",
+    "sha": "f723f174543dc03326ff332c9a7e9975c8c30997",
+    "tests": [
+      "tests/test_iterutils.py"
+    ],
+    "patch": "813356daeb4aa7fba5600380a98e3f5d176d5bb07198376ea9db17a9b62833f4",
+    "legacy": true,
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/text.py",
+    "sha": "fa0a62a72b30b29363d66bc6ce05bebd3c5c5de9",
+    "tests": [
+      "tests/test_text.py"
+    ],
+    "patch": "c170790d549952b318866dc274a88d1770228fd4c8a2576252bf8a6030f4d800",
+    "cohort": "development"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/statsutils.py",
+    "sha": "fc523245f6d8a49dd7367544c7af93d7692999ee",
+    "tests": [
+      "tests/test_statsutils.py"
+    ],
+    "patch": "eb52f5b40385119c777b9da2e1c45573ef1b44b70e47594ab1d862298c897742",
+    "cohort": "development"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/time.py",
+    "sha": "fe227a6bd97fc1b3d21f45b34267bdaf045828eb",
+    "tests": [
+      "tests/test_time.py",
+      "tests/test_number.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "10a94061e4097cc4176c07a632c5a40e54499d3ed51f7629654ebd24beeed572",
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "src/pydash/arrays.py",
+    "sha": "fe7a24f3391b23bed42efae91b2b931527b8758f",
+    "tests": [
+      "tests/test_arrays.py",
+      "tests/test_objects.py"
+    ],
+    "patch": "c6bf90092d545e3b2628883acdd9bbc91739533ac9ed43b0dce28a3c7e61ae03",
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/table.py",
+    "sha": "ff2525a86f5a55951701ae295577b1c31454980c",
+    "tests": [
+      "tests/test_style.py"
+    ],
+    "patch": "687ba04f609125058540087f7713b010b463423266fe6140ed7a273ff5367c1d",
+    "cohort": "development"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/iterutils.py",
+    "sha": "fffc419762804765638fc9fb82d5e9b02d46bae6",
+    "tests": [
+      "tests/test_iterutils.py"
+    ],
+    "patch": "ccc70211d287b4345fc233ba9bc801969551f7e1404021bc6f2850de419bef35",
+    "fix": "ead236e278ca0466bf468de746b5960fb12d7e5b",
+    "reference": "tests/test_iterutils.py",
+    "contract": "A factor of one must not divide by the logarithm of one when no count is specified.",
+    "legacy": true,
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/functoolz/core.py",
+    "sha": "005ed8fe9d8034f0f9f939b0d56b499e32608b59",
+    "tests": [
+      "toolz/functoolz/tests/test_core.py",
+      "toolz/sandbox/tests/test_core.py"
+    ],
+    "patch": "d48cad49497ef208dce1b3ef74ad7aea9f76d8f1d5885793601c255e813b1029",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/recipes.py",
+    "sha": "02e753222ce27f199971032a4b18e9513c9b0a48",
+    "tests": [
+      "tests/test_recipes.py"
+    ],
+    "patch": "392271249055b5f603cd030012f1d92759a7c7ed98528d5727d44a978ccfdd06",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/pretty.py",
+    "sha": "0425c792c11360185654a81ad53488ce8223d0f7",
+    "tests": [
+      "tests/test_pretty.py",
+      "tests/test_text.py"
+    ],
+    "patch": "c3709dd8069b34aee760125f748e03d84a05bdd8e7a30fff77bafc1147de1a07",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/statsutils.py",
+    "sha": "0e4dc6a7edb544612557950ee1d558df7298f8ad",
+    "tests": [
+      "tests/test_statsutils.py",
+      "tests/test_fileutils.py"
+    ],
+    "patch": "b40a86a71013b933c930c4cd2bdcfd7c9f9f40e5485ecf5eeb4e749730f407e7",
+    "modules": 3,
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "11f92b00c2f09d4c6d9378e6f9a3588f7bef5942",
+    "tests": [
+      "more_itertools/tests/test_more.py",
+      "more_itertools/tests/test_recipes.py"
+    ],
+    "patch": "dc5c5036c6cbe07116260d567020da45eb2fb17d270a9a0caf0e7c819a2561eb",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/__init__.py",
+    "sha": "15bddc2f46e19858c0d69146dc014403efd9f101",
+    "tests": [
+      "tests/test_pydash.py"
+    ],
+    "patch": "eb63fb4a8403a2e11bcd639bc7f97fef5e7d4b29c10b070d6e47a21ddc31f0d2",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/text.py",
+    "sha": "17011e333803716f6dea2fac3413b74f0bfb5794",
+    "tests": [
+      "tests/test_text.py",
+      "tests/test_console.py"
+    ],
+    "patch": "630c5b8480bf1ca207a13af086f9f13dca2a4cb264a8b1cedef51dcb83d6dc5c",
+    "modules": 3,
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/recipes.py",
+    "sha": "18c57c720fc5a7672439ea45a5393a8c1ff40d1e",
+    "tests": [
+      "tests/test_recipes.py",
+      "tests/test_more.py"
+    ],
+    "patch": "c29c5a0d8087a4921222a2bb6fa0e68eaa9fffee94ba81abed7e4a5775b82109",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/table.py",
+    "sha": "1e05d9316b2459d97288bf4805864ccfa782483b",
+    "tests": [
+      "tests/test_table.py",
+      "tests/test_text.py"
+    ],
+    "patch": "a3d1d76d76107913c5d279974064208e3e6a63f6fc549b987031a482c4365150",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/objects.py",
+    "sha": "2291c3824b6df2cd6e1145dd1708281cd4125c84",
+    "tests": [
+      "tests/test_objects.py"
+    ],
+    "patch": "186c26a8ffe766c90f647048d9d9b1ee4eafe1c1cea0b5c7944809e957243369",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/itertoolz.py",
+    "sha": "23db5b088571967c1d6797cb49f48f35101bec3e",
+    "tests": [
+      "toolz/tests/test_itertoolz.py",
+      "toolz/sandbox/tests/test_parallel.py"
+    ],
+    "patch": "aa46d994f464b782cfc5118a90c87e5df43e21cdb5430f84300640a5c2d4b8d4",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/utilities.py",
+    "sha": "24aea9ff5ba5a9ae47b323e084f74533e9598fcf",
+    "tests": [
+      "tests/test_utilities.py",
+      "tests/test_collections.py"
+    ],
+    "patch": "153143e070b75dac6528a4967969842e6bb244a522709bdaf9fa1a1f6c320a5a",
+    "modules": 3,
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/recipes.py",
+    "sha": "361b92567361f377489ce608d5e6280e4f6f986b",
+    "tests": [
+      "tests/test_recipes.py",
+      "tests/test_more.py"
+    ],
+    "patch": "c2da16d7cede22d1230c0bc08bb0771e846151846c47a455730f6340ace1fe58",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/_signatures.py",
+    "sha": "3be66b97897fd1da880b0179c18c0110755ca4c0",
+    "tests": [
+      "toolz/tests/test_functoolz.py",
+      "toolz/tests/test_inspect_args.py"
+    ],
+    "patch": "edb8ab3e26641296a8b3b1cf94a61df63d71f36cdeddbc93e65308465b21763f",
+    "modules": 4,
+    "cohort": "development"
+  },
+  {
+    "repo": "python-semver/python-semver",
+    "path": "src/semver/_deprecated.py",
+    "sha": "47b49cac131c24b1d3f9046ecb62fdace0c2de9e",
+    "tests": [
+      "tests/test_semver.py",
+      "tests/test_deprecated_functions.py",
+      "tests/test_compare.py",
+      "tests/test_replace.py",
+      "tests/test_index.py",
+      "tests/test_bump.py",
+      "tests/test_match.py",
+      "tests/test_format.py",
+      "tests/test_parsing.py",
+      "tests/test_subclass.py",
+      "tests/test_immutable.py"
+    ],
+    "patch": "990d711f7803c6bce7c49f7f51a2bc02c57ace619f79864eb2264388087a4b40",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "python-semver/python-semver",
+    "path": "src/semver/_types.py",
+    "sha": "4b634fa144f4d2d065cf00ba723958a1c045de22",
+    "tests": [
+      "tests/test_semver.py",
+      "tests/test_buffer_types.py",
+      "tests/test_index.py",
+      "tests/test_bump.py",
+      "tests/test_match.py",
+      "tests/test_format.py",
+      "tests/test_compare.py",
+      "tests/test_parsing.py",
+      "tests/test_replace.py",
+      "tests/test_issue484.py",
+      "tests/test_subclass.py",
+      "tests/test_immutable.py",
+      "tests/test_get_version.py",
+      "tests/test_convert2semver.py",
+      "tests/test_strict_parsing.py",
+      "tests/test_prefixed_example.py",
+      "tests/test_bump_build_digitless.py",
+      "tests/test_deprecated_functions.py",
+      "tests/test_optional_native_backend.py",
+      "tests/test_compare_invalid_operands.py",
+      "tests/test_negative_fractional_parts.py",
+      "tests/test_next_version_legacy_order.py"
+    ],
+    "patch": "173003248371ecf4920e933abb2943adb0ae2c939b2999c85e1165f16ba5fb4e",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/arrays.py",
+    "sha": "4bf8ec4135e1645b806136af68c5e1ada5161c8c",
+    "tests": [
+      "tests/test_arrays.py"
+    ],
+    "patch": "5ae46699c3d69849e3700a59dedca8fa2dd3a4729579e14202891b4aee293243",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/curried.py",
+    "sha": "4d63791d7f91b6687d18bcccc6c270b3a2897b69",
+    "tests": [
+      "toolz/tests/test_curried.py"
+    ],
+    "patch": "8e00c8c23611c3d9ddd766691c27af12b9648764fe3c82f014118f721b29e883",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/panel.py",
+    "sha": "508c0086f849947819cdb093d4982be0cce9a657",
+    "tests": [
+      "tests/test_panel.py",
+      "tests/test_style.py"
+    ],
+    "patch": "3d34bdb7468d4f4a703abd26720a7834ca2f55c698b1860803142d6e608fe64a",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "python-semver/python-semver",
+    "path": "src/semver/cli.py",
+    "sha": "5485b6bd2d03139b3bae82c7fd50195a5595322c",
+    "tests": [
+      "tests/test_semver.py",
+      "tests/test_index.py",
+      "tests/test_bump.py",
+      "tests/test_match.py",
+      "tests/test_format.py",
+      "tests/test_compare.py",
+      "tests/test_parsing.py",
+      "tests/test_replace.py",
+      "tests/test_subclass.py",
+      "tests/test_immutable.py",
+      "tests/test_deprecated_functions.py"
+    ],
+    "patch": "54cd4a5400acd2dd611e23fc1ba9247f56e917e1e07d8b720dab8b5336837219",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "5829849930b0866a65965b612db556efdbf24fa2",
+    "tests": [
+      "tests/test_more.py",
+      "tests/test_recipes.py"
+    ],
+    "patch": "3396540331b41fa10a1f8dafa18439d739d02e35b6886f1b942f55102df74914",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/numerical.py",
+    "sha": "5a21131fbc3e1bc1629aca3c91304fdeebbc8d20",
+    "tests": [
+      "tests/test_numerical.py",
+      "tests/test_objects.py"
+    ],
+    "patch": "fae4b1aefa3f9289b9feda7153d1f73f092f04733bca6f8920e2a3e3e0489b20",
+    "modules": 3,
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/itertoolz/core.py",
+    "sha": "5e8c07e5c1ff6782933f04489b5231487a601828",
+    "tests": [
+      "toolz/itertoolz/tests/test_core.py",
+      "toolz/dicttoolz/tests/test_core.py"
+    ],
+    "patch": "c7d64ee6243c4a5adc1c2cffc7042bab4426e8cf35d29ebf87b55af40734df37",
+    "modules": 3,
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/_signatures.py",
+    "sha": "61cf0885903a062482874200fd6e0a5ddf088952",
+    "tests": [
+      "toolz/tests/test_functoolz.py",
+      "toolz/tests/test_inspect_args.py"
+    ],
+    "patch": "a92c3f7df2faa444bb6f7d3f7fe881cb9ed1bcd863240e8cfa87ee97ed794158",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/_signatures.py",
+    "sha": "86e6ee26a01ad3fffb6c9c201251d14eb98a41ee",
+    "tests": [
+      "toolz/tests/test_inspect_args.py",
+      "toolz/tests/test_signatures.py"
+    ],
+    "patch": "70b4c0055caeaadabae969beaeaad858a3aec498a13262d38d9f709fa5285050",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/segment.py",
+    "sha": "8e402e491160df306bf8829c7ea8734b30f5549b",
+    "tests": [
+      "tests/test_segment.py",
+      "tests/test_console.py"
+    ],
+    "patch": "5fda47180ad1620b456babc13b13999f21a634b655d6c323745bae7edc7f2b2d",
+    "modules": 4,
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/recipes.py",
+    "sha": "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+    "tests": [
+      "tests/test_recipes.py"
+    ],
+    "patch": "5abc31ad72f16d6139c707ffeeeeaed795fbcc8f049d475fc9fcb5b731184675",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/style.py",
+    "sha": "a236d8fd6308933141899fd11cc1adf48ab7dec9",
+    "tests": [
+      "tests/test_style.py",
+      "tests/test_segment.py"
+    ],
+    "patch": "b560a7d376da5903cdc46a30c361780f50939bd4ec82b6d7eb677274ba0cd99b",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "cachetools/ttlcache.py",
+    "sha": "a49f49f2fb5a2d82cb2c1585b865dce390f7f174",
+    "tests": [
+      "tests/test_ttlcache.py",
+      "tests/test_cache.py"
+    ],
+    "patch": "799f50ed73dc32f29f3eaf09078dea842fb3b66e535ecf5bcb5c6511645f3241",
+    "modules": 3,
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/api/functions.py",
+    "sha": "aaecf518803b934d7eac648e7c10c0dd731a1198",
+    "tests": [
+      "tests/test_functions.py"
+    ],
+    "patch": "9b0c24a04edcb0514a473bf33bf25eb770a13ac7f8bdede7f23b606286444fa4",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/columns.py",
+    "sha": "ab178c2accc232f3b23cdf5286c7fe91c2059ec3",
+    "tests": [
+      "tests/test_columns.py"
+    ],
+    "patch": "07c960c0fc763439f1ced9a98fbfb1c5c121916f331913e65e8ad92b433c6a57",
+    "modules": 3,
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "cachetools/ttlcache.py",
+    "sha": "b0242092f82c0cd5dc7193b10366780f7f7219c8",
+    "tests": [
+      "tests/test_ttlcache.py",
+      "tests/test_cache.py"
+    ],
+    "patch": "453383c8b89111b68b3a44781bacec64d3b6078d6bbd5d156d943a1772aa008e",
+    "modules": 2,
+    "legacy": true,
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/curried/exceptions.py",
+    "sha": "ba368cdadbb79957b6366da16524e8d259f5f0d4",
+    "tests": [
+      "toolz/tests/test_functoolz.py",
+      "toolz/tests/test_signatures.py"
+    ],
+    "patch": "a6537a007fe4e293cd97f11ce954a8d3a7f25531a4af941e1934c76939452213",
+    "modules": 3,
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "src/cachetools/__init__.py",
+    "sha": "bb72c21aab48bdd720fbe173ff1938bd5d923e43",
+    "tests": [
+      "tests/test_cachedmethod.py",
+      "tests/test_threading.py"
+    ],
+    "patch": "a3ecba5a739bcda2d7a3cadf00475e6c20f3c7dd44ec93aa6ce19b449b1174d6",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "cachetools/__init__.py",
+    "sha": "bb87402d379dceff5309acfc71a1b335fbca787e",
+    "tests": [
+      "tests/test_method.py",
+      "tests/test_func.py"
+    ],
+    "patch": "cc7ead14a80ab6c76fb0d7460f082e1ed0e0e3065e51e424e1ced4eb3da750a5",
+    "modules": 2,
+    "legacy": true,
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "cachetools/lfu.py",
+    "sha": "c1cb33811b3586be32217b9583307d4da66a66cf",
+    "tests": [
+      "tests/test_lfu.py",
+      "tests/test_cache.py",
+      "tests/test_rr.py",
+      "tests/test_lru.py",
+      "tests/test_mru.py",
+      "tests/test_ttl.py",
+      "tests/test_fifo.py"
+    ],
+    "patch": "e95a86dc4434ff93275616e202a961b701f65f4c34adec816951fc4a2b5a3a75",
+    "modules": 3,
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "src/cachetools/_cachedmethod.py",
+    "sha": "c8b4ee2f6ce9237e2c6e50ebf61e1f4b3bd88780",
+    "tests": [
+      "tests/test_keys.py",
+      "tests/test_cache.py",
+      "tests/test_rr.py",
+      "tests/test_lfu.py",
+      "tests/test_lru.py",
+      "tests/test_ttl.py",
+      "tests/test_fifo.py"
+    ],
+    "patch": "94abf64ede636f037f7b4bf57dad7627ca33927e025b2b1795d0a87cb2e3b833",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "src/pydash/predicates.py",
+    "sha": "ca89cdeb4c57d2443b3db2736924c05c505aa855",
+    "tests": [
+      "tests/test_predicates.py",
+      "tests/test_collections.py"
+    ],
+    "patch": "c6c7e7816824175d92d9653affccfacfcbe360a572e200f82b08f0bd17e2a82e",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/text.py",
+    "sha": "ce82bb67bb13b63f93d2a235d52c94670a2b97ca",
+    "tests": [
+      "tests/test_text.py",
+      "tests/test_console.py"
+    ],
+    "patch": "f0f4cda69de7b6ae38a1d75f06c5c4f84660c476ef7d296d5a3405e18fd6e670",
+    "modules": 3,
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "cfff50fab637e3bd255bca64ac947dc7e38eb6dd",
+    "tests": [
+      "more_itertools/tests/test_more.py",
+      "more_itertools/tests/test_recipes.py"
+    ],
+    "patch": "399b331b53d4bef8570c2e0dc3c993a66feada8857f11922a95824b9b199907c",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "src/cachetools/_descriptor.py",
+    "sha": "d0efb773252f2f94d450bc7747e3fc3faaa42f9a",
+    "tests": [
+      "tests/test_cachedmethod.py"
+    ],
+    "patch": "228edf9cb5f19c81833f1954072eb09fc94d46ba0215412d88465d10f0c480fa",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "src/pydash/strings.py",
+    "sha": "d1a48f5e214d82b31da6cac1a10b1a27b2cd7f7a",
+    "tests": [
+      "tests/test_strings.py",
+      "tests/test_arrays.py"
+    ],
+    "patch": "5dfed5767ddd2c6257a8ccfcc50528086ac54352923745228386cbdc5b6cfa05",
+    "modules": 3,
+    "cohort": "development"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/strings.py",
+    "sha": "d25582d0fe1f87d92cf3333bd7d831924512bb09",
+    "tests": [
+      "tests/test_strings.py"
+    ],
+    "patch": "c4ce27413c9ed390e624866e9117713d2ac2f9e05b119f6bf157bb7b2e553766",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "cachetools/lfu.py",
+    "sha": "d5b25b8e95dc8660011859a04c41e71a71de9ca7",
+    "tests": [
+      "tests/test_lfu.py",
+      "tests/test_cache.py",
+      "tests/test_rr.py",
+      "tests/test_lru.py",
+      "tests/test_ttl.py"
+    ],
+    "patch": "a1925b695e2d7322ba4c70c2648b03836dfa19e787e909af32794705bb1c0867",
+    "modules": 4,
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/recipes.py",
+    "sha": "d63a26e56eac21ef874d243d2230123464539ed5",
+    "tests": [
+      "tests/test_recipes.py"
+    ],
+    "patch": "d56483bdf26d1f9f742a52aad683d9586c1aadef93863b23c9e4a638041db754",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/segment.py",
+    "sha": "d92695206658667a9e5cb4f2be012755ed8b21f9",
+    "tests": [
+      "tests/test_segment.py",
+      "tests/test_console.py"
+    ],
+    "patch": "1c43072f062acdc3931f30d7e86cbae0527edcb746c87896be11e51c00fbc5ef",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/setutils.py",
+    "sha": "e00c10a809525027b8167fbb7ac233cfc25a01f5",
+    "tests": [
+      "tests/test_setutils.py",
+      "tests/test_listutils.py"
+    ],
+    "patch": "ba34a99e9c115351513aee9fe60822b654b70564b5006ed4dfeeba99db683dad",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "tkem/cachetools",
+    "path": "src/cachetools/__init__.py",
+    "sha": "eb672f89970ef0cb0f0ff60c10250e0eaf82bf9f",
+    "tests": [
+      "tests/test_cachedmethod.py",
+      "tests/test_cache.py"
+    ],
+    "patch": "6970a01fc890c9a95c5e72ba5033276a9fe704c7ca7a325bb2d290351dcb6981",
+    "modules": 2,
+    "cohort": "development"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/typeutils.py",
+    "sha": "f898d8f81aa85a3a7c3b187b5d45b329bc471a72",
+    "tests": [
+      "tests/test_typeutils.py",
+      "tests/test_gcutils.py"
+    ],
+    "patch": "51ea2161b18fc88fb188d1e5a0263476b2be73cfcf56cef0ec9eafba146e641c",
+    "modules": 3,
+    "cohort": "development"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/compatibility.py",
+    "sha": "fa3ca99a509514af2d2cc8dbfebb365449758eb7",
+    "tests": [
+      "toolz/tests/test_compatibility.py"
+    ],
+    "patch": "9a86c383c8a0cc1cc20f4ac2154fdd44034c852c26bcd8913ae6855cdd739cb5",
+    "modules": 4,
+    "cohort": "development"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "4348a0ec0bae76c537765599e2229d6272daabb0",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "patch": "a35d3f80dcfd69a2a3e3775de9651c6ce03a813af262a597c993126eb60f2ac7",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "d52b3fcccecdd8b82ee2b9395e7c3752f937743e",
+    "tests": [
+      "more_itertools/tests/test_more.py"
+    ],
+    "patch": "f7f25e66d92b5334346509805bb27c23ecc4d5f7b516cdd9b78d033ae3de12a9",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "1e5d4ca6b1dad1716406c7038eb0b91f09db5071",
+    "tests": [
+      "more_itertools/tests/test_more.py"
+    ],
+    "patch": "833b3fff043966e16e3675b2e2195e10e254882ed86a1f4d58da8f46265bd5b8",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "025f0ef5a418d44909a26baeadf11c2fedf63009",
+    "tests": [
+      "more_itertools/tests/test_more.py"
+    ],
+    "patch": "76fe054a8bc82337e19b2bac5b24bcee088aec32de9d1e42f14ef7f56bf0eb4d",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/recipes.py",
+    "sha": "99a9faa8a41922c1c0b93a099774a8266bcb9cea",
+    "tests": [
+      "tests/test_recipes.py"
+    ],
+    "patch": "3766e6c8fe23d4fef7a90a9bfbaa482ae3f0f1857f2c948e33e3181b59929e7e",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "f72385b8b90aaa308524427179943196cddf1c4f",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "patch": "a24f3cb4b4a0981c24b8273516d5b58f650e9849f9e0bcd82db18e97b6d11269",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "d2bd2e7f4d8642a1aca461fb689851de69b826a1",
+    "tests": [
+      "more_itertools/tests/test_more.py"
+    ],
+    "patch": "27f7a4ffbcc939280f59b9fcbee85c109ab363058e31be1814a281818196571d",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "9939cb9ee2242381a6679255b8fd512211b61a6b",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "patch": "08af64406c58ad10bf8991974c7c965edc397ece62871725dad2ccc902137a3b",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/recipes.py",
+    "sha": "db4f41b28050aa3aa5d5df5294f446299bba5356",
+    "tests": [
+      "tests/test_recipes.py"
+    ],
+    "patch": "d767379ff43271154f5b1ccc9106c61308959ba56a828a475b154c7bbf091c5f",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "a1c7e6611a6f75700b7e9f524d994f97ecf3a47c",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "patch": "917cdacb7108d4475981d653f82802d767edf151210025f3a96e5feddca40c8b",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "ae1e0ab3339f351a4efabcbad25ac12cb237e05d",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "patch": "566949e798fe995cbd2f340152449a6341c2a507b829c9d2b0ebe25f9d2144ab",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "fb95291e8f9ac590a88b99252eba5488ef984b4c",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "patch": "49417a6864ef0bb602d24110e11df5a2a8fc4f809c243c4b994304e966c0e151",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "a43834e1f985d896888d5bc67e0773d833702845",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "patch": "a39c5b9a6a1a65e6c9240bc5e1fba1e096bb4e8e768ec827de0d4ec4321d75be",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "9f8f08867c786e6cba7b5b2cf93ac7efd1b37f34",
+    "tests": [
+      "more_itertools/tests/test_more.py"
+    ],
+    "patch": "ff0953f84e648564bacc381dd052c7df8e8986e1271bc64f766f911a24abc0af",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "b4ee4232dbb82b3bb31b448618bff482f6972416",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "patch": "64b77e24b4c0f5f500165de54e939446c16e40a7ca8d879cd935c636fde11386",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "53294a2cd4368a7c0fc20a8d5030c81e9e023028",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "patch": "63a63c41f2dc43846ab3a5b98d6b41f08911237d1641289bae1489a22f09e652",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "7df0f55010c357dc991ec13138dbdc0d8909e64d",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "patch": "a7d3238a1ba390e05eccde341e60146581548d8e80cc4b6a21bddf20bcc5732c",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "9245cd04c043d0d646497934df72549943d5f868",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "patch": "b7ac3ef5dd5871a82b2a195f8290daef89408e43eb363441c9988226dd0c3205",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/itertoolz.py",
+    "sha": "200e401dae85c0566f38990eb9ad4e5b2d330583",
+    "tests": [
+      "toolz/tests/test_itertoolz.py"
+    ],
+    "patch": "d17e9d206e0fbe2563286a883f2194739372bbf2ecbc4a476c9187631953cdaf",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/itertoolz/core.py",
+    "sha": "7c198ac90fbf352645d4b73f70ed6527bfab336d",
+    "tests": [
+      "toolz/dicttoolz/tests/test_core.py",
+      "toolz/functoolz/tests/test_core.py"
+    ],
+    "patch": "d99764efcfffaee14db97809897f9cffd6696cd7c46efea3db766b11e1844e1f",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/itertoolz/core.py",
+    "sha": "1d78a46bffd43c9a232715303fdfc61ef9a1b424",
+    "tests": [
+      "toolz/dicttoolz/tests/test_core.py",
+      "toolz/functoolz/tests/test_core.py"
+    ],
+    "patch": "356268be3b54ee3486134c1d5be11266017b76bd151ae0120d2dc5966121c507",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/itertoolz.py",
+    "sha": "5f000e05cbf7774aee122148b9221fae66e5cf8b",
+    "tests": [
+      "toolz/tests/test_itertoolz.py"
+    ],
+    "patch": "c83faa0c752d517fba9b6a6a66054dc4cd738cac6f732f8585f488da31b59cd6",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/functoolz/core.py",
+    "sha": "5a13506289b25feb55604aa46b5a780da8bb4f65",
+    "tests": [
+      "toolz/sandbox/tests/test_core.py",
+      "toolz/dicttoolz/tests/test_core.py"
+    ],
+    "patch": "692efd4f26db2835c578c076e733e01f8be393e156d602a3ee81c4667407c5f5",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/itertoolz.py",
+    "sha": "130d8017c383a17b525c466b280d2cebb3d13788",
+    "tests": [
+      "toolz/tests/test_itertoolz.py"
+    ],
+    "patch": "36eaefb31ad80b74231165e577ee000782d1aa2a345edb99c414968b93b6accb",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/itertoolz.py",
+    "sha": "623c4482c001657d3c2b3945712bc1d45525e7ce",
+    "tests": [
+      "toolz/tests/test_itertoolz.py",
+      "toolz/tests/test_compatibility.py"
+    ],
+    "patch": "2c4d0102b70bf8bb4e4823dc943ff1cf8541b1f7d0d4f428edc02c51285ccc68",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/_signatures.py",
+    "sha": "41a382baf9b38c15e7fc26c745481dc42e0f352b",
+    "tests": [
+      "toolz/tests/test_signatures.py"
+    ],
+    "patch": "07ad54ef4ff1f1852207fe8df8efd7fd4f4540738382c959af63dd4732eeca5f",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/functoolz/core.py",
+    "sha": "a8446949dbe2705428dc4c6594cbd28bd8102eea",
+    "tests": [
+      "toolz/functoolz/tests/test_core.py",
+      "toolz/dicttoolz/tests/test_core.py"
+    ],
+    "patch": "20c31254609a07f165046c7f21b2deb1a6fc9c1dfc713a89f0bc9e2fa7176090",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/dicttoolz.py",
+    "sha": "45679c064968fb357d5328100455b40caf165726",
+    "tests": [
+      "toolz/tests/test_dicttoolz.py"
+    ],
+    "patch": "55287f22d186e3771fe6f2334042d341eabf7890936ccdf2323e4ce832d5fd97",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/dicttoolz.py",
+    "sha": "ba9d148b4170e4080e09128de99426c49c74810f",
+    "tests": [
+      "toolz/tests/test_dicttoolz.py"
+    ],
+    "patch": "14800ed82e5c408a94e820cc4841bbfc94a02b91897888abed15d778b34ad6d9",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/dicttoolz/core.py",
+    "sha": "374a0d89b0b07bbb8995ac4dee5bb9eb3cece5e3",
+    "tests": [
+      "toolz/sandbox/tests/test_core.py",
+      "toolz/dicttoolz/tests/test_core.py"
+    ],
+    "patch": "0aa8d910512d98d26427bff4ee676ad1360e384e6fcc36931f6509636ced4295",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/functoolz.py",
+    "sha": "70b59516b5daf897e4b2ee3b70773fb11a3c02f7",
+    "tests": [
+      "toolz/tests/test_functoolz.py"
+    ],
+    "patch": "5db4a9f9c24b2c6a63633d50beede496d5074f939abcb83fdca173f8eca21276",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/itertoolz.py",
+    "sha": "00f0e4fd337df3b1d15ecebf9da94024e1b6194e",
+    "tests": [
+      "toolz/tests/test_itertoolz.py"
+    ],
+    "patch": "2ce36b8a6ee3de25f7c0ffd535dee85656821ec73ff97fac697a394f7d2dc0e0",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/itertoolz.py",
+    "sha": "6d330339467126185af31b5c6d319580ef5ee8c0",
+    "tests": [
+      "toolz/tests/test_itertoolz.py"
+    ],
+    "patch": "72711e63445f89527124ebc8abb62e826701af61a0529e7dd1c481bd1caa0408",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/dicttoolz.py",
+    "sha": "d042a149db6c7401247e67c7339e49b6dc256c24",
+    "tests": [
+      "toolz/tests/test_dicttoolz.py"
+    ],
+    "patch": "b24911351d6f8bc72a8a806570b60815f759880effc2f6edffaa1caf14b5f6b4",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/itertoolz.py",
+    "sha": "e92af73519a67d69ee48cb80cbf3560cb49a335a",
+    "tests": [
+      "toolz/tests/test_itertoolz.py"
+    ],
+    "patch": "a78f3ade06374c8d7b2e93af2dd4d3abd33ad15ac6358fb5af5f41bf03e81e58",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "path": "toolz/itertoolz/core.py",
+    "sha": "060cc4bf8627c35e733c8037d9a4eebd0edb7fab",
+    "tests": [
+      "toolz/itertoolz/tests/test_core.py",
+      "toolz/sandbox/tests/test_core.py"
+    ],
+    "patch": "c0af84b277e7897f9d12a41993ad17923219ad82e17261dc527fa306f2edf456",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/iterutils.py",
+    "sha": "353c380762f6855d38648ede5100ac453ebca468",
+    "tests": [
+      "tests/test_iterutils.py"
+    ],
+    "patch": "67afedd4ae023622309d6b7e83038ac3ded7c3cbf0394a8ef2f22d92283ae42b",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/iterutils.py",
+    "sha": "6f2974ebf5ddb6dd5bc28a610f83074e9444454a",
+    "tests": [
+      "tests/test_iterutils.py"
+    ],
+    "patch": "949f5f0f35501c471ba75f7a0c61383d3df2fb6e3c52fd8b39d72028e3056399",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/iterutils.py",
+    "sha": "08cb8496e8effbc73cd6e5958b82224cb7d40580",
+    "tests": [
+      "tests/test_iterutils.py"
+    ],
+    "patch": "023037a0cd2bd1e6c5838f3dcc8c7f9e064cc3f31b8ac36d446a98d93e624609",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/setutils.py",
+    "sha": "d69c177d2deaa96bae73ec174bcf734534c7e58f",
+    "tests": [
+      "tests/test_setutils.py"
+    ],
+    "patch": "5b611be3c46770ae1c1a7b6c893eb5fa5b16ac677be089285529e52d138bebe4",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/dictutils.py",
+    "sha": "6b5b7f847604d431b3a2487b8e1190b31ecae017",
+    "tests": [
+      "tests/test_dictutils.py"
+    ],
+    "patch": "4d75b21bb740c5df583abb299a5fda9339d0936acac09bda5775fd1b94545b27",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/timeutils.py",
+    "sha": "99dec84c99d02d8259093c0d520769b28d4d2aaf",
+    "tests": [
+      "tests/test_timeutils.py"
+    ],
+    "patch": "26572b1cb026c0f3936aae7a9e9b38176f6be98feadba256ba9badc6dfd59bc2",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/timeutils.py",
+    "sha": "1f37cce42f8d3146342ccbd45492d3b3d9c52698",
+    "tests": [
+      "tests/test_timeutils.py"
+    ],
+    "patch": "7f5e4a9f790e7e724994c522a602867103d826c06c3a64dbb88ca940a0a5ceee",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/mathutils.py",
+    "sha": "5a3039f7a663de62e0d8e1cd3e08bfe02d01259a",
+    "tests": [
+      "tests/tbutils_test.py"
+    ],
+    "patch": "474f10aae5b8360a11209db27454c516f725f98241313d9346ea753380b78b15",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/strutils.py",
+    "sha": "a78b404da20d1722f7881ea9f170c88453d5d482",
+    "tests": [
+      "tests/test_strutils.py"
+    ],
+    "patch": "f2261e3142d550e7edf3fd752d6a4326fe85fdd05a58588ec0ac4aa8f3f1c87d",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/dictutils.py",
+    "sha": "9e525f85bf1376b4829a385c558b1501bc4fd9db",
+    "tests": [
+      "tests/test_dictutils.py"
+    ],
+    "patch": "3839f103b066ca7eb0a6cdec1d94a45138d4e322ce2b3461b58a8bb0723f1aae",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/tableutils.py",
+    "sha": "eb659013fbe4f355561fbead2116868366ba6e26",
+    "tests": [
+      "tests/test_tableutils.py"
+    ],
+    "patch": "cdd8222657aa2f4d770863ceb61db18d21471b9f9b78f876dc886676085bb9aa",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/queueutils.py",
+    "sha": "90e7426bcfdb468d5d45c5c0be319325cc69527e",
+    "tests": [
+      "tests/test_queueutils.py"
+    ],
+    "patch": "afc2e6f251d941aa819dd41bc9a2f440418e7512badf66ed5d7f1cd7a540e623",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/timeutils.py",
+    "sha": "0a3084e3058fd814684b1fc98343ec2e76d13ddc",
+    "tests": [
+      "tests/test_timeutils.py"
+    ],
+    "patch": "87d8196b1ddbdd26b64925180a54a691e9107db0053876aee67dfccdad56014d",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/mathutils.py",
+    "sha": "4bae3f55894e78ec6326d6dba8ac7e3eb39440aa",
+    "tests": [
+      "tests/test_mathutils.py"
+    ],
+    "patch": "8174f9d860f5960a8180b6069791db9547e2f7e58c9b73ca26f68a27c599c393",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/listutils.py",
+    "sha": "796637ce8b4d27cb28116e48bfc43fa8922cf57d",
+    "tests": [
+      "tests/test_listutils.py"
+    ],
+    "patch": "2e448eb0bc5e99cf7d99b24be8d2189f375ddf73af2e999b386f2112d3faacd1",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/iterutils.py",
+    "sha": "3c973de4889fa7d02cf769a06e567742410e20cb",
+    "tests": [
+      "tests/test_iterutils.py"
+    ],
+    "patch": "5134bcbd0a6ac68e8ea40b26b1984646c981e4eaa7ea16895d3471b75739aedd",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/iterutils.py",
+    "sha": "80813c77be925a8e49cd36dad0ab13e303c12376",
+    "tests": [
+      "tests/test_iterutils.py"
+    ],
+    "patch": "cac4be4db3ae325402f0dfac78f45a819f00c58fe6cbba087c29d0d9b1a03a91",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/dictutils.py",
+    "sha": "c3b5b2498eb33f8023052ae0f2da8dad7d103c96",
+    "tests": [
+      "tests/test_dictutils.py"
+    ],
+    "patch": "959b1933d5259c8f0afe73239bafda84d30a428fa00c9c3dc71590351ecfe28e",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/__init__.py",
+    "sha": "0466fb83930201ee1a643cf4103ad6c7f85e44af",
+    "tests": [
+      "tests/test_pydash.py"
+    ],
+    "patch": "f2a105de4c0b67ec20d22e368b5625e3f8af81393f600316f591fae0518ae964",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/objects.py",
+    "sha": "998dd5dcf648d26b692557e1f5ce08cfdd44fe25",
+    "tests": [
+      "tests/test_objects.py"
+    ],
+    "patch": "4e814690f919969edaf28b5434fab928ea990500b445e1e0ee907ab419dbbaf3",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "src/pydash/arrays.py",
+    "sha": "bfed9e116e56fb086d426ade143e73c8d0e361df",
+    "tests": [
+      "tests/test_arrays.py"
+    ],
+    "patch": "13a760a42518b7f63a954396f91cc75c8beeeb481801691b4728a247b1a74ca4",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/strings.py",
+    "sha": "c9653b2e1990445ff36b4b30cf128b664397460a",
+    "tests": [
+      "tests/test_strings.py"
+    ],
+    "patch": "69fa4ea3360a9525897c57d0147d3b1a62a2cb569ac23b845aec8f5c2e32d9e1",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/helpers.py",
+    "sha": "654d367d19486e5aed23e7dd6e36d5acd611ac28",
+    "tests": [
+      "tests/test_objects.py"
+    ],
+    "patch": "f36253ca5791b5aeb8836731bbfc34ff8ba4c4c235e0159fb0eeb6bd93836fe5",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/objects.py",
+    "sha": "c2dcbc6c23d757f371807600028554b824f2d75a",
+    "tests": [
+      "tests/test_objects.py"
+    ],
+    "patch": "7fcdc8b86b9b6216cac624424fa669599e661842226bc3db233ce135db41954c",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "src/pydash/objects.py",
+    "sha": "86c53d692228ccf5d67e8a1b5441d174163c479c",
+    "tests": [
+      "tests/test_objects.py"
+    ],
+    "patch": "46d3c98d258d40343052dedc66803711ff365354492cc5d36a7015c744c8186d",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/collections.py",
+    "sha": "d1a9a868710efd82bcd1dc930a94121251884ca3",
+    "tests": [
+      "tests/test_pydash.py"
+    ],
+    "patch": "5e4b47172039d117efe57ed7cc393ccc6b53a3aab1b86c24f3db54e8940422c6",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "src/pydash/objects.py",
+    "sha": "d438c30c969c5fa5251b65b2a7f02def844d6a57",
+    "tests": [
+      "tests/test_objects.py"
+    ],
+    "patch": "ef61cb26210ebc7001c57271b2de3daffd57d0a3bebe340c1f69019816d928cf",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/collections.py",
+    "sha": "e0d6d43a702467f10f5f339ffa957f837c2ba84a",
+    "tests": [
+      "tests/test_pydash.py"
+    ],
+    "patch": "cf1001bf28539731e51cc6ec2a06e8624eda9099e57eafee2f039f72ccdb1ce8",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/__init__.py",
+    "sha": "168887694bd09e75d66ff2a31744eee2fb025758",
+    "tests": [
+      "tests/test_pydash.py"
+    ],
+    "patch": "9f22a4d586f1e6f85246bf0ea117d7b6b6e52e6376ad47fa12920485f491df5c",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/__init__.py",
+    "sha": "74481afc5176b8d501403543731c0faed704c60b",
+    "tests": [
+      "tests/test_pydash.py"
+    ],
+    "patch": "3d130a4da0cf0c5db1e8e907c356c4a7dd4c5ac5770efbb62274c674f11fff63",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/helpers.py",
+    "sha": "c6a58fa4760676e846454ac160b1d5905b1a9a22",
+    "tests": [
+      "tests/test_arrays.py",
+      "tests/test_objects.py"
+    ],
+    "patch": "760fae9741c03162065597e492ead5795808f3eb1097703051d86d877ca83b02",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/__init__.py",
+    "sha": "feaed14597bf4bf7341fb9d9a51605a4b71f2a43",
+    "tests": [
+      "tests/test_pydash.py"
+    ],
+    "patch": "4b9d6ae5b7c5bb5861666a8ba5315be1b6b695b6a75885c595588b06f9877ac0",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/strings.py",
+    "sha": "bb963d788463f78460417734f461e2ed7281210e",
+    "tests": [
+      "tests/test_strings.py"
+    ],
+    "patch": "1defb0ed78c98d568456caa092adf7011e8cdfb4c920bbee6c69701eb814b5d5",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/objects.py",
+    "sha": "4fa9c714fb632ea942fef23d38c5a475a12c0ea6",
+    "tests": [
+      "tests/test_objects.py"
+    ],
+    "patch": "8f1a5142e271ddf8bd8003505325053e3c33d54a90cc8e02c9d25e3d126cfc68",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "src/pydash/utilities.py",
+    "sha": "6928a766b259ed2e4b763976fb01db6903631d13",
+    "tests": [
+      "tests/test_utilities.py",
+      "tests/test_objects.py"
+    ],
+    "patch": "444e08816dbaaa82e8680c4edd035749d874599b32ee0017804ae186ec56d16e",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "path": "pydash/__init__.py",
+    "sha": "94945007a67db135fd63d592af80b39e5799bc4e",
+    "tests": [
+      "tests/test_pydash.py"
+    ],
+    "patch": "03feda064c3eedbbc623b19cd4a61a77c3f03bdfaf4daea91dcd9cb6ecc3bda2",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/number.py",
+    "sha": "3c61efdb302c39021f12067952a3c52362215f35",
+    "tests": [
+      "tests/test_number.py",
+      "tests/test_time.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "243a109cb7395e7a37babf0522838a1a1f7c428b8f72627518ca997f7b765899",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/time.py",
+    "sha": "6c1d0c7dfc87189374b5b9095bfdc97ed218a702",
+    "tests": [
+      "tests/test_time.py",
+      "tests/test_number.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "398892e78ff05465337bc167c9f1d80c3648da22c17d76cd38880b902849f1e9",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/number.py",
+    "sha": "6d2dcf6bbb66fe9bb1abad1d4ac46a4688d7f0ed",
+    "tests": [
+      "tests/test_number.py",
+      "tests/test_time.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "8f584aa48fc52eb0ce712c6715e73eb8bffa26d8211e3245fb7f54445d8ca1d8",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/filesize.py",
+    "sha": "33119c0a88a2cd1b204e660c1d2b09c5a5b8791e",
+    "tests": [
+      "tests/test_filesize.py",
+      "tests/test_number.py",
+      "tests/test_time.py"
+    ],
+    "patch": "4bb45c5264c6e3ae9771d7a6b428b3c5f6ed59662b84bdac8fb5331f5d174e7e",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/filesize.py",
+    "sha": "b1f8793d24b579d16a898f6f3f5a6d5992b95378",
+    "tests": [
+      "tests/test_filesize.py",
+      "tests/test_time.py",
+      "tests/test_number.py"
+    ],
+    "patch": "5813b6e168c1b13309ca468f91ea61194f1c1ac4eb68954df0292ca8c24c6d23",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/i18n.py",
+    "sha": "6def8ce43dcfa872e1e0af5e5c4bea21e0c238a9",
+    "tests": [
+      "tests/test_time.py",
+      "tests/test_number.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "b52ff4b18cb8d54e8f27e3e8cb3bca6a7ec185fcaf243c27e2a2f2f6f4325db3",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/time.py",
+    "sha": "f5b82f538c83329f54b72c4c24b06b931193c288",
+    "tests": [
+      "tests/test_time.py",
+      "tests/test_number.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "c4b79366b164ac5fc0b1ccad7017a2a3c1e6cd91a4d007bd25ba697ebef5acfe",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/time.py",
+    "sha": "1bedec188b13f727354fd08331dfffe10e23aaa0",
+    "tests": [
+      "tests/test_time.py",
+      "tests/test_humanize.py",
+      "tests/test_number.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "ca324b4c43f7c873539bb5b250cd62540e1510ee4f3213d65097d576db9b2ac1",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/number.py",
+    "sha": "e64ad9e8728c5f8f434a6fda98336adc7fb0bf2d",
+    "tests": [
+      "tests/test_number.py",
+      "tests/test_time.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "0908434a6b6a24078e22ecd5dca91003e30312dde273210e48e55f7b22cfba95",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/time.py",
+    "sha": "d1faf1cff76d5add3b4e9849522d8ea9a0f49d0d",
+    "tests": [
+      "tests/test_time.py",
+      "tests/test_humanize.py",
+      "tests/test_number.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "7c80adce9cf4ad2e4344e5dcf03379225581de0ee7ae36803f20154e9b64d986",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/i18n.py",
+    "sha": "711df91a282aef168db36a8d3a3e185c5f673a92",
+    "tests": [
+      "tests/test_time.py",
+      "tests/test_lists.py",
+      "tests/test_number.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "029bf926d5d8b12a57ce4322d20f82e91f6cc023c6eec4f8a34db9e21c076e15",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/filesize.py",
+    "sha": "a0bb67a419db14bb829cbc6f5af8bceea7236e66",
+    "tests": [
+      "tests/test_filesize.py",
+      "tests/test_time.py",
+      "tests/test_number.py"
+    ],
+    "patch": "33dd3dc3881b812affda22441772951cb6325889eb512bcd36d69ae68fb1adf3",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/number.py",
+    "sha": "b239865493e2676f3961af43a1085c29aa5428b1",
+    "tests": [
+      "tests/test_number.py",
+      "tests/test_time.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "bab66b085ff356718300cb5cd5ac7a78c24b655a5130c94b5047ca6867793140",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/number.py",
+    "sha": "b1ee6875820839a59f1b6f4a5fedc7cad8883834",
+    "tests": [
+      "tests/test_number.py",
+      "tests/test_time.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "004d8bfd6c3769593deada8c28ccc10ea2c06b8593ac71a2023af445ed413b2f",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/i18n.py",
+    "sha": "ba532d9ae45d1da89f3687259324365dc187ebca",
+    "tests": [
+      "tests/test_time.py",
+      "tests/test_lists.py",
+      "tests/test_number.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "4cecb4aa94ae44060d28a384790217e981b0db207211c6a610bd97a6d0653fd0",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/time.py",
+    "sha": "e7a21c33aff6a4b53e7537b48efa419518cc7a3e",
+    "tests": [
+      "tests/test_time.py",
+      "tests/test_number.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "86b779163b92db77d9c977f9b5ae08f7d03b79e88050f109ca7e8ea3f2600f3b",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/number.py",
+    "sha": "c0a110628bcc3f8084075b6e2a674b1056e9e3da",
+    "tests": [
+      "tests/test_number.py",
+      "tests/test_time.py",
+      "tests/test_filesize.py"
+    ],
+    "patch": "b5764ecb55469cc1a1d072abf570851e5f092ea1e646836f33eb605009499d5b",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/filesize.py",
+    "sha": "a79fb3a6c8bbe52afe71cd278bbea3bda5241a41",
+    "tests": [
+      "tests/test_filesize.py",
+      "tests/test_time.py",
+      "tests/test_lists.py",
+      "tests/test_number.py"
+    ],
+    "patch": "f2cb9271ae5ebf79aa077575b2f71a64d31054d630fca4c649ff4e0929ec492e",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/pretty.py",
+    "sha": "7f422fa6610e0efc75e887bcdb5e83bf0de96fc1",
+    "tests": [
+      "tests/test_pretty.py",
+      "tests/test_text.py"
+    ],
+    "patch": "9b7e5d8b6edd46f4dea92b59be4e1a036b382567d4f35ed90f73723adeb0d4ba",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/pretty.py",
+    "sha": "833c912b4155f5316e7f3354f57901422a87c0f7",
+    "tests": [
+      "tests/test_pretty.py"
+    ],
+    "patch": "f57453792c65f88661cf3fd8ab7c0399e97b0fde4562e3587dcccf21fffc5c80",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/cells.py",
+    "sha": "9e7f363aebe01542210633dd4027ce777bf31e3c",
+    "tests": [
+      "tests/test_cells.py"
+    ],
+    "patch": "c1aafe944a60e8c596c0ffbf2a40a28a900026869d40c1f119db8e6b472a36cc",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/style.py",
+    "sha": "5c2a6ed17b80ffc2f76bef5deccce2ea07aea145",
+    "tests": [
+      "tests/test_style.py"
+    ],
+    "patch": "f9f9b2641bc9d3654443a0549753abb8c40821f3379b429fd33eb698f70888de",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/text.py",
+    "sha": "96d61284ba3fca230cf41377e6f54e64b8b7dc40",
+    "tests": [
+      "tests/test_text.py",
+      "tests/test_cells.py"
+    ],
+    "patch": "d5257866bbb956454a791e0af16a5555ffceb1231d25ab5e2a04e6d93f9e2ccb",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/text.py",
+    "sha": "6957cebe726970ebc8f04cd0d2c3b9d2fa3ecf79",
+    "tests": [
+      "tests/test_text.py"
+    ],
+    "patch": "dd2da55d6f0c5d4a302cdf5baa803da14fc450ece716f2c10b10546fddcef880",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/text.py",
+    "sha": "142c64ea629bff3ae0b966e3617d90b34aa80aa5",
+    "tests": [
+      "tests/test_text.py",
+      "tests/test_style.py"
+    ],
+    "patch": "bdad871a5e90cff3159bb135b45dac51f188e9e56d1d3cd44c35a4f40ba64184",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/cells.py",
+    "sha": "1586c3e628f7b3e87d37f87d0b03a8b1710a0790",
+    "tests": [
+      "tests/test_cells.py",
+      "tests/test_text.py"
+    ],
+    "patch": "8bd74e892f2011d4a3b8e8d95c5b932e6a40402507b0e07259a7fc0a44e4a9a6",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/text.py",
+    "sha": "c2c506f03c445eb69c6aabf9967b693680c3d949",
+    "tests": [
+      "tests/test_text.py",
+      "tests/test_style.py"
+    ],
+    "patch": "110081fd64be35ee055e1d6cff46d90e1910b5be1e5b7cce0107f61f1697b015",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/cells.py",
+    "sha": "aaaef278be38ebadea3d6f47dedd89fd910078ca",
+    "tests": [
+      "tests/test_cells.py"
+    ],
+    "patch": "5ef110c9368572aec2a995b91a3ee9c4a22a75010fe4a989e4e8b7c5d4b19ac2",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/text.py",
+    "sha": "f2ee29531bd01354a5acf26f7c98dfadf70e6ab1",
+    "tests": [
+      "tests/test_text.py",
+      "tests/test_style.py"
+    ],
+    "patch": "16408eb2522dbb1d09feb96ceb92645066941d6b26ae03324630fda709c9c23f",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/style.py",
+    "sha": "d8a3a72c50d36350da999b9ed9919f1059479022",
+    "tests": [
+      "tests/test_style.py",
+      "tests/test_styled.py"
+    ],
+    "patch": "d788247cd0e3d169def62e18988f9dc575e1768e53af8aaf8e98ed2690af5f49",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/color.py",
+    "sha": "ec1ec9d30a4882fc5678672e9dcf6875701a89f3",
+    "tests": [
+      "tests/test_color.py",
+      "tests/test_color_triplet.py"
+    ],
+    "patch": "e6373de52d80551fe28bbfbec06e4121e823d328bf16e725ab971c28bd4c8676",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/cells.py",
+    "sha": "079a6a5ec979cd28f75f7fc0940a19a37e81c512",
+    "tests": [
+      "tests/test_cells.py",
+      "tests/test_text.py"
+    ],
+    "patch": "f0a3b89d649e228ee9a9ebd22f7dc7b3a53325285d2c6a8ec9f7e8129512c77d",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/cells.py",
+    "sha": "8a74a97563dad3437ce537ed07dc72e031c54638",
+    "tests": [
+      "tests/test_cells.py",
+      "tests/test_text.py"
+    ],
+    "patch": "cc5f16c6cd89ea04fe69f7fd0cad0e639c1d7cce5e4961b006e284795d28af0a",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/pretty.py",
+    "sha": "7a2c37f077fccf5c741a28135005457d8d18d7ce",
+    "tests": [
+      "tests/test_pretty.py",
+      "tests/test_inspect.py"
+    ],
+    "patch": "b7d04c9035c7f7940665c2bc24d11e47dc83ffe0774b75232fe37e402f7cf19f",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/pretty.py",
+    "sha": "26910c309d75b835a89348e4dffb8a588d72f652",
+    "tests": [
+      "tests/test_pretty.py",
+      "tests/test_repr.py"
+    ],
+    "patch": "38148a3094ba1691cb6551a09991d77f5de930d7201d8c1604b46472caf97927",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "Textualize/rich",
+    "path": "rich/segment.py",
+    "sha": "3a6c86efc3da3ef4abaf1ad41b5f10f79b6abaeb",
+    "tests": [
+      "tests/test_segment.py",
+      "tests/test_text.py"
+    ],
+    "fix": "4f40703e4fa01a749b306b2161a425a314b85606",
+    "patch": "e074f0c19a00ef9ed5f0c45dac97a588e0d28bf7d5597c407ab1f6f1b0d27d8a",
+    "contract": "Splitting mixed-width segments must preserve both display widths for valid cell positions.",
+    "reference": "tests/test_segment.py",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "path": "boltons/iterutils.py",
+    "sha": "4a2567c79da481de5199fc7982e5a6a61a928e5d",
+    "tests": [
+      "tests/test_iterutils.py"
+    ],
+    "fix": "6270b5e35ed902859df6188970eec5bee5ab73d1",
+    "patch": "72e79bf71959f965aa066712fb107e796bc80dbcf52bf18dbdea196ad7b80ff2",
+    "contract": "List keys in bucketize must work with a same-length one-shot iterable.",
+    "reference": "tests/test_iterutils.py",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "b63055332f8af7c907c83e12c3eabf5e189faf47",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "fix": "080fb1397fc06cb6e0f84a769ef5adec8d47c869",
+    "patch": "b273292a9ee57e746acdbb95b3194182fe2e2965ed177bdd785fd8f2fc883417",
+    "contract": "A relative seek inside cached input must use the current cursor position.",
+    "reference": "tests/test_more.py",
+    "cohort": "frozen"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "0926631dee33163aa39ff2ce30882ea38be48a1a",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "fix": "395bdfc00db80a36b36662a3bddf1f453289adf6",
+    "patch": "7bc82046a1bf601ac5e0859b371b096c39aa413de1cae5e9bc84e1d7e2dfb6f6",
+    "contract": "Broadcasting a scalar with an infinite and a finite iterable must stop at the shortest iterable.",
+    "reference": "tests/test_more.py",
+    "cohort": "frozen"
+  }
+]

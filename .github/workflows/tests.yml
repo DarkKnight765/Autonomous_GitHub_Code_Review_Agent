@@ -26,3 +26,4 @@ jobs:
       - run: python -m scripts.score_recall --check
       - run: python -m scripts.score_flow --check
       - run: python -m scripts.score_regressions --check
+      - run: python -m scripts.score_cloud --check
