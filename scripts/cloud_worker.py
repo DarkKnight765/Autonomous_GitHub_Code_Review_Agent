@@ -80,7 +80,10 @@ def summary(receipt, path, report):
             if len(receipt.findings) < 10:
                 receipt.findings.append(Anchor(file=path, **signal))
         if not signals:
-            print("No repeated failure on a changed line.", file=output)
+            if not any(report[s]["paired"] for s in ("original", "linked", "generated")):
+                print("No comparable tests. This module was not verified.", file=output)
+            else:
+                print("No repeated failure on a changed line.", file=output)
 
 
 def smoke(directory, run_id):
@@ -89,11 +92,12 @@ def smoke(directory, run_id):
     fix = "dd87e4f20f6ef591a57f3d28f43c1d1eb1318794"
     path = "toolz/itertoolz.py"
     fetch(directory, "pytoolz/toolz", [head, fix])
-    case = dict(sha=head, path=path, tests=["toolz/tests/test_itertoolz.py"])
+    # Exercise automatic suite selection just as a live pull request does.
+    case = dict(sha=head, path=path, tests=[])
     target = directory / "derived.py"
     report = analyze(directory, case, "toolz", export=target)
     failures = report["generated"]["regressions"]
-    if not failures or not report["additional"]:
+    if len(failures) != 4 or "toolz/tests/test_itertoolz.py" not in report["additional"]:
         raise RuntimeError("Worker self-test missed its known regression or import edge")
     fixed = files_at(directory, fix, "toolz", [])
     fixed[GENERATED] = target.read_text(encoding="utf8")
@@ -101,13 +105,28 @@ def smoke(directory, run_id):
     if not confirmation or any(confirmation.get(k, [None])[0] != "passed" for k in failures):
         raise RuntimeError("Reference correction did not resolve all failures")
     revision = os.environ["GITHUB_SHA"]
+    project_tests = ["tests/test_github_client.py", "tests/test_regressions.py"]
+    project = files_at(Path.cwd(), revision, "src", project_tests)
+    results = isolated(project, project_tests, "src/review/regressions.py", set())
+    if (
+        not results
+        or any(
+            not any(
+                node.startswith(t + "::") and row[0] == "passed" for node, row in results.items()
+            )
+            for t in project_tests
+        )
+        or any(row[0] in ("failed", "error") for row in results.values())
+    ):
+        raise RuntimeError("The isolated image could not run AGCRA project tests")
     receipt = Receipt(
         pr=0, head=revision, base=revision, run=run_id, tested=0, paired=0, generated=0, findings=[]
     )
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as output:
         print(
             "## Self-test on a known historical regression\n\n"
-            "All failing probes passed on the upstream correction.",
+            "All four failing probes passed on the upstream correction.\n\n"
+            f"Offline AGCRA checks passed: {sum(r[0] == 'passed' for r in results.values())}.",
             file=output,
         )
     summary(receipt, path, report)

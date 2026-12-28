@@ -1,5 +1,7 @@
 # Historical review benchmark
 
+[The cloud execution study](cloud/README.md) measures generated tests and cross-file test selection on 172 development changes and 111 further changes selected after the detector was frozen. It separates coverage from defect recall and includes a GitHub Actions replay.
+
 [The isolated regression study](regressions/README.md) compares the previous deterministic reviewer, the hosted object and caller checks, and optional local pytest execution on 170 new changes.
 
 [Control flow and execution benchmark](flow/README.md) covers 535 unique changes, including a 111-change blind evaluation and a separate reachability challenge.

@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths:
       - .github/workflows/execution.yml
+      - .github/worker-dependencies.Dockerfile
+      - requirements-prod.txt
       - src/execution_bridge.py
       - src/review/generated.py
       - scripts/cloud*.py
@@ -38,8 +40,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r requirements-prod.txt
-      - run: docker build -f scripts/regression.Dockerfile -t agcra-regression:2 .
+      - name: Prepare the controller and isolated application image from main
+        shell: bash
+        run: |
+          python -m pip install -r requirements-prod.txt &
+          install=$!
+          cat scripts/regression.Dockerfile .github/worker-dependencies.Dockerfile \
+            | docker build -f - -t agcra-regression:2 .
+          wait "$install"
       - name: Run offline regression tests and deliver a signed report
         env:
           GH_TOKEN: ${{ github.token }}

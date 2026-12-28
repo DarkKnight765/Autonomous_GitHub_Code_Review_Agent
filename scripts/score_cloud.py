@@ -220,6 +220,21 @@ def audit(check=False, rerun=False, download=False, shard=None):
             paired=sum(r[s]["paired"] for r in actual for s in STAGES),
             changed_coverage=sum(r != data["rows"][c["sha"]] for c, r in zip(cases, actual)),
         )
+        for c, row in zip(cases, actual):
+            archived = data["rows"][c["sha"]]
+            for stage in STAGES:
+                if archived[stage] != row[stage]:
+                    counts = {k: [archived[stage][k], row[stage][k]] for k in ("paired", "covered")}
+                    print("Coverage drift", c["cohort"], c["sha"], stage, json.dumps(counts))
+        for name in result.keys() - {"replayed"}:
+            group = [r for c, r in zip(cases, actual) if c["cohort"] == name]
+            counts = {
+                arm: [
+                    sum(any(r[s][k] for s in stages) for r in group) for k in ("paired", "covered")
+                ]
+                for arm, stages in (("baseline", STAGES[:1]), ("enhanced", STAGES))
+            }
+            print("Replayed cohort", name, json.dumps(counts))
         print("Replayed shard metrics", json.dumps(result["replayed"]), flush=True)
     return result
 

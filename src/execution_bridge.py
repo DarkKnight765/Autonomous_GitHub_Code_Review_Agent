@@ -161,7 +161,7 @@ def incorporate(state, receipt):
         }[anchor.kind]
         link = f"https://github.com/{REPO}/actions/runs/{receipt.run}"
         body = (
-            f"An isolated check using {rule} passed on the base and failed at the head twice. "
+            f"The check with {rule} passed on the merge base and failed on the PR head twice. "
             f"It executed this changed line. Inspect the [worker run]({link}) to reproduce."
         )
         results.append(

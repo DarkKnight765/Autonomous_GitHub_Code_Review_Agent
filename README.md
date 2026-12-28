@@ -23,12 +23,16 @@ flowchart LR
     L & S & P & T --> V[Verify and deduplicate]
     R --> A[Python caller and logic checks]
     A --> V
-    V -->|same open head| GH
+    GH -->|PR workflow| X[GitHub Actions]
+    X -->|signed test result| M[Merge matching evidence]
+    V --> M
+    M -->|same open head| GH
     V --> DB
     UI[Owner console] <--> DB
 ```
 
-- **Repository context** comes from the PR head tree, including unchanged files. Python AST and JavaScript/TypeScript Tree-sitter anchors guide chunking. Retrieval combines identifier overlap with a 384-dimensional vector. The hosted worker uses signed feature hashing and pgvector. A larger worker can use locally cached MiniLM weights. No PR code is executed by the reviewer.
+- **Repository context** comes from the PR head tree, including unchanged files. Python AST and JavaScript/TypeScript Tree-sitter anchors guide chunking. Retrieval combines identifier overlap with a 384-dimensional vector. The hosted worker uses signed feature hashing and pgvector. A larger worker can use locally cached MiniLM weights. Render never imports or runs the PR code.
+- **Isolated execution** runs separately on [GitHub Actions](.github/workflows/execution.yml) for eligible Python changes in this public repository. It follows imports to related tests and generates new cases from literal examples. Each finding needs two passing runs on the merge base and two failures on the PR head at the same edited line. Render verifies the signed result before merging it into the review. [Worker status](https://autonomous-github-code-review-agent.onrender.com/api/execution/health) shows the most recent self-test.
 - **Review quality** depends on the available context. Model candidates must match an added line and pass a second model call with confidence of at least 0.8 by default. Static checks cite incompatible calls to directly imported Python functions. The specialist pipeline also checks for dropped callbacks and exceptions, and for iteration errors hidden by a broad handler. Severity filters and a per-PR cap apply before publishing. The score is a severity heuristic.
 - **Delivery** uses SQL uniqueness for delivery IDs and repository/PR/head combinations. A renewable lease and bounded retries recover interrupted jobs. The publisher checks the PR head, bot identity and commit marker before posting a combined review. Incomplete model runs do not publish a clean result.
 - **Operations** include owner-only GitHub login, review history, score trends, model token counts, timing, index reuse, feedback and repository guidance. Dismissed titles become context for future prompts. Optional OTLP tracing and model rate estimates are configurable.
@@ -46,9 +50,11 @@ Use a repository-scoped token and omit `--public` for authenticated reads. Keep 
 
 ## Historical evaluation
 
-[Isolated regression benchmark](benchmarks/regressions/README.md) · [Control flow and execution study](benchmarks/flow/README.md) · [Paired Groq benchmark](benchmarks/recall/README.md) · [Earlier study](benchmarks/README.md) · [Earlier measurements](benchmarks/RESULTS.md)
+[Cloud execution study](benchmarks/cloud/README.md) · [Isolated regression benchmark](benchmarks/regressions/README.md) · [Control flow and execution study](benchmarks/flow/README.md) · [Paired Groq benchmark](benchmarks/recall/README.md) · [Earlier study](benchmarks/README.md) · [Earlier measurements](benchmarks/RESULTS.md)
 
-On **170 previously unused Python changes**, running upstream tests in disposable Docker containers raised deterministic target recall from **0/12 to 2/12**, with zero false alerts on 158 comparison changes in both modes. Tests ran on both revisions for 125 changes. The hosted specialist checks traced objects and calls but added no detections on this sample. Native pytest execution is a [local, opt-in dry run](benchmarks/regressions/README.md#usage).
+On **111 changes selected after freezing the new detector**, generated tests and import-based test selection increased the number of changes exercised from **34 to 57**. Both versions missed all four labeled defects and raised **0 false alerts on 107 comparison changes**. In a separate 172-change development sample, four generated tests caught one additional defect. Both versions raised one false alert on 162 comparison changes. These [paired results](benchmarks/cloud/README.md) measure deterministic checks only.
+
+On **170 previously unused Python changes**, running upstream tests in disposable Docker containers raised deterministic target recall from **0/12 to 2/12**, with zero false alerts on 158 comparison changes in both modes. Tests ran on both revisions for 125 changes. The hosted specialist checks traced objects and calls but added no detections on this sample. The [local runner](benchmarks/regressions/README.md#usage) also supports single-change dry runs.
 
 The previous study traced Python branches and ran bounded checks on boundary inputs. In that study’s final 111 unseen source changes the deterministic checks missed all 7 known defects and raised no false alerts on 104 comparison changes. They caught 3 of 4 unreachable-code issues in a separate targeted sample. The [study](benchmarks/flow/README.md) reports coverage, an earlier false alert and the limits of these results.
 
@@ -73,6 +79,7 @@ python -m scripts.score_history --check
 python -m scripts.score_recall --check
 python -m scripts.score_flow --check
 python -m scripts.score_regressions --check
+python -m scripts.score_cloud --check
 ```
 
 The [offline benchmark](scripts/benchmark.py) generates 12 call/signature patterns under 10 different module and function names. It contains 60 breaking and 60 compatible cases, including keyword-only arguments, aliases, optional parameters and unrelated imports. The scorer checks the inline location and caller citation.
