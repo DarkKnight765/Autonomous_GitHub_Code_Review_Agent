@@ -24,3 +24,4 @@ jobs:
       - run: python -m scripts.benchmark
       - run: python -m scripts.score_history --check
       - run: python -m scripts.score_recall --check
+      - run: python -m scripts.score_flow --check

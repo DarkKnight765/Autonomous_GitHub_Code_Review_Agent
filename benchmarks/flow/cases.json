@@ -1,0 +1,634 @@
+[
+  {
+    "repo": "keon/algorithms",
+    "sha": "02b6e367b1af6e02d8c7f897a15ed08510fbdfd3",
+    "path": "algorithms/search/linear_search.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "0751a5acb92e8381c346a890c07fce4121b6f26d",
+    "path": "strings/is_isogram.py"
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "088a051434eff66ac2d20515937699e645080eaf",
+    "path": "algorithms/search/binary_search.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "0c5f1c01302c8208251f61730ba74e078bfd0ac8",
+    "path": "strings/anagrams.py"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "0dd09c63bdff98ea0c715d824f8b4584a4e553f6",
+    "path": "src/pydash/collections.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "0ea5c734e13e40fcefdea336bc5f735536f133a0",
+    "path": "maths/sock_merchant.py"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "115cded54814ee5ff0b32d9bf976fd554b0a74dd",
+    "path": "boltons/formatutils.py"
+  },
+  {
+    "repo": "networkx/networkx",
+    "sha": "1515862e8ed0aa9f1894f28b780ba19e81e9454b",
+    "path": "networkx/algorithms/approximation/density.py"
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "18b9ce123042bec808b7f2736fa8f4549afe2493",
+    "path": "algorithms/sort/bogo_sort.py"
+  },
+  {
+    "repo": "networkx/networkx",
+    "sha": "18c2fa79edbd578bea3e7a1935502f54c58385d7",
+    "path": "networkx/generators/degree_seq.py"
+  },
+  {
+    "repo": "networkx/networkx",
+    "sha": "18f42302185f6deb728e3f9ed1b05aee65a90e6e",
+    "path": "networkx/algorithms/hierarchy.py"
+  },
+  {
+    "repo": "networkx/networkx",
+    "sha": "1c5272054f71f9484347f7e4246ae3d5da367f7b",
+    "path": "networkx/generators/classic.py"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "20f45faeeffa9b174127dfce62c8cefb91a91ace",
+    "path": "toolz/itertoolz/core.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "2264244a341a7d8e41fa1ad90cea1b9bd6880f99",
+    "path": "strings/z_function.py",
+    "fix": "d0370dba57d0d7ec8db05b6a9baa4cff8bf33047",
+    "contract": "Pattern aa has zero matches in a. Prefix matches within the prepended pattern must not count."
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "230dc7f2055183836fda966f4f76d7cd7b1c6f62",
+    "path": "toolz/curried.py"
+  },
+  {
+    "repo": "networkx/networkx",
+    "sha": "26f564def49122ab4e72a58a842ae729db68ab7f",
+    "path": "networkx/algorithms/efficiency.py"
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "27d53fbb4cba6cc79c62daf86f70cb23c7686e32",
+    "path": "algorithms/sort/radix_sort.py"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "2901f5a47e7f840328bba395e866431aca3cdcc5",
+    "path": "pydash/arrays.py"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "2b939572661b5ac3b6b6b694f4658860485565f0",
+    "path": "pydash/api/objects.py"
+  },
+  {
+    "repo": "networkx/networkx",
+    "sha": "2db9682a176e2ae4192253aac1687f5dc001ea9a",
+    "path": "networkx/classes/function.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "366a0f18397427b61979ea27f7497718962834d8",
+    "path": "strings/credit_card_validator.py"
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "36c1af414476804938b36c743b45bb750e5fbc16",
+    "path": "algorithms/sort/gnome_sort.py"
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "37bee74581cfc1b1ddb28ee5fe8da97bcd71c35a",
+    "path": "algorithms/maths/combination.py"
+  },
+  {
+    "repo": "networkx/networkx",
+    "sha": "37f63fb7d95617493184a4c2444b69da867fb715",
+    "path": "networkx/algorithms/simple_paths.py"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "3c1094359d0080f67777b6db79442c7074f2a6ba",
+    "path": "boltons/cacheutils.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "3c8036432c7d50c892d6463c8ba8470aa5222e4e",
+    "path": "project_euler/problem_06/sol3.py"
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "40c944c0457168749f66095e9b7e86f85c3fa709",
+    "path": "algorithms/arrays/summarize_ranges.py"
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "41dbd32d78b8eca5063e0728354d8a605821ef1a",
+    "path": "algorithms/sort/bubble_sort.py"
+  },
+  {
+    "repo": "networkx/networkx",
+    "sha": "4454b2b93126f6ed313f64320b35e318c8b406a7",
+    "path": "networkx/algorithms/cluster.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "46af42d47a8dfbc06393929c973f55f2d1148261",
+    "path": "dynamic_programming/coin_change.py"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "498fefa2d12a8fb1dc357b7fe925fe889d854fe1",
+    "path": "toolz/functoolz/core.py"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "543708081d0a7bb0b5d89ad0bc79e3f027760fab",
+    "path": "boltons/strutils.py",
+    "fix": "766b5547392fe8d54c1e000098499dc556bb5cb7",
+    "contract": "Exactly 1024 bytes must switch from bytes to the K unit."
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "56587841f95030e9a9d048be132e11c85ee3842b",
+    "path": "pydash/api/utilities.py"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "56f1326885ea6ac11ba1725393e2fb2c5c3db408",
+    "path": "boltons/dictutils.py"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "5a7e078c941c990dcaca53ac6920e5d5c0b1475f",
+    "path": "toolz/itertoolz.py"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "5ef5803c821d1f3cfb234535cb81822bffc13b40",
+    "path": "boltons/dictutils.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "60418a6fd7a2f35aef237279bc721e6470af936f",
+    "path": "project_euler/problem_08/sol2.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "612f5188e37ef9d58dd461366c0f85dba4182971",
+    "path": "sorts/strand_sort.py"
+  },
+  {
+    "repo": "networkx/networkx",
+    "sha": "62016ca9e3b3e08e9476bb5e9e3fa96d048fd836",
+    "path": "networkx/algorithms/assortativity/correlation.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "6328322388cf045997f8568f861d7f80a4521e18",
+    "path": "strings/lower.py"
+  },
+  {
+    "repo": "networkx/networkx",
+    "sha": "65e5b9cf305a9fb952313b040c5577cba1e9828f",
+    "path": "networkx/generators/degree_seq.py"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "6700bcf553c13dc3727e8c57c753972f9daecbe7",
+    "path": "pydash/api/objects.py"
+  },
+  {
+    "repo": "networkx/networkx",
+    "sha": "6f6bfab0336fa3339504929e2172731900811466",
+    "path": "networkx/algorithms/assortativity/correlation.py"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "6fdfb952a1f71272262f8019aba5203fd8814c33",
+    "path": "src/pydash/arrays.py"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "72c3615bd03392de1dc2b8f22f2e2022fe9a8a3e",
+    "path": "toolz/itertoolz.py"
+  },
+  {
+    "repo": "networkx/networkx",
+    "sha": "74af3e63d21406680ae21a60975135472d3ca412",
+    "path": "networkx/classes/graph.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "74e94ab5e2846c32f6a0d1a9a00529c21e84a35a",
+    "path": "project_euler/problem_25/sol2.py"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "77da266730b6891c02550f7eae694e13bd62b991",
+    "path": "src/pydash/numerical.py",
+    "fix": "b3db4087b39f2b0f1484e3550de98b131c38dafb",
+    "contract": "Mixed large integers and floats may overflow during subtraction even though the slope is finite."
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "7e51ca4d297f01ed51d7e60662d6bbb428b80d0f",
+    "path": "boltons/cacheutils.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "7ea812996c8ee1fa2eb9fbc72b7caaae8eb8ff0e",
+    "path": "financial/exponential_moving_average.py",
+    "fix": "32e2d504be1377957a4b6daf4cabe6a29c28489a",
+    "contract": "Window size one must emit the current price at each step."
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "7f04e5cd3499c07f07ae94437b706254edb7ba39",
+    "path": "sorts/comb_sort.py",
+    "fix": "ae1f561fa83548117d277a58701bfceff80fb06d",
+    "contract": "Comb sort must finish with gap one even after swaps in a preceding pass."
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "80ba8240f7133e34337f0b7dfd2db2d52b5840a5",
+    "path": "toolz/itertoolz.py",
+    "fix": "d2eba0374a452c2b18fe188b04527e22bda3548c",
+    "contract": "Interposing over an empty sequence must yield no values without leaking StopIteration."
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "80daa5750a8e5ee6ffcbcad72b2b52540d0b502d",
+    "path": "sorts/radix_sort.py"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "81088a531fd4ba9fab7565c0e699eb2532bf2c0f",
+    "path": "boltons/mathutils.py"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "8789df2cc35a4d9ddfebfa59c14f3e80e34234e1",
+    "path": "boltons/timeutils.py"
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "89aabdeead94821e92c2188610ef9c3dd7447cea",
+    "path": "algorithms/sort/bubble_sort.py"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "8b6f2687e2e61d27dc5ffd53e7021a766f19cf91",
+    "path": "pydash/chaining.py"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "8f911c1dbfa13a51aad6d82eefd69d90a6046a65",
+    "path": "pydash/predicates.py"
+  },
+  {
+    "repo": "networkx/networkx",
+    "sha": "9315381d3fa39fed4de166457eaf50e5996b8d87",
+    "path": "networkx/classes/digraph.py"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "9a26b39b9a740e3cef62393f2dc972b267c32350",
+    "path": "pydash/strings.py"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "9c30ab6f29e810876686d796028e0fcd2f54c5fb",
+    "path": "src/pydash/arrays.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "9ea9f2c8ff680fcdc0fbca559784be181dfacd09",
+    "path": "searches/linear_search.py"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "9eadcb5a5e8b7fb320423cc025d503e3a6a21d66",
+    "path": "boltons/strutils.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "9f8953dc0c39452bf6dccb76644bcb054d023dfb",
+    "path": "maths/find_lcm.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "a17791d022bdc942c8badabc52307c354069a7ae",
+    "path": "graphs/greedy_best_first.py"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "a1ea1030ed85137e999c0bd9b11d16368d3ab241",
+    "path": "boltons/dictutils.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "a26ae00b2462490b9deb11f699efc3c886738e51",
+    "path": "strings/split.py",
+    "fix": "2d68bb50e5f12532b5a0d616305c4f805d2b8ff9",
+    "contract": "Splitting on a trailing separator must preserve a final empty field."
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "a3109408486ad22ddb563e6cd2f5b0921233543c",
+    "path": "algorithms/arrays/limit.py"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "a5262d9574d0518fcef2ef2445354f3a889c0c6a",
+    "path": "toolz/itertoolz/core.py"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "a82e22aa44721bdd8a41349dc71f1d9b15e3512e",
+    "path": "pydash/predicates.py"
+  },
+  {
+    "repo": "networkx/networkx",
+    "sha": "a9a1b0bc67875bc35e99e59fd6a558fd2f8483b2",
+    "path": "networkx/algorithms/simple_paths.py"
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "a9e57d459557f0bcd2bad1e8fac302ab72d34fe8",
+    "path": "algorithms/strings/is_palindrome.py"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "ae21ed2a78064ca1090db069e3f755aa1853b885",
+    "path": "boltons/tbutils.py",
+    "fix": "8a2a93d8213e1fa4da30c8167ab1a18caad17a17",
+    "contract": "Truncated tracebacks must not index beyond the last line."
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "ae2a90151fe44277721a9a9d5342bd16bc8f2d57",
+    "path": "boltons/tableutils.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "aebf9bdaafbaa71ad4b5bf933ed2231ae7e4f731",
+    "path": "strings/reverse_letters.py"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "b083e9454e748e304908c2e86dec517af3d52672",
+    "path": "boltons/dictutils.py"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "b1df97114e94f930a28b18e756c1df436ea1ac85",
+    "path": "boltons/dictutils.py"
+  },
+  {
+    "repo": "networkx/networkx",
+    "sha": "b7465e31b16baeb88a318f24437c8538771c5d46",
+    "path": "networkx/algorithms/tree/recognition.py"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "b77344020e81c84620d984b590053fd5c8e5ebfc",
+    "path": "pydash/utilities.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "b79a197e8c05251cf9443cbc5c15bb66ae23f3d8",
+    "path": "maths/abs_Max.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "b7cff04574f5288c0483040c11be3bcc2b396a32",
+    "path": "searches/binary_search.py"
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "bb9d6c195665abbcd2e52d2e712d8632142b7fa7",
+    "path": "algorithms/maths/combination.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "bbb88bb5c261085ff23bce2b3c17266ebfa7b087",
+    "path": "sorts/bucket_sort.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "bfed2fb7883fb7c472cd09afea1aad4e3f87d71b",
+    "path": "maths/continued_fraction.py",
+    "fix": "e887c14f1252cd7de3d99ef0553c448c8c9711df",
+    "contract": "A continued fraction for -2.25 begins with -3, the mathematical floor."
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "c0d88d7f71b0234740696cbe48d7ed88900261c1",
+    "path": "strings/swap_case.py"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "c2e5574ce10d4bd47566c9996de1a6cde24af4d1",
+    "path": "pydash/helpers.py"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "c463d1633a075c398d6ffad7d8653064a615b696",
+    "path": "boltons/dictutils.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "c4a97677a57ab5ed5bf1d8238983c8899eb88a6c",
+    "path": "maths/fibonacci_sequence_recursion.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "c510a7da7b1b814158b74e4c72c28a1400e733ca",
+    "path": "other/doomsday.py",
+    "fix": "533767ff46bbcf5c594ff8196894ae2e8130bc3e",
+    "contract": "January and February must apply the Gregorian 400-year rule to century years."
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "c5d6d260bd84dff2af8a9e780499dce26584dfd9",
+    "path": "toolz/itertoolz.py"
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "cdae90c04847db53a60a85a6be398b412574be7e",
+    "path": "algorithms/tree/is_balanced.py"
+  },
+  {
+    "repo": "networkx/networkx",
+    "sha": "cf28de6cb31ac13f26d76e26a3c92fc0e63f01d7",
+    "path": "networkx/algorithms/connectivity/cuts.py",
+    "fix": "1828adac8622f7ce43829d164cadf12136f37a0a",
+    "contract": "The empty node cut must return a set rather than a dictionary."
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "cf295c39debe16abeb7c5b614323355651b7592d",
+    "path": "sorts/quick_sort.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "cfbbfd9896cc96379f7374a68ff04b245bb3527c",
+    "path": "strings/palindrome.py",
+    "fix": "544f48ff34492eba4cf452fca3eba7bdff1cda5c",
+    "contract": "A two-character string such as AB is not necessarily a palindrome."
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "d075f0b04dc1a8c9d05d7b9d53ae2a3846b4ba05",
+    "path": "boltons/timeutils.py"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "d206497b3c885a1d0c39c6b7e4d5fe0ff55dd8bc",
+    "path": "pydash/strings.py"
+  },
+  {
+    "repo": "pytoolz/toolz",
+    "sha": "d2873605815a0285bb46f2768c2bc29d41ca8241",
+    "path": "toolz/_signatures.py"
+  },
+  {
+    "repo": "networkx/networkx",
+    "sha": "d81d0362af0a4a70fc0a2a9617e3956bf022cb28",
+    "path": "networkx/classes/function.py"
+  },
+  {
+    "repo": "networkx/networkx",
+    "sha": "d8d398e76f5446d226ff46d0581164842c3d3044",
+    "path": "networkx/algorithms/connectivity/edge_augmentation.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "dd9f0b3f2e859d24a2dd442fe2bd45fd08a9ac86",
+    "path": "searches/linear_search.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "ddb094919b8af4b1268e118fa3e33868c30f4386",
+    "path": "dynamic_programming/fractional_knapsack.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "de3df05a9c8bd670d9eb76cf7f8c0a40fdb83ba8",
+    "path": "maths/trailing_zeroes.py",
+    "fix": "9cf9ad21d2b56bf14e0b2f786e3fe8434b6d7ded",
+    "contract": "Repeated integer division must preserve all decimal trailing zeros on large integers."
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "dfbb6c28764c0a77e29757ec0a7fb274029faf15",
+    "path": "src/pydash/arrays.py"
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "e24247fb1455bc2d1ddfcd5d8923f9a35cd2a27a",
+    "path": "algorithms/search/search_range.py"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "e3759667fbf5e43cc15c09cea167204c1518c02b",
+    "path": "src/pydash/utilities.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "e3f3d668be4ada7aee82eea0bc75c50436c1ab3a",
+    "path": "data_structures/arrays/sudoku_solver.py"
+  },
+  {
+    "repo": "networkx/networkx",
+    "sha": "e55ffa30d56d623e64da4ee77d9ea52d2c2ee2ae",
+    "path": "networkx/algorithms/tree/mst.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "e67887989232bb64533995cc1044e13d739b02ef",
+    "path": "dynamic_programming/sum_of_subset.py"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "e93e03f2ae4761e5872b2d7729dd725c0421bb7b",
+    "path": "boltons/tbutils.py"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "eb3344ba5810021eba502aee307c232f239e43cc",
+    "path": "boltons/timeutils.py"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "f2fbac921c5bb2e6e30a28cbb52765b7f8df06bc",
+    "path": "boltons/tbutils.py"
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "sha": "f4188bd9d1067998530a297c4d8c4c0606f04e71",
+    "path": "boltons/funcutils.py"
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "f5b01120b643584724e8ce76c7ffa27a48757162",
+    "path": "pydash/strings.py"
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "f5fec1231f5c6212fc5c5faf7e42780da721fdd9",
+    "path": "algorithms/sort/radix_sort.py",
+    "fix": "321d492d45fddec06a458af14bc657edc6cab1fa",
+    "contract": "Radix sorting must process the highest place when the maximum is a power of ten."
+  },
+  {
+    "repo": "keon/algorithms",
+    "sha": "f8cae20fd90c434c354f283fbb6ab4a0b5cdd287",
+    "path": "algorithms/dp/knapsack.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "f9b8dbf9db6c5b6cdd4ec9b5e35fbc1d9939a45e",
+    "path": "graphs/DFS.py"
+  },
+  {
+    "repo": "networkx/networkx",
+    "sha": "fa639db537f4ca903e518bad62fd45968be1eeb2",
+    "path": "networkx/algorithms/walks.py"
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "fa88559cab4aa2e935df97b8e2710b34402fc10f",
+    "path": "strings/join.py",
+    "fix": "972a5c1e432e0a3fa9e990422318269219192a53",
+    "contract": "Joining three empty strings with commas must produce two commas."
+  },
+  {
+    "repo": "TheAlgorithms/Python",
+    "sha": "fcf82a1eda21dcf36254a8fcaadc913f6a94c8da",
+    "path": "searches/exponential_search.py",
+    "fix": "d81528a928048ffe34fe3553b96645991bd5d1fa",
+    "contract": "Searching below the first element must terminate with -1 instead of resetting the right bound."
+  },
+  {
+    "repo": "dgilland/pydash",
+    "sha": "fdad2e344c40c12f7b30ad1ae2c39823681df460",
+    "path": "src/pydash/objects.py"
+  }
+]

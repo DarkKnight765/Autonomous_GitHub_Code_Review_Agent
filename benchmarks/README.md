@@ -1,6 +1,8 @@
 # Historical review benchmark
 
-**[New paired benchmark on 114 commits](recall/README.md)** compares the same verified Groq decisions with and without the new Python checks. It separates targeted cases, reports false alarms and links each defect to its upstream correction.
+[Control flow and execution benchmark](flow/README.md) covers 535 unique changes, including a 111-change blind evaluation and a separate reachability challenge.
+
+**[Paired benchmark on 114 commits](recall/README.md)** compares the same verified Groq decisions with and without the new Python checks. It separates targeted cases, reports false alarms and links each defect to its upstream correction.
 
 [Results and uncertainty](RESULTS.md) · [Paired revisions](regressions.json) · [Separate controls](holdout.json) · [Finding ledgers](runs/)
 

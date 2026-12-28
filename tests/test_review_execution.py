@@ -143,3 +143,21 @@ def test_groq_fallback(monkeypatch, status, code, retry):
         with pytest.raises(groq.APIStatusError):
             nodes.call_llm("review", "sample")
         complete.assert_called_once()
+
+
+async def test_specialist_graph_catches_boundary_when_model_is_silent(pipeline, monkeypatch):
+    _, client, llm = pipeline
+    monkeypatch.setenv("REVIEW_PROFILE", "specialists")
+    monkeypatch.setenv("MIN_CONFIDENCE", "0.8")
+    patch = "@@ -1,2 +1,2 @@\n def rate(x:int):\n-    return 0 if x<=8 else 1/(x-8)\n+    return 0 if x<8 else 1/(x-8)"
+    client.get_pr_diff.return_value = [FileChange("demo.py", "modified", 1, 1, 2, patch)]
+    client.get_file_content.return_value = "def rate(x:int):\n    return 0 if x<8 else 1/(x-8)"
+    llm.side_effect = None
+    llm.return_value = json.dumps({"findings": []})
+    result = await _run_review(review_graph, {"repo": "owner/demo", "pr_number": 1}, True, True)
+    assert not result.get("errors")
+    (finding,) = result["findings"]
+    assert finding["reviewer"] == "flow"
+    assert finding["line"] == 2 and "ZeroDivisionError" in finding["body"]
+    client.post_review.assert_not_called()
+    client.post_issue_comment.assert_not_called()

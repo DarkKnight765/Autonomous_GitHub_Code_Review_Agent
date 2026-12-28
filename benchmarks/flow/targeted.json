@@ -1,0 +1,47 @@
+[
+  {
+    "repo": "python-pillow/Pillow",
+    "sha": "ce19b0dfca595b678ffb0923956f515c08c36e55",
+    "path": "PIL/ImageMorph.py",
+    "kind": "redundant",
+    "contract": "Three mode guards add a bare return directly after an unconditional exception.",
+    "exit": 202,
+    "dead": 203
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "f6033832159f114e2a26476734ff64a5abf96faf",
+    "path": "rich/control.py",
+    "kind": "behavior",
+    "contract": "The new identity return bypasses text.translate despite the documented control removal. Intentional revert, assess only reachability.",
+    "exit": 24,
+    "dead": 25
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "a8ff6e22c8992fec42ec5ea26c30cdfa75e50dca",
+    "path": "rich/_log_render.py",
+    "kind": "redundant",
+    "contract": "The log renderer now returns before the console print. The print is stale.",
+    "exit": 58,
+    "dead": 60
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "0ea7b2cfa2d0affc568d5731a65a98eb9c916098",
+    "path": "rich/box.py",
+    "kind": "redundant",
+    "contract": "The old string reconstruction remains after the box value is returned.",
+    "exit": 60,
+    "dead": 61
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "sha": "0acfba66f465503a0cc952db0394b2396b5a1cc5",
+    "path": "src/attr/_compat.py",
+    "kind": "intentional",
+    "contract": "The nested definition deliberately forces a closure variable during compilation. Do not flag it as a defect.",
+    "exit": 146,
+    "dead": 151
+  }
+]

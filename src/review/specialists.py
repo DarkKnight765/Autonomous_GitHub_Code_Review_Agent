@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field
 
 from src.rag.repository import caller_breaks
 from src.review.context import encoding, local_helpers, matching_tests, source_context, trim
+from src.review.control_flow import flow_findings
 from src.review.prompts import CHUNK_REVIEW_SYSTEM
 from src.review.python_checks import python_findings
 from src.review.suggestions import no_op_suggestion
@@ -249,15 +250,24 @@ def verify(state, *, complete=None):
         if verdict.keep and verdict.confidence >= float(os.getenv("MIN_CONFIDENCE", "0.8")):
             findings.append({**item, "confidence": verdict.confidence, "evidence": verdict.reason})
             seen.add(key)
-    return {"findings": with_python_checks(state, findings), "errors": errors}
+    prior = with_python_checks(state, findings)
+    return {"findings": with_flow_checks(state, prior), "errors": errors}
+
+
+def with_flow_checks(state, findings, coverage=None):
+    return _append_checks(findings, flow_findings(state, coverage))
 
 
 def with_python_checks(state, findings):
     """Preserve verified results and add at most one diagnosis per new line."""
+    return _append_checks(findings, python_findings(state))
+
+
+def _append_checks(findings, extra):
     merged = list(findings)
     seen = {(f["file"], f["line"]) for f in merged}
     threshold = float(os.getenv("MIN_CONFIDENCE", "0.8"))
-    for finding in python_findings(state):
+    for finding in extra:
         key = (finding["file"], finding["line"])
         if key not in seen and finding["confidence"] >= threshold:
             merged.append(finding)

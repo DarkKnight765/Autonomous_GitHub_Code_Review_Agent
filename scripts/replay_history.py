@@ -144,7 +144,8 @@ def evaluate(state, complete):
             verdict=verdicts.get((c["line"], c["title"])),
         )
         for i, c in enumerate(
-            raw["candidates"] + [f for f in result["findings"] if f.get("reviewer") == "python"]
+            raw["candidates"]
+            + [f for f in result["findings"] if f.get("reviewer") in ("python", "flow")]
         )
     ]
 
@@ -186,6 +187,8 @@ def reviewer_version():
                 "prompts.py",
                 "suggestions.py",
                 "python_checks.py",
+                "control_flow.py",
+                "execution.py",
             )
         )
     ).hexdigest()

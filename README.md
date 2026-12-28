@@ -46,7 +46,9 @@ Use a repository-scoped token and omit `--public` for authenticated reads. Keep 
 
 ## Historical evaluation
 
-[New paired benchmark](benchmarks/recall/README.md) · [Earlier study](benchmarks/README.md) · [Earlier measurements](benchmarks/RESULTS.md)
+[Control flow and execution study](benchmarks/flow/README.md) · [Paired Groq benchmark](benchmarks/recall/README.md) · [Earlier study](benchmarks/README.md) · [Earlier measurements](benchmarks/RESULTS.md)
+
+Specialist reviews now trace Python branches and run bounded checks on boundary inputs. In the latest 111 unseen source changes the deterministic checks missed all 7 known defects and raised no false alerts on 104 comparison changes. They caught 3 of 4 unreachable-code issues in a separate targeted sample. The [study](benchmarks/flow/README.md) reports coverage, an earlier false alert and the limits of these results.
 
 We reviewed **114 historical Python changes across six projects** using a compact Groq logic benchmark. One correction duplicated an earlier merge. On the 113 fresh changes, adding Python checks to the same verified model decisions raised target recall from **1/18 to 3/18**, with **3/95 controls flagged incorrectly** in both versions.
 
@@ -67,6 +69,7 @@ python -m scripts.benchmark
 python -m scripts.benchmark --profile no-context
 python -m scripts.score_history --check
 python -m scripts.score_recall --check
+python -m scripts.score_flow --check
 ```
 
 The [offline benchmark](scripts/benchmark.py) generates 12 call/signature patterns under 10 different module and function names. It contains 60 breaking and 60 compatible cases, including keyword-only arguments, aliases, optional parameters and unrelated imports. The scorer checks the inline location and caller citation.

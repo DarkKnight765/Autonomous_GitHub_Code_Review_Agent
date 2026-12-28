@@ -9,3 +9,5 @@ prep
 **/__pycache__
 *.log
 review_pr*_results.json
+scripts/flow_oracle.py
+scripts/check_oracle.py

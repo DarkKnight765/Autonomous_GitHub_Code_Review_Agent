@@ -1,0 +1,658 @@
+[
+  {
+    "repo": "python-attrs/attrs",
+    "sha": "03d3fc7a71fe770e1f86b9c3ad8588586e5ea63b",
+    "path": "src/attr/_make.py"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "05ff970926cbd0b5d0acb6fc18cdbd1fc971e582",
+    "path": "rich/text.py"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "08157fd58c9acb3263f19fc2bbfa48b7d7cc69c7",
+    "path": "rich/progress.py"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "sha": "0d1f4c63fad83b02d0619976e008eec1ee8eff9c",
+    "path": "src/_pytest/unittest.py"
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "sha": "0f758fe54a8742110f730ebbaf146e79f3937c8d",
+    "path": "src/attr/_make.py"
+  },
+  {
+    "repo": "matplotlib/matplotlib",
+    "sha": "159f36edcce736c04ecad09e75b07752159544ba",
+    "path": "lib/matplotlib/legend_handler.py"
+  },
+  {
+    "repo": "matplotlib/matplotlib",
+    "sha": "166a144732729f2b14c12b841791a776e191eb4f",
+    "path": "lib/matplotlib/contour.py"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "170e8ffec7c98acbf7c74de8a1316eb8166ad0a1",
+    "path": "rich/_inspect.py"
+  },
+  {
+    "repo": "pandas-dev/pandas",
+    "sha": "17521ad27a9219c1b19a5a03e5bd5b142e82fe28",
+    "path": "pandas/core/arrays/interval.py"
+  },
+  {
+    "repo": "pandas-dev/pandas",
+    "sha": "18a84ca5af0ce698cdfa4cc5d31f27e6a73ee1b9",
+    "path": "pandas/core/indexes/multi.py"
+  },
+  {
+    "repo": "tqdm/tqdm",
+    "sha": "1b236dc6329020f6bb9671ea30dc7951bb05cbe4",
+    "path": "tqdm/utils.py"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "1cdcd1ae6921ada4c9d53ca476b2155f19f9399d",
+    "path": "rich/_inspect.py"
+  },
+  {
+    "repo": "pandas-dev/pandas",
+    "sha": "203716be31a367be8e368516e03aed492c1df467",
+    "path": "pandas/core/arrays/arrow/array.py"
+  },
+  {
+    "repo": "tqdm/tqdm",
+    "sha": "212f67b4cfbe81970a737d8b067436d20eb2df4f",
+    "path": "tqdm/_tqdm.py"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "23aa71774457c34fe6d1fb527c1c2972447bb18d",
+    "path": "rich/pretty.py"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "25b89761451307e1ca891968e149bee08bd2c667",
+    "path": "rich/tree.py"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "sha": "28ccf476b91be32ffda303f0d7a8b57e475b465b",
+    "path": "src/_pytest/main.py"
+  },
+  {
+    "repo": "pandas-dev/pandas",
+    "sha": "2cd59ddcacc1fc1718efc7b0c5746c05513cbce9",
+    "path": "pandas/core/dtypes/missing.py"
+  },
+  {
+    "repo": "tqdm/tqdm",
+    "sha": "2efcd5d20b6a403da89d642076817d8153d58643",
+    "path": "tqdm/_tqdm.py"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "sha": "2ff92706a723ffaa2fd9ec1662ef97b94404888d",
+    "path": "src/_pytest/assertion/rewrite.py"
+  },
+  {
+    "repo": "tqdm/tqdm",
+    "sha": "321f920bb7368e27eee04fed1c0de2a8a236fd9d",
+    "path": "tqdm/std.py"
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "sha": "35eb9d15f8ed9523426c4179016e82fb40b29ea0",
+    "path": "src/attr/_funcs.py"
+  },
+  {
+    "repo": "tqdm/tqdm",
+    "sha": "3757d0d13ec86d73a838b55fc35ef89bc42a3461",
+    "path": "tqdm/std.py"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "3b36864ad00ff10276bc86e089d4a08f6f34b890",
+    "path": "rich/progress_bar.py"
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "sha": "3df7bbe089658ecf1dcc21308926bfd9133b12e1",
+    "path": "src/attr/_make.py"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "sha": "3fa8d9b15b733aadb8a043cca3e98447804e1f28",
+    "path": "src/_pytest/assertion/compare_text.py"
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "sha": "48b8611c27779811d161200e17de8da24aae7feb",
+    "path": "src/attr/_make.py"
+  },
+  {
+    "repo": "matplotlib/matplotlib",
+    "sha": "4937314f0a50369d2251a90b8f6a36dc189743d2",
+    "path": "lib/matplotlib/axis.py"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "49840e3b82821d0d57e7e20992eb8e1d9af74a7d",
+    "path": "rich/traceback.py"
+  },
+  {
+    "repo": "matplotlib/matplotlib",
+    "sha": "49a080c66b3850f66658e7e631d09e24cfa1b13d",
+    "path": "lib/matplotlib/animation.py"
+  },
+  {
+    "repo": "pandas-dev/pandas",
+    "sha": "4c6298080fd8be5aa76e6cf4415d02aa951b6ed6",
+    "path": "pandas/core/arrays/arrow/array.py",
+    "fix": "3714db9d3631ae081cd1b4e8510ce37a663d88dd",
+    "test": "pandas/tests/arrays/arrow/test_reductions.py",
+    "contract": "New Arrow kurtosis support must report missing for constant input."
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "sha": "4faf5f9c265fe9cd093ff6f866d63c1b2962b91b",
+    "path": "src/attr/_make.py"
+  },
+  {
+    "repo": "python-pillow/Pillow",
+    "sha": "52c66bbcfb35fa8bf808fab3d61fb100fd24110a",
+    "path": "src/PIL/ImageDraw.py"
+  },
+  {
+    "repo": "pandas-dev/pandas",
+    "sha": "58126987bc4b0699c8768097ed30a9c7cc209b26",
+    "path": "pandas/core/base.py",
+    "fix": "823e280c1c9e7e1999dd0943967fc0c029d24bd1",
+    "test": "pandas/tests/resample/test_resample_api.py",
+    "contract": "A tuple naming an existing MultiIndex column must not trigger the list-selection warning."
+  },
+  {
+    "repo": "pandas-dev/pandas",
+    "sha": "5827e6e44110caccfc5f1d90b0a34e714f1054f5",
+    "path": "pandas/core/arrays/period.py"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "58ac15120fe254886c10d6253667733c83604cb4",
+    "path": "rich/ansi.py"
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "sha": "5bab46deb916520b153892d73400978ccb08ef96",
+    "path": "src/attr/validators.py"
+  },
+  {
+    "repo": "matplotlib/matplotlib",
+    "sha": "5d9245d23dedf1d5d9f909a296c787cbfb543450",
+    "path": "lib/matplotlib/colors.py"
+  },
+  {
+    "repo": "tqdm/tqdm",
+    "sha": "613b5e1982f0ae108da50f5b31eb272a6a4b22ea",
+    "path": "tqdm/_tqdm.py"
+  },
+  {
+    "repo": "matplotlib/matplotlib",
+    "sha": "631007364f5b278098209c1d6b98a62a30e5a031",
+    "path": "lib/matplotlib/colors.py"
+  },
+  {
+    "repo": "python-pillow/Pillow",
+    "sha": "6519c04c6ca3b959cd58e92dda27977809c0f1fe",
+    "path": "src/PIL/Image.py"
+  },
+  {
+    "repo": "matplotlib/matplotlib",
+    "sha": "661d32a6cba252f827a10da5746376b1a241c4e8",
+    "path": "lib/matplotlib/quiver.py"
+  },
+  {
+    "repo": "python-pillow/Pillow",
+    "sha": "6a44854e5bd0bde8ad3a46e23b02d0ace2434556",
+    "path": "src/PIL/Image.py"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "sha": "6c806b499ddbb844753b5c8c4d70a8b98b9d1c3a",
+    "path": "src/_pytest/main.py"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "6dfdf1a40c8f02a228b9d21b3bce08c86bde5c24",
+    "path": "rich/text.py",
+    "fix": "22c2cffd8e88181ad1162ca9098d190ec28c6996",
+    "test": "tests/test_text.py",
+    "contract": "Appending styled text to itself must finish and double its text once, including append_text."
+  },
+  {
+    "repo": "pandas-dev/pandas",
+    "sha": "725ca04c445f0ca664299c00ca322d6b303e94d7",
+    "path": "pandas/core/indexes/multi.py"
+  },
+  {
+    "repo": "pandas-dev/pandas",
+    "sha": "7307d4d654b08adae70c67dab741e9d77cff256a",
+    "path": "pandas/core/internals/managers.py"
+  },
+  {
+    "repo": "tqdm/tqdm",
+    "sha": "74aa008ac6b878f1367506e7e71e24ee5ecb6d3f",
+    "path": "tqdm/_tqdm.py"
+  },
+  {
+    "repo": "matplotlib/matplotlib",
+    "sha": "76afe838ca3bbf8c4e0873552ff3d4c35234f703",
+    "path": "lib/matplotlib/_constrained_layout.py"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "78b8c4422c6224a13cb2781015eea204cf6db354",
+    "path": "rich/cells.py",
+    "fix": "e9e4bee4af65174e02226542ed0a9bae775be923",
+    "test": "tests/test_cells.py",
+    "contract": "Fitting a string to a small cell count must terminate even when visual width differs from character count."
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "sha": "7d55876ed34bf74a9c402164c11bb1f28804fd12",
+    "path": "src/attr/validators.py"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "7dea1e7fa60b0e85895aa48bbfeb72a375ccb94e",
+    "path": "rich/cells.py"
+  },
+  {
+    "repo": "python-pillow/Pillow",
+    "sha": "82f34e65e94b9eebad473ffc5d36f3ebb39cc4c0",
+    "path": "src/PIL/Image.py"
+  },
+  {
+    "repo": "tqdm/tqdm",
+    "sha": "83b1d5fc03cc01f3dc5560b0a1c241fa3b672658",
+    "path": "tqdm/_main.py"
+  },
+  {
+    "repo": "matplotlib/matplotlib",
+    "sha": "887f39f8e3dfacd18192495c2d4912e04e58d027",
+    "path": "lib/matplotlib/widgets.py"
+  },
+  {
+    "repo": "python-pillow/Pillow",
+    "sha": "89512ece19419dc5828a6f33e96d4ec6a5ad7144",
+    "path": "src/PIL/Image.py"
+  },
+  {
+    "repo": "tqdm/tqdm",
+    "sha": "8957af6619918469f8371a99fac51e2cafa5d1ca",
+    "path": "tqdm/_tqdm.py"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "8b3f3af1d22d9d5ae9131ce4bae27655d5e8bb48",
+    "path": "rich/pretty.py"
+  },
+  {
+    "repo": "python-pillow/Pillow",
+    "sha": "8bd7e81b5d2ca75567aec961dd4e17e33daf6259",
+    "path": "src/PIL/Image.py"
+  },
+  {
+    "repo": "tqdm/tqdm",
+    "sha": "8d6ff8de5a9066de77d0a9df3e80a022a3dcf146",
+    "path": "tqdm/std.py"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "sha": "8efbefb2d7968e44ea3e220ab102872c0f96ccff",
+    "path": "src/_pytest/terminal.py"
+  },
+  {
+    "repo": "tqdm/tqdm",
+    "sha": "9386fcb9ebc3d32f7253933b02e9d3ac21d7bafb",
+    "path": "tqdm/_tqdm.py"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "sha": "939a792c41f87b5920df8af3ced4fecd2095b23a",
+    "path": "src/_pytest/main.py"
+  },
+  {
+    "repo": "matplotlib/matplotlib",
+    "sha": "9a7329c8c111ae8d499a9d3b6db90cc3ca979526",
+    "path": "lib/matplotlib/animation.py"
+  },
+  {
+    "repo": "tqdm/tqdm",
+    "sha": "9b8ca107de2ac529da2d330b1c759a207b354c2d",
+    "path": "tqdm/cli.py"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "sha": "9e1add75f771904ac124bbd0e313a77febe62ce4",
+    "path": "src/_pytest/assertion/rewrite.py"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "sha": "9f86e834782065fea3dae9e31d9a86fe0f5cfb4d",
+    "path": "src/_pytest/terminal.py",
+    "fix": "c9cf2d44245c553258e7e0ed0e446072b3434d1b",
+    "test": "testing/test_terminal.py",
+    "contract": "The selection count must subtract deselected items without subtracting skipped or erroneous collections twice."
+  },
+  {
+    "repo": "python-pillow/Pillow",
+    "sha": "a324a7c37b7ec37c74871c523483549a9e857e30",
+    "path": "src/PIL/Image.py"
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "sha": "a3dbdfc6870684580a17b11f6b04126303962633",
+    "path": "src/attr/validators.py"
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "sha": "a572c3a4c558a8b9b48cf989fcd956ab1a279439",
+    "path": "src/attr/_make.py"
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "sha": "a624035cec86a85a925ee4738b05748f2598035e",
+    "path": "src/attr/_make.py"
+  },
+  {
+    "repo": "matplotlib/matplotlib",
+    "sha": "a62c25f630af24e3226c3457c4ecb8bee4d0f69f",
+    "path": "lib/matplotlib/axes/_axes.py",
+    "fix": "4052a10fdfd34d08ae72ef078b6cc43b95b1c723",
+    "test": "lib/matplotlib/tests/test_legend.py",
+    "contract": "Boxplot tick labels must not add a legend entry."
+  },
+  {
+    "repo": "python-pillow/Pillow",
+    "sha": "a67ce7fba1724b7ddd20317ce5be57227e52954b",
+    "path": "src/PIL/Image.py"
+  },
+  {
+    "repo": "python-pillow/Pillow",
+    "sha": "a8c042b82a6b347702084c65acfc6edb9b45ce8d",
+    "path": "src/PIL/Image.py"
+  },
+  {
+    "repo": "python-pillow/Pillow",
+    "sha": "a9b0adc57fa422ad31891a65a5c3a1465a5c5fd2",
+    "path": "src/PIL/ImageDraw.py"
+  },
+  {
+    "repo": "pandas-dev/pandas",
+    "sha": "aa6d31210388b9681439e829ab0f5e3032c9bb65",
+    "path": "pandas/core/indexes/interval.py"
+  },
+  {
+    "repo": "matplotlib/matplotlib",
+    "sha": "af76ddf3bf49ca2b75c8a6360b477d9364972641",
+    "path": "lib/matplotlib/artist.py"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "sha": "b2ce6f32003a1483ae62a03557baac7478d38726",
+    "path": "src/_pytest/helpconfig.py",
+    "fix": "27a4c6cd6dffef163d4593338f63926fd5a4d068",
+    "test": "testing/test_helpconfig.py",
+    "contract": "Displaying an option whose help is empty must not index an empty wrapped list."
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "sha": "b3db440d4c41c91dd761dee98d7014149e1d7c08",
+    "path": "src/_pytest/nodes.py"
+  },
+  {
+    "repo": "pandas-dev/pandas",
+    "sha": "b7c5ab1ce34ffe264204b86cd25090bc42a98cf4",
+    "path": "pandas/core/indexes/range.py"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "sha": "b9663fed6f9e19fe0c4ccbfbd4a79c35206aaaf8",
+    "path": "src/_pytest/assertion/rewrite.py"
+  },
+  {
+    "repo": "pandas-dev/pandas",
+    "sha": "b97836b5bb8b6e78a93ae7c500d96dd873de14e9",
+    "path": "pandas/core/tools/datetimes.py"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "b9e0014add85dcbb3c725289955db2e346c84dfb",
+    "path": "rich/progress.py"
+  },
+  {
+    "repo": "matplotlib/matplotlib",
+    "sha": "bbb48566c2df28c95511e48f8e1f40410fdf8546",
+    "path": "lib/matplotlib/tight_bbox.py"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "sha": "bbea18d7f9738caa0ef21727137f85b7494c9518",
+    "path": "src/_pytest/python.py"
+  },
+  {
+    "repo": "python-pillow/Pillow",
+    "sha": "bc7e6f59a2497cedae736f0d2a52f105ae3299b1",
+    "path": "src/PIL/Image.py"
+  },
+  {
+    "repo": "tqdm/tqdm",
+    "sha": "bde013b1dab4eaabb24f5bd9e5e5d3722911261d",
+    "path": "tqdm/_tqdm.py"
+  },
+  {
+    "repo": "matplotlib/matplotlib",
+    "sha": "be33461dab3265fec311a131f68382da418c7b0e",
+    "path": "lib/matplotlib/pyplot.py"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "be9ebcba5dcf4bd184a99f89da4c54334f7a2df4",
+    "path": "rich/style.py"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "bef0e50b63cf7294ae6c27bf8a79cbe3592599a0",
+    "path": "rich/markdown.py"
+  },
+  {
+    "repo": "tqdm/tqdm",
+    "sha": "c16a5f36b8ae974709f46610751a6f7540e6db8a",
+    "path": "tqdm/_tqdm.py"
+  },
+  {
+    "repo": "matplotlib/matplotlib",
+    "sha": "c20aee95e6976589453bb608b409f240c82e9d0a",
+    "path": "lib/matplotlib/ticker.py",
+    "fix": "05a66bb2a46a67d0bb716239ecafa681b2832ea3",
+    "test": "lib/matplotlib/tests/test_ticker.py",
+    "contract": "Integer offset 1 is a numeric offset, not the Boolean switch for automatic offsets."
+  },
+  {
+    "repo": "python-pillow/Pillow",
+    "sha": "c7b0fe1bca592d270cf18d8d8defb06be68df26d",
+    "path": "src/PIL/features.py"
+  },
+  {
+    "repo": "matplotlib/matplotlib",
+    "sha": "c8203fb8ed1a24fb999942340e55ea4a7a9fe6e8",
+    "path": "lib/matplotlib/axis.py"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "sha": "cbcfeca78c4dbfa312e3fc5e020eaf8032d52135",
+    "path": "src/_pytest/cacheprovider.py"
+  },
+  {
+    "repo": "python-pillow/Pillow",
+    "sha": "cce3bdb867c77a3420261ed1bfdb6b0787ec8fc1",
+    "path": "src/PIL/ImageFilter.py"
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "sha": "ce89f5d11feb0805da9ed10bb165238cc959f1bb",
+    "path": "src/attr/exceptions.py"
+  },
+  {
+    "repo": "matplotlib/matplotlib",
+    "sha": "cfabe79945743dd375db4fe8bcdbaab00330dfe8",
+    "path": "lib/matplotlib/axes/_base.py",
+    "fix": "ea157d79d94be727146e54646d7c60eefbdd293a",
+    "test": "lib/matplotlib/tests/test_axes.py",
+    "contract": "An invisible axis offset must not affect automatic title placement."
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "sha": "d0c73d8faa184cdff8d6a0378ed5b85ca57cde7d",
+    "path": "src/attr/validators.py"
+  },
+  {
+    "repo": "python-pillow/Pillow",
+    "sha": "d5e3f6b51673564c16a8973a72a2b68e8ba96f0c",
+    "path": "src/PIL/ImageDraw.py",
+    "fix": "e2b87a04209d835d1c55633e230265dcd2c4274c",
+    "test": "Tests/test_imagedraw.py",
+    "contract": "When the rounded sides leave exactly one connecting pixel, that pixel must still be filled."
+  },
+  {
+    "repo": "pandas-dev/pandas",
+    "sha": "d982576579511b9082c9d2a847f4984ff9a8fb83",
+    "path": "pandas/core/arrays/integer.py"
+  },
+  {
+    "repo": "python-pillow/Pillow",
+    "sha": "db4916849ec255a9f4312e02dced7b3f893471ea",
+    "path": "src/PIL/ImageSequence.py",
+    "fix": "b9329b885b70eb069a769a2f888f0d80e8ad6fc3",
+    "test": "Tests/test_imagesequence.py",
+    "contract": "Frame iteration must restore the starting image position after a seek failure."
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "dc3998a82120c5ee8d4c56ba0b441010ef4dbf68",
+    "path": "rich/traceback.py"
+  },
+  {
+    "repo": "tqdm/tqdm",
+    "sha": "dc8eeedeb132e01943f4d13664b5b6e7831fc13a",
+    "path": "tqdm/_tqdm.py"
+  },
+  {
+    "repo": "python-pillow/Pillow",
+    "sha": "ddcc53b58eef15b843a1b06c41847828f09919f4",
+    "path": "src/PIL/Image.py"
+  },
+  {
+    "repo": "python-pillow/Pillow",
+    "sha": "dec3ef6a42eb284e9dbe403d9c0a5223f490f591",
+    "path": "src/PIL/Image.py"
+  },
+  {
+    "repo": "pandas-dev/pandas",
+    "sha": "e0b6e975b1f9534d782c6b7e25030a80f5612899",
+    "path": "pandas/core/arrays/arrow/array.py"
+  },
+  {
+    "repo": "tqdm/tqdm",
+    "sha": "e18f20497b4253e21174d4114b22559db3f612ec",
+    "path": "tqdm/_tqdm.py",
+    "fix": "6dad2e89019317e875c46d5a3a82a811ad6de2f9",
+    "test": "tqdm/tests/tests_synchronisation.py",
+    "contract": "Length of a disabled progress wrapper around imap must not require a missing total attribute."
+  },
+  {
+    "repo": "tqdm/tqdm",
+    "sha": "e1f114b637a431315e6b68e4fb41186f782ca28b",
+    "path": "tqdm/cli.py"
+  },
+  {
+    "repo": "pandas-dev/pandas",
+    "sha": "e2674416e46dad28ffe2b8fba4359916f2857ef5",
+    "path": "pandas/core/arrays/datetimelike.py"
+  },
+  {
+    "repo": "pandas-dev/pandas",
+    "sha": "e402d9fef24b397cdbbb38466b60b274b74c9e7f",
+    "path": "pandas/core/algorithms.py"
+  },
+  {
+    "repo": "matplotlib/matplotlib",
+    "sha": "e574613a519bb5cbcf31783f7efe750951b464ba",
+    "path": "lib/matplotlib/offsetbox.py"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "sha": "e739014f38d284f1ce57745cdd4e13392fb56165",
+    "path": "src/_pytest/_code/code.py"
+  },
+  {
+    "repo": "python-pillow/Pillow",
+    "sha": "ec6f2d41f8b1c33a6246fea1aa557a83a6340791",
+    "path": "src/PIL/ImageOps.py"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "sha": "eeeb19626b26072ff49735e221dc558363716b78",
+    "path": "src/_pytest/python.py"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "sha": "eff54aece16f4a6314ea64e8901cc849ea316bec",
+    "path": "src/_pytest/_code/code.py"
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "sha": "f132c07e556dde35d5f7ef30b736800eb08e9f3b",
+    "path": "src/attr/_make.py"
+  },
+  {
+    "repo": "pandas-dev/pandas",
+    "sha": "f1f5295f806d6c400d1b8a94325377fcc1c22717",
+    "path": "pandas/core/indexing.py"
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "sha": "f3b6425324c99875e52c057cd4bb5c3959fd1e53",
+    "path": "src/_pytest/recwarn.py"
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "sha": "f57b6a6759827a0ec56729da27ec39e9e3b006f3",
+    "path": "src/attr/_make.py"
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "f7aa3fb78e438cfb4761847a1aaa237c5368bf1d",
+    "path": "rich/ansi.py"
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "sha": "fc2062ea0cd4bf38759815498eb153240ef2853f",
+    "path": "src/attr/_make.py"
+  },
+  {
+    "repo": "matplotlib/matplotlib",
+    "sha": "fe701e3756d32f993a1d0e1d3d22176d4ad56a3c",
+    "path": "lib/matplotlib/style/core.py"
+  },
+  {
+    "repo": "pandas-dev/pandas",
+    "sha": "ff12ca211ab8efb39faa317c00352defa2ad2853",
+    "path": "pandas/core/computation/expressions.py"
+  }
+]
