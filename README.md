@@ -21,7 +21,7 @@ flowchart LR
     R --> P[Performance]
     R --> T[Tests]
     L & S & P & T --> V[Verify and deduplicate]
-    R --> A[Python caller check]
+    R --> A[Python caller and logic checks]
     A --> V
     V -->|same open head| GH
     V --> DB
@@ -29,7 +29,7 @@ flowchart LR
 ```
 
 - **Repository context** comes from the PR head tree, including unchanged files. Python AST and JavaScript/TypeScript Tree-sitter anchors guide chunking. Retrieval combines identifier overlap with a 384-dimensional vector. The hosted worker uses signed feature hashing and pgvector. A larger worker can use locally cached MiniLM weights. No PR code is executed by the reviewer.
-- **Review quality** depends on the available context. Model candidates must match an added line and pass a second model call with confidence of at least 0.8 by default. Static checks use directly imported Python functions and cite the caller. Severity filters and a per-PR cap apply before publishing. The score is a severity heuristic.
+- **Review quality** depends on the available context. Model candidates must match an added line and pass a second model call with confidence of at least 0.8 by default. Static checks cite incompatible calls to directly imported Python functions. The specialist pipeline also checks for dropped callbacks and exceptions, and for iteration errors hidden by a broad handler. Severity filters and a per-PR cap apply before publishing. The score is a severity heuristic.
 - **Delivery** uses SQL uniqueness for delivery IDs and repository/PR/head combinations. A renewable lease and bounded retries recover interrupted jobs. The publisher checks the PR head, bot identity and commit marker before posting a combined review. Incomplete model runs do not publish a clean result.
 - **Operations** include owner-only GitHub login, review history, score trends, model token counts, timing, index reuse, feedback and repository guidance. Dismissed titles become context for future prompts. Optional OTLP tracing and model rate estimates are configurable.
 
@@ -46,9 +46,13 @@ Use a repository-scoped token and omit `--public` for authenticated reads. Keep 
 
 ## Historical evaluation
 
-[View the benchmark and source links](benchmarks/README.md) · [Inspect the measured rates](benchmarks/RESULTS.md)
+[New paired benchmark](benchmarks/recall/README.md) · [Earlier study](benchmarks/README.md) · [Earlier measurements](benchmarks/RESULTS.md)
 
-The historical benchmark covers **32 real Python source patches from four libraries**. It isolates the logic reviewer and its verifier. Eight pairs connect a known defect to a later correction. A separate sample of 16 accepted changes tests false alarms.
+We reviewed **114 historical Python changes across six projects** using a compact Groq logic benchmark. One correction duplicated an earlier merge. On the 113 fresh changes, adding Python checks to the same verified model decisions raised target recall from **1/18 to 3/18**, with **3/95 controls flagged incorrectly** in both versions.
+
+Both additional detections came from deliberately selected exception cases. On 16 other defects both versions caught one. Six verifications required a second Groq model. The report includes the results with those cases excluded. The study isolates the logic checks and does not establish production-wide accuracy.
+
+The earlier benchmark covers **32 real Python source patches from four libraries**. It isolates the logic reviewer and its verifier. Eight pairs connect a known defect to a later correction. A separate sample of 16 accepted changes tests false alarms.
 
 In the original 120B run, the verifier retained one of eight target defects and flagged one of eight corrected patches incorrectly. The 20B comparison model flagged two of 16 additional controls incorrectly. The small sample and low recall make these development measurements unsuitable as overall accuracy claims. The report separates models, incomplete runs and uncertain findings.
 
@@ -62,6 +66,7 @@ python -m pytest -q
 python -m scripts.benchmark
 python -m scripts.benchmark --profile no-context
 python -m scripts.score_history --check
+python -m scripts.score_recall --check
 ```
 
 The [offline benchmark](scripts/benchmark.py) generates 12 call/signature patterns under 10 different module and function names. It contains 60 breaking and 60 compatible cases, including keyword-only arguments, aliases, optional parameters and unrelated imports. The scorer checks the inline location and caller citation.

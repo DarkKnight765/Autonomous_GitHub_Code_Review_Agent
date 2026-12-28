@@ -229,6 +229,31 @@ async def test_specialist_graph_reviews_once(db, monkeypatch, confidence, expect
         nodes.fetch_diff({**state, "expected_head": "old"})
 
 
+async def test_python_check_reaches_one_inline_comment_when_all_models_are_silent(db, monkeypatch):
+    monkeypatch.setenv("RAG_ENABLED", "false")
+    monkeypatch.setenv("MIN_CONFIDENCE", "0.80")
+    mock = MagicMock()
+    client = mock.return_value.__enter__.return_value
+    client.get_pr_metadata.return_value = {"head_sha": "abc", "state": "open", "draft": False}
+    code = "def runs(xs, fn=None):\n    return map(fn, xs) if fn else xs"
+    patch = "@@ -0,0 +1,2 @@\n+" + code.replace("\n", "\n+")
+    client.get_pr_diff.return_value = [FileChange("api.py", "added", 2, 0, 2, patch)]
+    client.get_file_content.return_value = code
+    client.already_reviewed.return_value = False
+    monkeypatch.setattr(nodes, "GitHubReviewClient", mock)
+    llm = MagicMock(
+        side_effect=lambda system, user: '{"findings":[]}' if "Specialty:" in system else "Summary"
+    )
+    monkeypatch.setattr(nodes, "call_llm", llm)
+    result = await review_graph.ainvoke(
+        {"repo": "org/repo", "pr_number": 1, "expected_head": "abc", "profile": "specialists"}
+    )
+    assert result["review_posted"] and llm.call_count == 5
+    client.post_review.assert_called_once()
+    (comment,) = client.post_review.call_args.args[2].comments
+    assert comment.line == 2 and comment.path == "api.py" and "callback" in comment.body
+
+
 async def test_retry_keeps_only_validated_responses(db, monkeypatch):
     from src.review.specialists import allow_reuse, memoized
 

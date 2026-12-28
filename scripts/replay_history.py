@@ -143,7 +143,9 @@ def evaluate(state, complete):
             kept=any(all(c[k] == f.get(k) for k in c) for f in kept),
             verdict=verdicts.get((c["line"], c["title"])),
         )
-        for i, c in enumerate(raw["candidates"])
+        for i, c in enumerate(
+            raw["candidates"] + [f for f in result["findings"] if f.get("reviewer") == "python"]
+        )
     ]
 
 
@@ -177,7 +179,14 @@ def reviewer_version():
     return sha256(
         b"".join(
             (package / name).read_text(encoding="utf8").encode()
-            for name in ("specialists.py", "context.py", "nodes.py", "prompts.py", "suggestions.py")
+            for name in (
+                "specialists.py",
+                "context.py",
+                "nodes.py",
+                "prompts.py",
+                "suggestions.py",
+                "python_checks.py",
+            )
         )
     ).hexdigest()
 

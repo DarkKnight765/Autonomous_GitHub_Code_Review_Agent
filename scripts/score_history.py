@@ -44,7 +44,7 @@ def planned(cases, side):
         c["id"] + "-" + t: (c[t], t)
         for c in cases
         for t in ("defect", "fix")
-        if side in ("both", t)
+        if side in ("both", t) and t in c
     }
 
 

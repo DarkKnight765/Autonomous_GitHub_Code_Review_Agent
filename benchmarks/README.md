@@ -1,5 +1,7 @@
 # Historical review benchmark
 
+**[New paired benchmark on 114 commits](recall/README.md)** compares the same verified Groq decisions with and without the new Python checks. It separates targeted cases, reports false alarms and links each defect to its upstream correction.
+
 [Results and uncertainty](RESULTS.md) · [Paired revisions](regressions.json) · [Separate controls](holdout.json) · [Finding ledgers](runs/)
 
 How often does the logic reviewer spot a defect that maintainers later fixed? How often does it raise a false alarm on a change that passed upstream review?
@@ -52,7 +54,7 @@ On the separate control sample, the 20B reviewer completed 14 cases at first. Tw
 
 After scoring, the verifier was changed to check matching test diffs available in the same PR. Its prompt now asks for evidence before the decision and avoids a prefilled positive verdict. In a targeted replay of the two saved diagnoses, the 20B model rejected the first but retained the second. It retained both known true diagnoses used as controls (file sizes and clock parsing). The replay used the observed titles, descriptions and locations with reconstructed candidate metadata. These four examples are development checks and do not revise the table. A new blind run is needed to quantify the final change.
 
-The primary run missed issues in callback truthiness, iteration, context-specific lookups and large ranges. The next useful test is a larger, independently labeled set with more supported inputs and a frozen configuration. Repeated votes from the owner should be tracked separately from this historical sample.
+The primary run missed issues in callback truthiness, iteration, context-specific lookups and large ranges. The [follow-up study](recall/README.md) used a larger set and held model decisions fixed. Independent human adjudication remains outstanding. Repeated votes from the owner should be tracked separately from this historical sample.
 
 ## Reproduce and audit
 

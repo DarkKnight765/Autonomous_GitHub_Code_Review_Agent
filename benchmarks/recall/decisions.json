@@ -1,0 +1,805 @@
+{
+  "manifest": "b7d42d56c8730dccf2dbda41ce2d524088c7f9cf7208c7fbe817432b0580efd0",
+  "model": "qwen/qwen3.8-27b",
+  "threshold": 0.8,
+  "reviewer": "909e8bd3355e65fa62c87897b8cc1c9f8320de57c22f58f647e28d1592405f53",
+  "runner": "729290775558c6e5214b68b793ef5fdb00936602593737353d0fde2d82de6ec2",
+  "plan": "0007f34ddffdd727a72b6b127f46a167f9a97e914d9a572d670506817fbbc22f",
+  "started": "2026-12-28T06:37:39.088946+00:00",
+  "requests": 95,
+  "tokens": 136832,
+  "retried_in_pairs": [
+    15,
+    3,
+    13,
+    19
+  ],
+  "schema_retry": [
+    "3",
+    "13",
+    "19"
+  ],
+  "initial_recovery": "ea4aaa845a7d3451cc86e1ffbf3b25dd73049ca8281a2cbd2635d6f17ac14904",
+  "verification_cap_420_after_request": 79,
+  "recovery": "1ad81d1b4721891d1d93eabed9862b502cd1cce3f9168090d427384a7344f8e4",
+  "candidates": 23,
+  "rows": {
+    "01a8afa2bdf31e8678670a786397ef224a2d70b5": {
+      "input_digest": "26d40f034d28f75f30a52a05f697fa0ae6f38d3177fdb44a8d9a9bae7cfd54ac",
+      "batch": 0,
+      "unanchored": 0,
+      "findings": []
+    },
+    "039765452e2808aed991ee1698b6f7d362e95f15": {
+      "input_digest": "6b8de05a3b1498da1cfeb5d720d85dddde0f89ef41a98cb42e0699b5192a0452",
+      "batch": 0,
+      "unanchored": 0,
+      "findings": []
+    },
+    "06847da9126a99c88bf347adf213d33bfe4e4af2": {
+      "input_digest": "eb72446895de8b86d8bedc2ef0eaeaab205a070cc3de5b533692af378c9c8200",
+      "batch": 0,
+      "unanchored": 0,
+      "findings": []
+    },
+    "08dca284ba5446a026afdc34067b658f9da989eb": {
+      "input_digest": "87675f33bcaa78555c44bfcd93648463b6d3dd86d3f1256d72dbb9727858840d",
+      "batch": 0,
+      "unanchored": 0,
+      "findings": []
+    },
+    "0a7aabb1a3c348699488039fe0a0f19e6dae0b96": {
+      "input_digest": "b1c332f6062e3a89bf74ea564450691e32aa2db6f4aa45ed451795d8f939ed55",
+      "batch": 0,
+      "unanchored": 0,
+      "findings": []
+    },
+    "05df10fd1474e929793183c3b0ffa28251df79eb": {
+      "input_digest": "109b355aaa364389ecb8ab07d9e611a2dfc998b4ef300e43ed3ebbb89302ce2d",
+      "batch": 1,
+      "unanchored": 0,
+      "findings": []
+    },
+    "0be2bd385064053bb75f92db317de128db729d52": {
+      "input_digest": "e0f049991d0ebde2e8f74f5ddcdce312531706bd6c3a25c2a87bf63de909eccc",
+      "batch": 1,
+      "unanchored": 0,
+      "findings": []
+    },
+    "0be9dba6b58071aabc6e5be38957184b108b2801": {
+      "input_digest": "4cfc6127c5a2acc10b8a7869aa61741711b29662d26c12d0abedf5a112b7bc7d",
+      "batch": 1,
+      "unanchored": 0,
+      "findings": []
+    },
+    "1806a75b836b9eff4a7885a96ece6183f5fb6409": {
+      "input_digest": "10109632c4ea5ea04e101755ff364a87284e5c8bfe2fb5346c61d21b15e77890",
+      "batch": 1,
+      "unanchored": 0,
+      "findings": []
+    },
+    "203dbcb4801adbb89754ddc223023d56a71843b2": {
+      "input_digest": "63d86c4d568661098729f0e09255fa294e84a16c96d398dccc08ec9e433c4d62",
+      "batch": 1,
+      "unanchored": 0,
+      "findings": []
+    },
+    "0cd28d6548f92e46396e0ffdd19ec5ea75b4b5e4": {
+      "input_digest": "82d4edac44fb09c677570caba9465c37f3d0fd334afd19d7b9710f2501971948",
+      "batch": 2,
+      "unanchored": 0,
+      "findings": []
+    },
+    "110a09b4ad46fb87ae858a14bfb5a6b92557b01d": {
+      "input_digest": "c75bdc93e34962e16da6ef9ff82663abd4a15d2e7cdab4c06bbcb6d10d6ae13c",
+      "batch": 2,
+      "unanchored": 0,
+      "findings": []
+    },
+    "22cf656cc0458cfcee2286c0a02369da000023ad": {
+      "input_digest": "533f45c3fa77e00af4ba12cafdac6447a227448d431fc937c96ba4da669b163e",
+      "batch": 2,
+      "unanchored": 0,
+      "findings": []
+    },
+    "27e7303549831c84ffda090ec51204b214407e96": {
+      "input_digest": "be8b693c424ddcadc620d3672293b90f4a257175d361ee98e83e8c377d7f5801",
+      "batch": 2,
+      "unanchored": 0,
+      "findings": []
+    },
+    "28c749fe89c3b0b6456a21e7f79fb4d383390145": {
+      "input_digest": "4c3e05389a58e17f012e2f0326be9e8448aadfd8d0423a2eb3c7ac54bbf78595",
+      "batch": 2,
+      "unanchored": 0,
+      "findings": []
+    },
+    "1458800409ed12076f18451889b0857db36aa522": {
+      "input_digest": "818cf60bd241a113dd0df0ad36f8e1a94ce48c393e28e97d07cefe16ea578528",
+      "batch": 4,
+      "unanchored": 0,
+      "findings": []
+    },
+    "2ac5012d90a69acf2d64dc2d949084dcc046f9d9": {
+      "input_digest": "00b8bddbc04acf75e2210a33be6edc3b67f341f820fe6fbef6ed1ab6266ceade",
+      "batch": 4,
+      "unanchored": 1,
+      "findings": []
+    },
+    "382751c46363a377273d961686568bb3de8be32f": {
+      "input_digest": "c2443c611ab3e724f2704bd32f11b941dd2022d8712d99e7d2acf76a5a882b89",
+      "batch": 4,
+      "unanchored": 0,
+      "findings": []
+    },
+    "38c99686b9c9e211a3e27c5e1ad99bfdc8e82f04": {
+      "input_digest": "5cfd07a2c021eeed36cf378a29dced7840fc17a1f26489cf66fc4d1051a6ca17",
+      "batch": 4,
+      "unanchored": 0,
+      "findings": []
+    },
+    "3bc0027d3b44fcaddae44f9abd760c63c0e92c82": {
+      "input_digest": "9f0353d47ba314a8f9f533d4925e34073f6f7ad213a8f386bac9a19a14e9e38a",
+      "batch": 4,
+      "unanchored": 0,
+      "findings": [
+        {
+          "id": 0,
+          "kept": true,
+          "reviewer": "logic",
+          "line": 655,
+          "title": "Incorrect minimum months",
+          "fingerprint": "8230a98608bf2ff4eefc1c07ca72ea6354fd3ed981d6cc8625d6b1e64e94344e",
+          "label": "false",
+          "evidence": "Arrow returns a singular month before 3,888,000 seconds. January 1 to February 1 never reaches this branch. The upstream test explicitly requires two months at one month plus 15 days."
+        }
+      ]
+    },
+    "1646647ed4e90183d074d0387b59ffee8bd2bc2f": {
+      "input_digest": "b3aecf2c2328bbb9e89230581425b2b7ab567b448f38d604d1a0c74dae4a2fe6",
+      "batch": 5,
+      "unanchored": 0,
+      "findings": []
+    },
+    "2b1fad77467a036f88156dca73647a48f5bff9d0": {
+      "input_digest": "4e15dc4448ad7f57f03e6f078fa5455acc91adc9fdca6034bbdf0bcad0ad5e86",
+      "batch": 5,
+      "unanchored": 0,
+      "findings": []
+    },
+    "3c8281380e9d80cadcfa442a4405f4072cafceda": {
+      "input_digest": "7d6b5f18e1fc5e5dedfd756d93fe221bb31052d1cd00dffa5da42a4ff383dd4a",
+      "batch": 5,
+      "unanchored": 0,
+      "findings": []
+    },
+    "403c29fd48b1a5f306f6523b6c82faf0f78d22b2": {
+      "input_digest": "d5fd9a006b56d85b72678f3abb784a8380fb7d5699d2a5d7e195a64599cbf8e9",
+      "batch": 5,
+      "unanchored": 0,
+      "findings": []
+    },
+    "42e1dac4208516ccd55a16fe554e1714b6b42079": {
+      "input_digest": "40375363949aaa6e9260d32c5a043f9abcdedf56af78e49fd4180f93faeac72e",
+      "batch": 5,
+      "unanchored": 0,
+      "findings": []
+    },
+    "1b524bb30d0bd39528369c7029b9296e7663cf19": {
+      "input_digest": "75486dd396059396c385bfc945932875b98d4720588bc227e8d20792dc4449d0",
+      "batch": 6,
+      "unanchored": 0,
+      "findings": []
+    },
+    "2d42e046d55b9fbbc0a2f41ce83fb8ec5de2d28b": {
+      "input_digest": "c328533d966353ef825a4e41763528a554bcfbf17fe70d1720e56f76713597fb",
+      "batch": 6,
+      "unanchored": 0,
+      "findings": []
+    },
+    "3d4b03f8b80aa71845047a3ec87b4ca632fe5f60": {
+      "input_digest": "ff1ad07ffebba4448316efda3e1f8806a9b552d87c8070edfcf1b7ce65e54dbd",
+      "batch": 6,
+      "unanchored": 0,
+      "findings": []
+    },
+    "4304f46cf465501a21cea65e6f5879b3b1f6d327": {
+      "input_digest": "ae2c10ee1a6cfe19beeb4494c676706d6d3bc8ea666065604ed8c09d5da049c0",
+      "batch": 6,
+      "unanchored": 0,
+      "findings": []
+    },
+    "4737f4caeedc8ee2f172284ef76b2d8cecf85445": {
+      "input_digest": "50bdffd15e466adf911dd043b020a587ca54d49596f295ddd3bbeb0345b1b2a4",
+      "batch": 6,
+      "unanchored": 0,
+      "findings": []
+    },
+    "2dafcfd70fe882816a9f6e40947b5088635ba34f": {
+      "input_digest": "83fd0fed405c8c1f15102375a3f0139a0aa5af55930276c57f1e825ef8961286",
+      "batch": 7,
+      "unanchored": 0,
+      "findings": []
+    },
+    "34410949dcaf8492b84b403810d879600389362e": {
+      "input_digest": "a854b521ece24ae34d7e469c23a2ee5542e40581d569a3e66304f325cd9b47ae",
+      "batch": 7,
+      "unanchored": 0,
+      "findings": []
+    },
+    "49f2cd1b8b73e4b63aac5a84b07afcb92c3ca0b7": {
+      "input_digest": "d10066f6a0d910b9ed23ad0da0264208ac0d81d6c7760db79d18ea47681a47a8",
+      "batch": 7,
+      "unanchored": 0,
+      "findings": []
+    },
+    "4a80ac624741ea225d0a2e6eb515847456ffa551": {
+      "input_digest": "f06033ee668a652e77f38c42343a941ffda391615e8bad2f8250da10fbd2521a",
+      "batch": 7,
+      "unanchored": 0,
+      "findings": []
+    },
+    "5a2c25c16959fce1749a6aa1d9555e15c7ad9dd1": {
+      "input_digest": "812c7828fd32dfd3a10574e05249b5cc89716a28ea27cb59fa4679d0cc5cbc7e",
+      "batch": 7,
+      "unanchored": 0,
+      "findings": []
+    },
+    "393c770c418401bde68bf3d457f1545f5aa11e34": {
+      "input_digest": "2cdbe986580c6a8014a76f8f8b1e3cba7329fde7d0520323ac1746c1f03fced0",
+      "batch": 8,
+      "unanchored": 0,
+      "findings": []
+    },
+    "4aff02676c0d9628e095731c124b647ed256ee5a": {
+      "input_digest": "b42fd073e4364a7d73636e81d92ab3ad17f5efc73cfa168fff4400623ea5e915",
+      "batch": 8,
+      "unanchored": 0,
+      "findings": []
+    },
+    "587af5fbe949e18d60387b0b7cb1e14855e85401": {
+      "input_digest": "952e61bafc1c0aa171fc0861b788d82e44076a4f3210ca0e93a34130cbe64db6",
+      "batch": 8,
+      "unanchored": 0,
+      "findings": []
+    },
+    "5c4d991783f65e031af28ae709501ac5aca5bc3f": {
+      "input_digest": "6419dd500cffb18178074895811ba2962b08693fdb7f7d88f7f3566be1eef829",
+      "batch": 8,
+      "unanchored": 0,
+      "findings": [
+        {
+          "id": 0,
+          "kept": true,
+          "reviewer": "python",
+          "line": 2433,
+          "title": "A supplied exception can be replaced by the default",
+          "fingerprint": "45916eb2d1e9c9cdf008e73c2e83bdc00c3694cc8b2eee3c84eeb7b0a97250fc",
+          "label": "target",
+          "evidence": "The OnlyTests.test_falsy_custom_exception regression uses a second input item. Boolean or replaces the supplied false-valued exception with ValueError."
+        }
+      ]
+    },
+    "5f117b2689573aa98acc8a47108c49b99f4d1394": {
+      "input_digest": "3f29721980fad5427d1aef3124ef43cdc98bfba87acb90c21b850deed9556d41",
+      "batch": 8,
+      "unanchored": 0,
+      "findings": []
+    },
+    "4ec670db17ff9bf9eabc1fc5eecf6815a55641a5": {
+      "input_digest": "ecf4b086449da93ebbc701f0a90e23cc5d533bce07c78829ac270bfcbdcf01d2",
+      "batch": 9,
+      "unanchored": 0,
+      "findings": []
+    },
+    "4fd19ce097576072020084a61b6172bfb9b07f26": {
+      "input_digest": "c9cdaed531f8107f6e9c1ec03f80170998ed39a6e9a291384191a48dadeecdf0",
+      "batch": 9,
+      "unanchored": 0,
+      "findings": []
+    },
+    "63be5d20d3b6b9fc63d92487d89eee9ae14d3c21": {
+      "input_digest": "e71216563a934d948dc8af6e2edfe5ebbf5ded6ed092ed04b6deb0d5865b0745",
+      "batch": 9,
+      "unanchored": 0,
+      "findings": [
+        {
+          "id": 0,
+          "kept": true,
+          "reviewer": "python",
+          "line": 472,
+          "title": "A supplied exception can be replaced by the default",
+          "fingerprint": "b21ca1cc200f9391c11f3176df30be4f678c25d44cec4bd31b9f9acf3a2580a7",
+          "label": "target",
+          "evidence": "OneTests.test_falsy_custom_exception covers the empty iterable with a false-valued too_short exception. This branch raises the default instead."
+        },
+        {
+          "id": 1,
+          "kept": true,
+          "reviewer": "python",
+          "line": 479,
+          "title": "A supplied exception can be replaced by the default",
+          "fingerprint": "73576231478b94d0ba45a94f855a40c77f77dd39e92f02a628b3ac0265567710",
+          "label": "target",
+          "evidence": "The second branch handles too many elements. OneTests.test_falsy_custom_exception supplies a false-valued too_long exception with a nonempty unbounded iterable. This is a distinct argument and branch on the same patch."
+        }
+      ]
+    },
+    "6ed367fbeee9bfc4250789b5e47b1011c99a46b6": {
+      "input_digest": "5ec6a32f402499b198471647ddc3cd69144669ae74ca4dd115ebb293e26a9788",
+      "batch": 9,
+      "unanchored": 0,
+      "findings": []
+    },
+    "72e2adf123dda49938c6fc6ca2de46f24e6aa046": {
+      "input_digest": "98f6233ef6058c811c02b2fd9d7ca6090738013a104dac1a273d8187b3061c12",
+      "batch": 9,
+      "unanchored": 0,
+      "findings": []
+    },
+    "55bd85093e77eff7c8a2b974a9c8666f92d01d0a": {
+      "input_digest": "fdf752b7207c7f7c6d27ca0b37b6edb0d8d32b45d5e3bd760c972d7140b012c3",
+      "batch": 10,
+      "unanchored": 0,
+      "findings": []
+    },
+    "5850ef97230f84c74d0234ab0f30f23b398a6eee": {
+      "input_digest": "73238fb0c7c9dce28ef4954c6088d8292d89ccb13bfb9f232529432ad2317253",
+      "batch": 10,
+      "unanchored": 0,
+      "findings": []
+    },
+    "69dbc3392928afe1cc892a387bf0e721522f21c2": {
+      "input_digest": "83d09c14c44e471701551df8f3ecfd96a72ba2acc10fa6c380603c5f2f7f7755",
+      "batch": 10,
+      "unanchored": 0,
+      "findings": []
+    },
+    "77b35a7eca5268e1e87c7e9c49f98088bd0223c2": {
+      "input_digest": "4244a4ab56b3524995aacb334896650a19cf247c44676eaa51b5c22225fc3540",
+      "batch": 10,
+      "unanchored": 0,
+      "findings": []
+    },
+    "61f8101f4e0d02cb902ef17853fa35ad88185265": {
+      "input_digest": "89407a157252e0ab8c75d5b347e248c633491cf6e8317cc7d4cad15ff83c90ff",
+      "batch": 11,
+      "unanchored": 0,
+      "findings": []
+    },
+    "77bdd38f73f831956ee9e51924fd9e19ebfcb0d7": {
+      "input_digest": "c707ddfc4759d6146f3c8458c66a10724b761226e925464f3c1d624d11d363d6",
+      "batch": 11,
+      "unanchored": 0,
+      "findings": []
+    },
+    "7abebbadf1011eca40ccc597de298b66bb3619a5": {
+      "input_digest": "25db56d096e23394c75269c7c340c2fa61faff09286cef25cf56564868281476",
+      "batch": 11,
+      "unanchored": 0,
+      "findings": []
+    },
+    "7aded5521bf6b6428986f616abf9fa77fd50cf97": {
+      "input_digest": "9a9b8794f88b00a753d130e7b474075e20411482aa455c77d7631307650a675d",
+      "batch": 11,
+      "unanchored": 0,
+      "findings": [
+        {
+          "id": 0,
+          "kept": true,
+          "reviewer": "logic",
+          "line": 1600,
+          "title": "Unreachable code due to indentation",
+          "fingerprint": "f82de7ad716ec214431fdab25f5e7f8cbc966be0887a864d254a28cc69f344e9",
+          "label": "target",
+          "evidence": "The custom __repr__ was nested after both return paths in __str__. The dateutil #993 fixing commit explicitly identifies that indentation error and moves the method to class scope. The inherited exception repr can already match the example output, so the test alone is insufficient."
+        }
+      ]
+    },
+    "7c8576f395c3e196d214c63064fe9e155d62617f": {
+      "input_digest": "a14d1abce43f048f864d61bb2901b50212c3e9218791f6710ce38a744031817f",
+      "batch": 11,
+      "unanchored": 0,
+      "findings": []
+    },
+    "6c1eabae3bc08fba81f8b18f8a9111a93f2b0107": {
+      "input_digest": "6d6cfda6b317eb7b5870ff405d33b602a749dcce0af7c77c9ac602fe57f229c9",
+      "batch": 12,
+      "unanchored": 0,
+      "findings": []
+    },
+    "7e6cb3652d7693b9d5f051e08eec04842425172b": {
+      "input_digest": "3005872230d68ac95fa9da662664f3e71d19660370951661bbda995eaf64129e",
+      "batch": 12,
+      "unanchored": 0,
+      "findings": []
+    },
+    "950abb6d1602a87d590a6ce2d139517b96c7603b": {
+      "input_digest": "1b947d65408689477507deea6be06ec6eb27a4103ca9376161be60af7bcf9d86",
+      "batch": 12,
+      "unanchored": 0,
+      "findings": []
+    },
+    "9edb9a0309270e23a9a8f62d226ef8e8ef04fe26": {
+      "input_digest": "f5ab5148109d3f65f4f2e9391dcfff2983009ee61441980629979c7f6a81573f",
+      "batch": 12,
+      "unanchored": 0,
+      "findings": []
+    },
+    "884af5c20fdc95c9c7352df35c37273391464fb9": {
+      "input_digest": "41d1388fc86c71dd99f905c3fc6dc129b9353a70fd2f6405bd9293c35cdbaa16",
+      "batch": 14,
+      "unanchored": 0,
+      "findings": []
+    },
+    "8a17b3c374f5f7246708e1bc0be4db039e07459b": {
+      "input_digest": "926eca4aa02f79f8b8f614bccabc1c9bf46253cfb883bfc3217bdfecfbdb5bd7",
+      "batch": 14,
+      "unanchored": 0,
+      "findings": []
+    },
+    "a2fecc9d34c4d1cdeacd64350d9b09e74c0fef2d": {
+      "input_digest": "949bc47c259a1e3e088452b9bb942089f1f65a8d84db3d3970ccfd48323adb18",
+      "batch": 14,
+      "unanchored": 0,
+      "findings": []
+    },
+    "ab605bad6db8da61da22950e617fd9f68e4683ae": {
+      "input_digest": "0a155875c0a249c7822a8274830260fc2b44c9627d70887d4ba11aa87257601a",
+      "batch": 14,
+      "unanchored": 0,
+      "findings": []
+    },
+    "acb07a27b724848fe1433efbc031682ad5133787": {
+      "input_digest": "4ad3d5c5b0bd03727a393556ec80a2d15997e6a4f002bc51741dc43e740d7494",
+      "batch": 14,
+      "unanchored": 0,
+      "findings": []
+    },
+    "9da1791476fe79ce77aa7a2a2db370c91a455251": {
+      "input_digest": "2fdbe6cb86a9e6d40729bacb18e91403ef0c9685dd9b4c89d3b25bb82bc251a3",
+      "batch": 16,
+      "unanchored": 0,
+      "findings": []
+    },
+    "a86153abac58c48ca51db0f29a52076bf0aced57": {
+      "input_digest": "99213789410c3f3b2ce27b59b3eb6e8350947c2b0e27801179285d34ccb2f616",
+      "batch": 16,
+      "unanchored": 0,
+      "findings": []
+    },
+    "b48b37b187682ccc55b28ed1b7cfaa853dbca72f": {
+      "input_digest": "d1139d969976809ea8f791bc6fdce135117d64dff99e99f23398e2009e5a14a0",
+      "batch": 16,
+      "unanchored": 0,
+      "findings": []
+    },
+    "b75ad04c265467bba93b3347a0ca21218f4bdd6c": {
+      "input_digest": "9c1c922ca16916f0030bc2eb165ef0d573a174e48b72af62c3459de2d13e611d",
+      "batch": 16,
+      "unanchored": 0,
+      "findings": []
+    },
+    "c0ed9d187906d202b9276a0750b3c377584cb75f": {
+      "input_digest": "162941a920eb2bc9ecc5e42004bce1e0cb47b90d8e1f7027332c1ebe55423e58",
+      "batch": 16,
+      "unanchored": 0,
+      "findings": []
+    },
+    "b0c7523494a9f2f7a7be43ee8a8b22157a33b696": {
+      "input_digest": "6b0ac04d7bfb182777f3e6ee7c8d6448716ea00828415f3b2ba2dcd516985c85",
+      "batch": 17,
+      "unanchored": 0,
+      "findings": []
+    },
+    "b2b90d4339abcc1b1cbacf14a5306a39ad5a6e24": {
+      "input_digest": "b66a0cc7e462bb5c2df1b5f0015c39b0d56b6bbe49031a0d16d9bef31e4adcde",
+      "batch": 17,
+      "unanchored": 0,
+      "findings": []
+    },
+    "b80c81e557fa45603de198d1d9b71e638eaaf181": {
+      "input_digest": "5c0f343c921ba541b14c1d1fc0dc64a4f268db38ca93898f05ded25579e3c522",
+      "batch": 17,
+      "unanchored": 0,
+      "findings": []
+    },
+    "c8cad17cae6dc4918f18019cb69191104a6cb543": {
+      "input_digest": "2c0ec6e4a37bf70b206f74cbc713778aef2c2db442ca8957bdb5b251d98104ed",
+      "batch": 17,
+      "unanchored": 0,
+      "findings": []
+    },
+    "cea037c7863034f6db912880878fcc6c733c64c2": {
+      "input_digest": "169179bed0489e42df7a74af3c2bb19f55d99245c053037f5a9abea6735bdb2f",
+      "batch": 17,
+      "unanchored": 0,
+      "findings": []
+    },
+    "b5464b7e065bdfd952b1532880941f1be07e4e2b": {
+      "input_digest": "724a3913b3b7bd2e39f4b8ddf437ca23070e952d98b92ad86bcd769349ec19c6",
+      "batch": 18,
+      "unanchored": 0,
+      "findings": []
+    },
+    "bc2354075406d2cceaea1b56da7c0022c3ccb26e": {
+      "input_digest": "5793b15030301deea731ba3e78f3409cf61d88357e4f1e144b39e2cce1a7f511",
+      "batch": 18,
+      "unanchored": 0,
+      "findings": []
+    },
+    "d4069ee0d6ce4666d5491901395de254ac55d3c6": {
+      "input_digest": "8870b80ff8687bf35499dd332e8c663c79394dcad1b661c43a99b03b66e15b76",
+      "batch": 18,
+      "unanchored": 0,
+      "findings": []
+    },
+    "dee080e17b6f9130c3e381f49578caa258e08a36": {
+      "input_digest": "641d19f09af11cfb375106c911ee8d15c673f70d0cde408964285ea7aa1bb252",
+      "batch": 18,
+      "unanchored": 0,
+      "findings": []
+    },
+    "e875887d5ab8ae99021ebadd3abb0b19430d4fce": {
+      "input_digest": "16b92b231858a398dd92a7689b09f49db1e5f3114e697833171b943dc4375453",
+      "batch": 18,
+      "unanchored": 0,
+      "findings": []
+    },
+    "ca892b368a535a79cc5e2181d052245b94fd6652": {
+      "input_digest": "f2cafecb7f9d6ac9a4c591a6ecb7ed8ea4a740e47a89cbc22209decce362902d",
+      "batch": 20,
+      "unanchored": 0,
+      "findings": []
+    },
+    "ce1a41861ddad45659bb1e8bfe2d493d90a1b483": {
+      "input_digest": "e89d2229f8a4b5ec179ce9a62bd31b63d7507ffa2a6ceab03402fea6b1483f13",
+      "batch": 20,
+      "unanchored": 0,
+      "findings": []
+    },
+    "eaa733bf8a612218aba61b5cd6cbb70865992089": {
+      "input_digest": "3443dcc0e4492f846e561f1db3f155ee0ee0f201c50147fcf1740a2722a35de9",
+      "batch": 20,
+      "unanchored": 0,
+      "findings": []
+    },
+    "ec96b0b7c07150a526cbc5b0b05e4db5533010cc": {
+      "input_digest": "fe2d7534311629fb12d5a72a76b9adaa074994ea99938ac76919657c6df57b17",
+      "batch": 20,
+      "unanchored": 0,
+      "findings": []
+    },
+    "eccab7afd7b8846b35b91742b2e30f7ceda1da97": {
+      "input_digest": "fe5d3e7fba72778af8c0025d295e31d4df679f430cd5bab7d57f4dba0bfc96e1",
+      "batch": 20,
+      "unanchored": 0,
+      "findings": []
+    },
+    "cca5a74aa21d115a006f72d0d9f9a9cac6510c6e": {
+      "input_digest": "1ef3ded52ca260facf5482a7b30fe68c4a909a0ea45357c7d24ce335cffac918",
+      "batch": 21,
+      "unanchored": 0,
+      "findings": []
+    },
+    "ec1cc0708ee20302143cb308c0af81ea31fa3c63": {
+      "input_digest": "77928d3081785bbb6e080eedc0e2ab318ab638f017c37cdf217c73c1354879c1",
+      "batch": 21,
+      "unanchored": 0,
+      "findings": []
+    },
+    "ed4595bb6a60dec283491d3176f1e4c8c3a892ba": {
+      "input_digest": "5141421d71c9e44e0cb6f58c65e225a688e8bc2917bd96bd30f92828ee7a0889",
+      "batch": 21,
+      "unanchored": 0,
+      "findings": []
+    },
+    "ed86a1528aa015f219f8d3385ea2ebd3f63a5212": {
+      "input_digest": "014a1e455478e582c14e9347487d7a9dca62ecbfd217891a5728e6898357c054",
+      "batch": 21,
+      "unanchored": 0,
+      "findings": []
+    },
+    "f9889fb5984f7b100028e900105bce91b19ef2ca": {
+      "input_digest": "03ecfc5943c622d1e4765cce851da3a47a2eb3752856f05f5c5cd9b58955187d",
+      "batch": 21,
+      "unanchored": 0,
+      "findings": []
+    },
+    "d906c7d4efea0b9baee5043fc4aad9aaef13cf2b": {
+      "input_digest": "6e9edace87eba403cc8c0d5884dac561f642622d1814d1a54f16550dc1a60378",
+      "batch": 22,
+      "unanchored": 0,
+      "findings": []
+    },
+    "fcd9fcd9a5b443ae505382c08fe703a90adb35a8": {
+      "input_digest": "e1c5672abe41a9e5fea618257d15f829b38acd7f08fa991b0fa54d4bee6564d1",
+      "batch": 22,
+      "unanchored": 0,
+      "findings": []
+    },
+    "e0a0ef00767fa2c0dffb34ff782cf21f0f2862dd": {
+      "input_digest": "128140c3251e82cd604deae6844b22e7072af9a51505da20000d400dead25ca7",
+      "batch": 23,
+      "unanchored": 0,
+      "findings": []
+    },
+    "ffdf407fdfe1a5738159b989eb2df190ed780448": {
+      "input_digest": "2a65ae16c2f4e214b59768bc2ff9e7328c6aa0a11ed458ff6c7b365f9723aff2",
+      "batch": 24,
+      "unanchored": 0,
+      "findings": []
+    },
+    "1407ecbb104fa9d9bf40ddb33650116db56b859b": {
+      "input_digest": "b9e2620a0323731e7db589000d61d1ff958b689cbacee33c27881c6b365e3dd2",
+      "batch": 3,
+      "unanchored": 0,
+      "findings": []
+    },
+    "21766a7340d3e6b745c5311e1f8769f4a8db3fa1": {
+      "input_digest": "199bf282ef7475d91343425ff9ee6556db6326cc487b1a509800473dd2e5c040",
+      "batch": 3,
+      "unanchored": 0,
+      "findings": []
+    },
+    "2ff5c5a2df0ba40f4ec44cd91b9ffeef8ae67014": {
+      "input_digest": "b1380ba718949fffd4581193d9c8a138a4cba41468604282eefa6fe2c8b5c7b9",
+      "batch": 3,
+      "unanchored": 0,
+      "findings": []
+    },
+    "369eb115dafb319df3200c5f5619d7b877825ea0": {
+      "input_digest": "8260d8ada0d5eba86a89662eb3c4ac80bae7c82c582a55520cdc64c22025fb5f",
+      "batch": 3,
+      "unanchored": 0,
+      "findings": []
+    },
+    "80a25928f55e3243d6b4ea027c9f74638f7052c0": {
+      "input_digest": "b66bec02742ab0c83aaec36b94b437d944f4c599b9f8c177cfa8d8edea368931",
+      "batch": 13,
+      "unanchored": 0,
+      "findings": []
+    },
+    "8533c966b84783718e74286aa7b098f3ff1e9221": {
+      "input_digest": "3697423780bb4c2ce298658f5ccfa286f410dea3fa3d9f178b66092c7e62d512",
+      "batch": 13,
+      "unanchored": 0,
+      "findings": []
+    },
+    "8a5e4bdb7f40bfbd8f6f0f6f22479e6f0f190da1": {
+      "input_digest": "ae926c4ccf42fe624cd0072ff5983a078746dbd1e9327cd621abb9e0835f20c3",
+      "batch": 13,
+      "unanchored": 0,
+      "findings": []
+    },
+    "9e95111c8169a34f22fbd64fa122364fcc8a7b4c": {
+      "input_digest": "e1b900c6e70e18cdff5a5954a74a297dfcfb07abfd91d07dfe9a5b2523ada34b",
+      "batch": 13,
+      "unanchored": 0,
+      "findings": []
+    },
+    "aa8c480086052d4c2a64490d3214e67b7c6e674b": {
+      "input_digest": "2f08749abaad327d142cf1192680f5555072553db5f5f7de911b1b2613411e7c",
+      "batch": 13,
+      "unanchored": 0,
+      "findings": []
+    },
+    "3594836cd9e64b6c98f008ee7e25614de7d9db68": {
+      "input_digest": "699250420152eb9cd9b3c441b0528af14e9e178c5464a89162ed419c963e5e24",
+      "batch": 3,
+      "unanchored": 0,
+      "findings": [],
+      "verifier_model": "openai/gpt-oss-20b"
+    },
+    "734ee3a126ebf888de6ac5a8a04d57f1cadb21bf": {
+      "input_digest": "d572d07e6a6661b52553c0bf7087e5039e1a6ac53c3d195e0421a6b24969ffd5",
+      "batch": 10,
+      "unanchored": 0,
+      "findings": [],
+      "verifier_model": "openai/gpt-oss-20b"
+    },
+    "86c2172b2c3c6bfc0463dda18419ce024ba871cf": {
+      "input_digest": "0d163005cb58008b60e61abab949763ee1f57ba5aa87b5086ac2b4fdeb3401bb",
+      "batch": 12,
+      "unanchored": 0,
+      "findings": [
+        {
+          "id": 0,
+          "kept": true,
+          "reviewer": "logic",
+          "line": 274,
+          "title": "Incorrect cache limit for negative step",
+          "fingerprint": "b6e563fb50b344cf25207ed648e15d6253cc4e4b5d13bae7c61e2a96dd5453b1",
+          "label": "false",
+          "evidence": "Index 100 requires caching 101 elements, so the example and proposed bound are wrong. The reference defect is the separate full-cache branch for an omitted stop, which the diagnosis does not identify."
+        }
+      ],
+      "verifier_model": "openai/gpt-oss-20b"
+    },
+    "97b7b1a7ccae85e81eacae851238811e88929985": {
+      "input_digest": "5b4d08d9f6b77ca86f80f6a2053419f7738f200477ad3e6dd87dcdf8049821a3",
+      "batch": 15,
+      "unanchored": 0,
+      "findings": [
+        {
+          "id": 0,
+          "kept": true,
+          "reviewer": "logic",
+          "line": 71,
+          "title": "Incorrect split for space-separated ISO strings",
+          "fingerprint": "d614bf7480bd25affd34bdbd44af4aafd349e9eb0e9332b130aa2c5828728a3e",
+          "label": "false",
+          "evidence": "The split can produce an empty date_string but that variable is unused. The finding assumes leading whitespace must parse. Arrow explicitly requires a ParserError on that space-separated input in ca1bb57."
+        }
+      ],
+      "verifier_model": "openai/gpt-oss-20b"
+    },
+    "9c4dfdaebe0e6b2aabc566eb81f6f10eb5cd6ea1": {
+      "input_digest": "71312f03c2614095b0966262fc4809a38bfb73c6fad91a31c52dee64428636f8",
+      "batch": 15,
+      "unanchored": 0,
+      "findings": []
+    },
+    "b17bcf748ebe63b557531b6663606dabaf3bfc03": {
+      "input_digest": "789dcba9214c1d2bff6bb2130c442b54bcca37d1ac5a549fffef066ef752de06",
+      "batch": 15,
+      "unanchored": 0,
+      "findings": []
+    },
+    "b28d9ad895a1b2ef066c0b689b96bc50498554ba": {
+      "input_digest": "d1f69ce13ed2cbc3f3ef65a3278e081b6573378aeb59a769dfdd1f1cb29556b6",
+      "batch": 15,
+      "unanchored": 0,
+      "findings": []
+    },
+    "bf3b6673e4d28e19333464f5a662bef3bd564263": {
+      "input_digest": "d23cecd8ccd62f1c6386ffff71756d3bbde1f90b93f644eb173bdf6a33d71ba4",
+      "batch": 15,
+      "unanchored": 0,
+      "findings": []
+    },
+    "b625654063f03936c65f33d1f5025376f57f4a06": {
+      "input_digest": "7856b2bf27dd3c872d6d5e0ec38021656f9f2a70d6774688b833e5d93bbbf827",
+      "batch": 19,
+      "unanchored": 0,
+      "findings": []
+    },
+    "c27dbd8d03e3b4f0c632871fce60993b98ae1c37": {
+      "input_digest": "2d8806d9922c76cb444454442d9c062cc4b32f213ad04aee18ec3d74b5e3a72e",
+      "batch": 19,
+      "unanchored": 0,
+      "findings": []
+    },
+    "d8188245fb04230ca8cd4ad8fafe2f263ffe6b6c": {
+      "input_digest": "6626165d81de6b7c90d206442cff8090fbf4af8b1371e2011121100e1712c3ef",
+      "batch": 19,
+      "unanchored": 0,
+      "findings": [
+        {
+          "id": 0,
+          "kept": true,
+          "reviewer": "logic",
+          "line": 721,
+          "title": "Incorrect 12-hour clock format",
+          "fingerprint": "01396b6aa7e14d892f7756772424741bccf7d0094b18ea21ebd6f62f478610e8",
+          "label": "false",
+          "evidence": "The k field uses a 1\u201324 clock. Hour 13 should remain 13, not become 1 as claimed. The +1 error is real but pre-existing, and Babel 0513523 corrects it by preserving the hour."
+        }
+      ],
+      "verifier_model": "openai/gpt-oss-20b"
+    },
+    "def2dabea858b6ecb84ee0c52e6e07929f2c409c": {
+      "input_digest": "f6d770fec729c871e342433da073236934366a160d6defd2ae799390658bb1ea",
+      "batch": 19,
+      "unanchored": 0,
+      "findings": []
+    },
+    "ea1ccab5c25e7eaf73af29b76b6066f0039be599": {
+      "input_digest": "339c69f9bc927b8a906872bae0c751453e48488945ce56398fdbbab78f96eb97",
+      "batch": 19,
+      "unanchored": 0,
+      "findings": [],
+      "verifier_model": "openai/gpt-oss-20b"
+    }
+  }
+}

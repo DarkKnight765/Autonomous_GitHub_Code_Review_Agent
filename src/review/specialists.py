@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field
 from src.rag.repository import caller_breaks
 from src.review.context import encoding, local_helpers, matching_tests, source_context, trim
 from src.review.prompts import CHUNK_REVIEW_SYSTEM
+from src.review.python_checks import python_findings
 from src.review.suggestions import no_op_suggestion
 
 FOCUS = {
@@ -248,7 +249,20 @@ def verify(state, *, complete=None):
         if verdict.keep and verdict.confidence >= float(os.getenv("MIN_CONFIDENCE", "0.8")):
             findings.append({**item, "confidence": verdict.confidence, "evidence": verdict.reason})
             seen.add(key)
-    return {"findings": findings, "errors": errors}
+    return {"findings": with_python_checks(state, findings), "errors": errors}
+
+
+def with_python_checks(state, findings):
+    """Preserve verified results and add at most one diagnosis per new line."""
+    merged = list(findings)
+    seen = {(f["file"], f["line"]) for f in merged}
+    threshold = float(os.getenv("MIN_CONFIDENCE", "0.8"))
+    for finding in python_findings(state):
+        key = (finding["file"], finding["line"])
+        if key not in seen and finding["confidence"] >= threshold:
+            merged.append(finding)
+            seen.add(key)
+    return merged
 
 
 def allow_reuse(text):

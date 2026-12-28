@@ -1,0 +1,724 @@
+[
+  {
+    "repo": "python-babel/babel",
+    "path": "babel/dates.py",
+    "sha": "01a8afa2bdf31e8678670a786397ef224a2d70b5",
+    "test": "tests/test_dates.py"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/time.py",
+    "sha": "039765452e2808aed991ee1698b6f7d362e95f15",
+    "test": "tests/test_time.py"
+  },
+  {
+    "repo": "python-babel/babel",
+    "path": "babel/numbers.py",
+    "sha": "05df10fd1474e929793183c3b0ffa28251df79eb",
+    "test": "tests/test_numbers.py",
+    "fix": "3594836cd9e64b6c98f008ee7e25614de7d9db68",
+    "contract": "Compact decimals must use the special singular form for an exact thousand in French."
+  },
+  {
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "sha": "06847da9126a99c88bf347adf213d33bfe4e4af2",
+    "test": "tests/test_defaults.py",
+    "fix": "5850ef97230f84c74d0234ab0f30f23b398a6eee",
+    "contract": "A callable used as the flag value must survive default=True without being called."
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "08dca284ba5446a026afdc34067b658f9da989eb",
+    "test": "tests/test_more.py"
+  },
+  {
+    "repo": "dateutil/dateutil",
+    "path": "dateutil/rrule.py",
+    "sha": "0a7aabb1a3c348699488039fe0a0f19e6dae0b96",
+    "test": "dateutil/test/test.py"
+  },
+  {
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "sha": "0be2bd385064053bb75f92db317de128db729d52",
+    "test": "tests/test_options.py"
+  },
+  {
+    "repo": "dateutil/dateutil",
+    "path": "dateutil/tz/tz.py",
+    "sha": "0be9dba6b58071aabc6e5be38957184b108b2801",
+    "test": "dateutil/test/test_tz.py"
+  },
+  {
+    "repo": "pallets/click",
+    "path": "src/click/exceptions.py",
+    "sha": "0cd28d6548f92e46396e0ffdd19ec5ea75b4b5e4",
+    "test": "tests/test_formatting.py"
+  },
+  {
+    "repo": "dateutil/dateutil",
+    "path": "dateutil/parser/_parser.py",
+    "sha": "110a09b4ad46fb87ae858a14bfb5a6b92557b01d",
+    "test": "dateutil/test/test_parser.py"
+  },
+  {
+    "repo": "pallets/click",
+    "path": "click/types.py",
+    "sha": "1407ecbb104fa9d9bf40ddb33650116db56b859b",
+    "test": "tests/test_options.py"
+  },
+  {
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "sha": "1458800409ed12076f18451889b0857db36aa522",
+    "test": "tests/test_options.py"
+  },
+  {
+    "repo": "pallets/click",
+    "path": "click/core.py",
+    "sha": "1646647ed4e90183d074d0387b59ffee8bd2bc2f",
+    "test": "tests/test_options.py"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+    "test": "tests/test_more.py"
+  },
+  {
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "sha": "1b524bb30d0bd39528369c7029b9296e7663cf19",
+    "test": "tests/test_options.py",
+    "fix": "0be2bd385064053bb75f92db317de128db729d52",
+    "contract": "Missing options without a configured environment variable must omit the environment hint."
+  },
+  {
+    "repo": "arrow-py/arrow",
+    "path": "arrow/arrow.py",
+    "sha": "203dbcb4801adbb89754ddc223023d56a71843b2",
+    "test": "tests/arrow_tests.py"
+  },
+  {
+    "repo": "dateutil/dateutil",
+    "path": "dateutil/rrule.py",
+    "sha": "21766a7340d3e6b745c5311e1f8769f4a8db3fa1",
+    "test": "dateutil/test/test.py",
+    "fix": "0a7aabb1a3c348699488039fe0a0f19e6dae0b96",
+    "contract": "Providing both count and until must emit a warning without stopping iteration."
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "22cf656cc0458cfcee2286c0a02369da000023ad",
+    "test": "tests/test_more.py"
+  },
+  {
+    "repo": "python-babel/babel",
+    "path": "babel/core.py",
+    "sha": "27e7303549831c84ffda090ec51204b214407e96",
+    "test": "tests/test_core.py"
+  },
+  {
+    "repo": "arrow-py/arrow",
+    "path": "arrow/arrow.py",
+    "sha": "28c749fe89c3b0b6456a21e7f79fb4d383390145",
+    "test": "tests/arrow_tests.py"
+  },
+  {
+    "repo": "dateutil/dateutil",
+    "path": "dateutil/parser/isoparser.py",
+    "sha": "2ac5012d90a69acf2d64dc2d949084dcc046f9d9",
+    "test": "dateutil/test/test_isoparser.py"
+  },
+  {
+    "repo": "dateutil/dateutil",
+    "path": "dateutil/parser.py",
+    "sha": "2b1fad77467a036f88156dca73647a48f5bff9d0",
+    "test": "dateutil/test/test_parser.py"
+  },
+  {
+    "repo": "dateutil/dateutil",
+    "path": "dateutil/parser.py",
+    "sha": "2d42e046d55b9fbbc0a2f41ce83fb8ec5de2d28b",
+    "test": "dateutil/test/test_parser.py",
+    "fix": "e875887d5ab8ae99021ebadd3abb0b19430d4fce",
+    "contract": "Parsing 2015 09 25 with dayfirst must not treat 25 as a month."
+  },
+  {
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "sha": "2dafcfd70fe882816a9f6e40947b5088635ba34f",
+    "test": "tests/test_arguments.py"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "2ff5c5a2df0ba40f4ec44cd91b9ffeef8ae67014",
+    "test": "tests/test_more.py"
+  },
+  {
+    "repo": "dateutil/dateutil",
+    "path": "dateutil/parser/isoparser.py",
+    "sha": "34410949dcaf8492b84b403810d879600389362e",
+    "test": "dateutil/test/test_isoparser.py",
+    "fix": "2ac5012d90a69acf2d64dc2d949084dcc046f9d9",
+    "contract": "An invalid ISO date must be displayed as text without a bytes prefix."
+  },
+  {
+    "repo": "python-babel/babel",
+    "path": "babel/numbers.py",
+    "sha": "3594836cd9e64b6c98f008ee7e25614de7d9db68",
+    "test": "tests/test_numbers.py"
+  },
+  {
+    "repo": "arrow-py/arrow",
+    "path": "arrow/arrow.py",
+    "sha": "369eb115dafb319df3200c5f5619d7b877825ea0",
+    "test": "tests/arrow_tests.py"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/recipes.py",
+    "sha": "382751c46363a377273d961686568bb3de8be32f",
+    "test": "tests/test_recipes.py"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/number.py",
+    "sha": "38c99686b9c9e211a3e27c5e1ad99bfdc8e82f04",
+    "test": "tests/test_number.py",
+    "fix": "ca892b368a535a79cc5e2181d052245b94fd6652",
+    "contract": "Rounding 10**24 - 1 must carry into septillions despite floating-point precision."
+  },
+  {
+    "repo": "dateutil/dateutil",
+    "path": "src/dateutil/tz/_tzfile.py",
+    "sha": "393c770c418401bde68bf3d457f1545f5aa11e34",
+    "test": "tests/test_tzfile.py"
+  },
+  {
+    "repo": "arrow-py/arrow",
+    "path": "arrow/arrow.py",
+    "sha": "3bc0027d3b44fcaddae44f9abd760c63c0e92c82",
+    "test": "tests/arrow_tests.py"
+  },
+  {
+    "repo": "python-babel/babel",
+    "path": "babel/messages/extract.py",
+    "sha": "3c8281380e9d80cadcfa442a4405f4072cafceda",
+    "test": "babel/messages/tests/extract.py"
+  },
+  {
+    "repo": "python-babel/babel",
+    "path": "babel/messages/extract.py",
+    "sha": "3d4b03f8b80aa71845047a3ec87b4ca632fe5f60",
+    "test": "tests/messages/test_extract.py"
+  },
+  {
+    "repo": "arrow-py/arrow",
+    "path": "arrow/arrow.py",
+    "sha": "403c29fd48b1a5f306f6523b6c82faf0f78d22b2",
+    "test": "tests/test_arrow.py"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "42e1dac4208516ccd55a16fe554e1714b6b42079",
+    "test": "tests/test_more.py"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/number.py",
+    "sha": "4304f46cf465501a21cea65e6f5879b3b1f6d327",
+    "test": "tests/test_number.py"
+  },
+  {
+    "repo": "arrow-py/arrow",
+    "path": "arrow/arrow.py",
+    "sha": "4737f4caeedc8ee2f172284ef76b2d8cecf85445",
+    "test": "tests/arrow_tests.py",
+    "fix": "3bc0027d3b44fcaddae44f9abd760c63c0e92c82",
+    "contract": "A month plus 15 days must retain the two-month minimum in the months branch."
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/time.py",
+    "sha": "49f2cd1b8b73e4b63aac5a84b07afcb92c3ca0b7",
+    "test": "tests/test_time.py"
+  },
+  {
+    "repo": "arrow-py/arrow",
+    "path": "arrow/arrow.py",
+    "sha": "4a80ac624741ea225d0a2e6eb515847456ffa551",
+    "test": "tests/arrow_tests.py"
+  },
+  {
+    "repo": "pallets/click",
+    "path": "src/click/termui.py",
+    "sha": "4aff02676c0d9628e095731c124b647ed256ee5a",
+    "test": "tests/test_utils.py",
+    "fix": "8533c966b84783718e74286aa7b098f3ff1e9221",
+    "contract": "An empty prompt suffix must not append a space."
+  },
+  {
+    "repo": "dateutil/dateutil",
+    "path": "dateutil/parser/isoparser.py",
+    "sha": "4ec670db17ff9bf9eabc1fc5eecf6815a55641a5",
+    "test": "dateutil/test/test_isoparser.py"
+  },
+  {
+    "repo": "pallets/click",
+    "path": "click/parser.py",
+    "sha": "4fd19ce097576072020084a61b6172bfb9b07f26",
+    "test": "tests/test_arguments.py"
+  },
+  {
+    "repo": "dateutil/dateutil",
+    "path": "dateutil/rrule.py",
+    "sha": "55bd85093e77eff7c8a2b974a9c8666f92d01d0a",
+    "test": "dateutil/test/test.py"
+  },
+  {
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "sha": "5850ef97230f84c74d0234ab0f30f23b398a6eee",
+    "test": "tests/test_defaults.py"
+  },
+  {
+    "repo": "arrow-py/arrow",
+    "path": "arrow/arrow.py",
+    "sha": "587af5fbe949e18d60387b0b7cb1e14855e85401",
+    "test": "tests/test_arrow.py"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "5a2c25c16959fce1749a6aa1d9555e15c7ad9dd1",
+    "test": "more_itertools/tests/test_more.py"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "5c4d991783f65e031af28ae709501ac5aca5bc3f",
+    "test": "tests/test_more.py",
+    "fix": "def2dabea858b6ecb84ee0c52e6e07929f2c409c",
+    "contract": "only must raise the supplied false-valued exception on a second item.",
+    "targeted": true
+  },
+  {
+    "repo": "python-babel/babel",
+    "path": "babel/messages/checkers.py",
+    "sha": "5f117b2689573aa98acc8a47108c49b99f4d1394",
+    "test": "tests/messages/test_checkers.py"
+  },
+  {
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "sha": "61f8101f4e0d02cb902ef17853fa35ad88185265",
+    "test": "tests/test_options.py",
+    "fix": "1458800409ed12076f18451889b0857db36aa522",
+    "contract": "Help must handle a default object whose equality rejects strings."
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "63be5d20d3b6b9fc63d92487d89eee9ae14d3c21",
+    "test": "tests/test_more.py",
+    "fix": "def2dabea858b6ecb84ee0c52e6e07929f2c409c",
+    "contract": "one must raise the supplied false-valued exception for too many or too few items.",
+    "targeted": true
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "69dbc3392928afe1cc892a387bf0e721522f21c2",
+    "test": "tests/test_more.py"
+  },
+  {
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "sha": "6c1eabae3bc08fba81f8b18f8a9111a93f2b0107",
+    "test": "tests/test_utils.py"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/time.py",
+    "sha": "6ed367fbeee9bfc4250789b5e47b1011c99a46b6",
+    "test": "tests/test_time.py"
+  },
+  {
+    "repo": "python-babel/babel",
+    "path": "babel/core.py",
+    "sha": "72e2adf123dda49938c6fc6ca2de46f24e6aa046",
+    "test": "tests/test_core.py"
+  },
+  {
+    "repo": "arrow-py/arrow",
+    "path": "arrow/formatter.py",
+    "sha": "734ee3a126ebf888de6ac5a8a04d57f1cadb21bf",
+    "test": "tests/formatter_tests.py"
+  },
+  {
+    "repo": "python-babel/babel",
+    "path": "babel/dates.py",
+    "sha": "77b35a7eca5268e1e87c7e9c49f98088bd0223c2",
+    "test": "babel/tests/dates.py"
+  },
+  {
+    "repo": "python-babel/babel",
+    "path": "babel/dates.py",
+    "sha": "77bdd38f73f831956ee9e51924fd9e19ebfcb0d7",
+    "test": "babel/tests/dates.py"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/time.py",
+    "sha": "7abebbadf1011eca40ccc597de298b66bb3619a5",
+    "test": "tests/test_time.py"
+  },
+  {
+    "repo": "dateutil/dateutil",
+    "path": "dateutil/parser/_parser.py",
+    "sha": "7aded5521bf6b6428986f616abf9fa77fd50cf97",
+    "test": "dateutil/test/test_parser.py",
+    "fix": "110a09b4ad46fb87ae858a14bfb5a6b92557b01d",
+    "contract": "ParserError repr must preserve the format string and its separate arguments."
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "7c8576f395c3e196d214c63064fe9e155d62617f",
+    "test": "more_itertools/tests/test_more.py"
+  },
+  {
+    "repo": "arrow-py/arrow",
+    "path": "arrow/arrow.py",
+    "sha": "7e6cb3652d7693b9d5f051e08eec04842425172b",
+    "test": "tests/arrow_test.py"
+  },
+  {
+    "repo": "arrow-py/arrow",
+    "path": "arrow/arrow.py",
+    "sha": "80a25928f55e3243d6b4ea027c9f74638f7052c0",
+    "test": "tests/arrow_tests.py"
+  },
+  {
+    "repo": "pallets/click",
+    "path": "src/click/termui.py",
+    "sha": "8533c966b84783718e74286aa7b098f3ff1e9221",
+    "test": "tests/test_utils.py"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "86c2172b2c3c6bfc0463dda18419ce024ba871cf",
+    "test": "tests/test_more.py",
+    "fix": "69dbc3392928afe1cc892a387bf0e721522f21c2",
+    "contract": "The reverse slice [5::-1] must not read past the sixth input item."
+  },
+  {
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "sha": "884af5c20fdc95c9c7352df35c37273391464fb9",
+    "test": "tests/test_options.py"
+  },
+  {
+    "repo": "arrow-py/arrow",
+    "path": "arrow/arrow.py",
+    "sha": "8a17b3c374f5f7246708e1bc0be4db039e07459b",
+    "test": "tests/arrow_test.py"
+  },
+  {
+    "repo": "python-babel/babel",
+    "path": "babel/dates.py",
+    "sha": "8a5e4bdb7f40bfbd8f6f0f6f22479e6f0f190da1",
+    "test": "tests/test_dates.py",
+    "fix": "d4069ee0d6ce4666d5491901395de254ac55d3c6",
+    "contract": "Alternate hour and month symbols must reach the fallback even when h or m is absent."
+  },
+  {
+    "repo": "dateutil/dateutil",
+    "path": "src/dateutil/rrule.py",
+    "sha": "950abb6d1602a87d590a6ce2d139517b96c7603b",
+    "test": "tests/test_rrule.py"
+  },
+  {
+    "repo": "arrow-py/arrow",
+    "path": "arrow/parser.py",
+    "sha": "97b7b1a7ccae85e81eacae851238811e88929985",
+    "test": "tests/parser_tests.py"
+  },
+  {
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "sha": "9c4dfdaebe0e6b2aabc566eb81f6f10eb5cd6ea1",
+    "test": "tests/test_commands.py"
+  },
+  {
+    "repo": "pallets/click",
+    "path": "click/core.py",
+    "sha": "9da1791476fe79ce77aa7a2a2db370c91a455251",
+    "test": "tests/test_arguments.py"
+  },
+  {
+    "repo": "dateutil/dateutil",
+    "path": "dateutil/parser/_parser.py",
+    "sha": "9e95111c8169a34f22fbd64fa122364fcc8a7b4c",
+    "test": "dateutil/test/test_parser.py"
+  },
+  {
+    "repo": "python-babel/babel",
+    "path": "babel/messages/frontend.py",
+    "sha": "9edb9a0309270e23a9a8f62d226ef8e8ef04fe26",
+    "test": "tests/messages/test_frontend.py"
+  },
+  {
+    "repo": "python-babel/babel",
+    "path": "babel/core.py",
+    "sha": "a2fecc9d34c4d1cdeacd64350d9b09e74c0fef2d",
+    "test": "tests/test_lists.py"
+  },
+  {
+    "repo": "arrow-py/arrow",
+    "path": "arrow/locales.py",
+    "sha": "a86153abac58c48ca51db0f29a52076bf0aced57",
+    "test": "tests/locales_tests.py"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "aa8c480086052d4c2a64490d3214e67b7c6e674b",
+    "test": "tests/test_more.py"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/number.py",
+    "sha": "ab605bad6db8da61da22950e617fd9f68e4683ae",
+    "test": "tests/test_time.py"
+  },
+  {
+    "repo": "dateutil/dateutil",
+    "path": "dateutil/relativedelta.py",
+    "sha": "acb07a27b724848fe1433efbc031682ad5133787",
+    "test": "dateutil/test/test.py"
+  },
+  {
+    "repo": "pallets/click",
+    "path": "click/core.py",
+    "sha": "b0c7523494a9f2f7a7be43ee8a8b22157a33b696",
+    "test": "tests/test_arguments.py"
+  },
+  {
+    "repo": "python-babel/babel",
+    "path": "babel/numbers.py",
+    "sha": "b17bcf748ebe63b557531b6663606dabaf3bfc03",
+    "test": "babel/tests/numbers.py"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/time.py",
+    "sha": "b28d9ad895a1b2ef066c0b689b96bc50498554ba",
+    "test": "tests/test_time.py"
+  },
+  {
+    "repo": "arrow-py/arrow",
+    "path": "arrow/arrow.py",
+    "sha": "b2b90d4339abcc1b1cbacf14a5306a39ad5a6e24",
+    "test": "tests/arrow_tests.py",
+    "fix": "4a80ac624741ea225d0a2e6eb515847456ffa551",
+    "contract": "Hourly spans starting at 03:30 must start at 03:00 on that date."
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/time.py",
+    "sha": "b48b37b187682ccc55b28ed1b7cfaa853dbca72f",
+    "test": "tests/test_time.py"
+  },
+  {
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "sha": "b5464b7e065bdfd952b1532880941f1be07e4e2b",
+    "test": "tests/test_options.py",
+    "fix": "884af5c20fdc95c9c7352df35c37273391464fb9",
+    "contract": "An explicit bool type must not prevent deriving the correct flag value."
+  },
+  {
+    "repo": "pallets/click",
+    "path": "click/_termui_impl.py",
+    "sha": "b625654063f03936c65f33d1f5025376f57f4a06",
+    "test": "tests/test_utils.py"
+  },
+  {
+    "repo": "python-babel/babel",
+    "path": "babel/messages/catalog.py",
+    "sha": "b75ad04c265467bba93b3347a0ca21218f4bdd6c",
+    "test": "tests/messages/frontend/test_concat.py"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "humanize/number.py",
+    "sha": "b80c81e557fa45603de198d1d9b71e638eaaf181",
+    "test": "tests/number.py"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/time.py",
+    "sha": "bc2354075406d2cceaea1b56da7c0022c3ccb26e",
+    "test": "tests/test_time.py"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/recipes.py",
+    "sha": "bf3b6673e4d28e19333464f5a662bef3bd564263",
+    "test": "tests/test_recipes.py"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "c0ed9d187906d202b9276a0750b3c377584cb75f",
+    "test": "tests/test_more.py"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "humanize/filesize.py",
+    "sha": "c27dbd8d03e3b4f0c632871fce60993b98ae1c37",
+    "test": "tests/filesize.py"
+  },
+  {
+    "repo": "dateutil/dateutil",
+    "path": "dateutil/tz/_common.py",
+    "sha": "c8cad17cae6dc4918f18019cb69191104a6cb543",
+    "test": "dateutil/test/test_tz.py"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/number.py",
+    "sha": "ca892b368a535a79cc5e2181d052245b94fd6652",
+    "test": "tests/test_number.py"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/i18n.py",
+    "sha": "cca5a74aa21d115a006f72d0d9f9a9cac6510c6e",
+    "test": "tests/test_i18n.py"
+  },
+  {
+    "repo": "pallets/click",
+    "path": "click/core.py",
+    "sha": "ce1a41861ddad45659bb1e8bfe2d493d90a1b483",
+    "test": "tests/test_arguments.py"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "cea037c7863034f6db912880878fcc6c733c64c2",
+    "test": "tests/test_more.py"
+  },
+  {
+    "repo": "python-babel/babel",
+    "path": "babel/dates.py",
+    "sha": "d4069ee0d6ce4666d5491901395de254ac55d3c6",
+    "test": "tests/test_dates.py"
+  },
+  {
+    "repo": "python-babel/babel",
+    "path": "babel/dates.py",
+    "sha": "d8188245fb04230ca8cd4ad8fafe2f263ffe6b6c",
+    "test": "babel/tests/dates.py"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/i18n.py",
+    "sha": "d906c7d4efea0b9baee5043fc4aad9aaef13cf2b",
+    "test": "tests/test_i18n.py"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "dee080e17b6f9130c3e381f49578caa258e08a36",
+    "test": "tests/test_more.py"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "sha": "def2dabea858b6ecb84ee0c52e6e07929f2c409c",
+    "test": "tests/test_more.py"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/filesize.py",
+    "sha": "e0a0ef00767fa2c0dffb34ff782cf21f0f2862dd",
+    "test": "tests/test_time.py"
+  },
+  {
+    "repo": "dateutil/dateutil",
+    "path": "dateutil/parser.py",
+    "sha": "e875887d5ab8ae99021ebadd3abb0b19430d4fce",
+    "test": "dateutil/test/test_parser.py"
+  },
+  {
+    "repo": "arrow-py/arrow",
+    "path": "arrow/factory.py",
+    "sha": "ea1ccab5c25e7eaf73af29b76b6066f0039be599",
+    "test": "tests/factory_tests.py"
+  },
+  {
+    "repo": "dateutil/dateutil",
+    "path": "dateutil/parser.py",
+    "sha": "eaa733bf8a612218aba61b5cd6cbb70865992089",
+    "test": "dateutil/test/test_parser.py"
+  },
+  {
+    "repo": "dateutil/dateutil",
+    "path": "dateutil/rrule.py",
+    "sha": "ec1cc0708ee20302143cb308c0af81ea31fa3c63",
+    "test": "dateutil/test/test_rrule.py"
+  },
+  {
+    "repo": "arrow-py/arrow",
+    "path": "arrow/arrow.py",
+    "sha": "ec96b0b7c07150a526cbc5b0b05e4db5533010cc",
+    "test": "tests/arrow_tests.py"
+  },
+  {
+    "repo": "python-babel/babel",
+    "path": "babel/support.py",
+    "sha": "eccab7afd7b8846b35b91742b2e30f7ceda1da97",
+    "test": "babel/tests/support.py"
+  },
+  {
+    "repo": "python-babel/babel",
+    "path": "babel/core.py",
+    "sha": "ed4595bb6a60dec283491d3176f1e4c8c3a892ba",
+    "test": "tests/test_core.py",
+    "fix": "27e7303549831c84ffda090ec51204b214407e96",
+    "contract": "The empty locale error must hold a string, not a singleton tuple."
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/recipes.py",
+    "sha": "ed86a1528aa015f219f8d3385ea2ebd3f63a5212",
+    "test": "tests/test_recipes.py"
+  },
+  {
+    "repo": "arrow-py/arrow",
+    "path": "arrow/arrow.py",
+    "sha": "f9889fb5984f7b100028e900105bce91b19ef2ca",
+    "test": "tests/arrow_tests.py"
+  },
+  {
+    "repo": "dateutil/dateutil",
+    "path": "dateutil/tz/win.py",
+    "sha": "fcd9fcd9a5b443ae505382c08fe703a90adb35a8",
+    "test": "dateutil/test/test_tz.py"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/lists.py",
+    "sha": "ffdf407fdfe1a5738159b989eb2df190ed780448",
+    "test": "tests/test_lists.py"
+  }
+]
