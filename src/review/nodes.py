@@ -31,7 +31,8 @@ from src.review.specialists import account, memoized, signatures
 from src.review.state import ReviewState
 
 logger = logging.getLogger(__name__)
-_groq_slots = threading.BoundedSemaphore(2)
+# Keep free-tier retries from racing each other for the same token budget.
+_groq_slots = threading.BoundedSemaphore(max(1, int(os.getenv("GROQ_CONCURRENCY", "1"))))
 
 
 def call_llm(system: str, user: str) -> str:
@@ -64,16 +65,14 @@ def call_llm(system: str, user: str) -> str:
                         )
                         break
                     except APIStatusError as exc:
-                        wait = exc.response.headers.get("retry-after")
-                        if (
-                            attempt == 2
-                            or exc.status_code != 429
-                            or not wait
-                            or not wait.isdigit()
-                            or int(wait) > 65
-                        ):
+                        wait = exc.response.headers.get("retry-after", "")
+                        try:
+                            seconds = float(wait)
+                        except ValueError:
+                            seconds = 0
+                        if attempt == 2 or exc.status_code != 429 or not 0 < seconds <= 65:
                             raise
-                        time.sleep(int(wait) + 1)
+                        time.sleep(seconds + 1)
             account(response, model_id)
             return response.choices[0].message.content
 
@@ -401,11 +400,11 @@ def review_chunks(state: ReviewState) -> dict:
             logger.info(f"  📝 {file_path}: {len(findings)} findings")
 
         except json.JSONDecodeError as e:
-            logger.error(f"  ❌ Failed to parse model response for {file_path}: {e}")
-            errors.append(f"JSON parse error for {file_path}: {e}")
+            logger.error(f"  ❌ Failed to parse model response for {file_path}: {type(e).__name__}")
+            errors.append(f"JSON parse error for {file_path}: {type(e).__name__}")
         except Exception as e:
-            logger.error(f"  ❌ Review failed for {file_path}: {e}")
-            errors.append(f"Review error for {file_path}: {e}")
+            logger.error(f"  ❌ Review failed for {file_path}: {type(e).__name__}")
+            errors.append(f"Review error for {file_path}: {type(e).__name__}")
 
     logger.info(f"🤖 Review complete: {len(all_findings)} total findings")
 
@@ -656,6 +655,7 @@ def post_results(state: ReviewState) -> dict:
                         ReviewComment(
                             path=f.get("file", ""),
                             position=position,
+                            line=f.get("line"),
                             body=comment_body,
                         )
                     )
@@ -715,5 +715,5 @@ def post_results(state: ReviewState) -> dict:
         logger.error(f"❌ Failed to post results: {type(e).__name__}")
         return {
             "review_posted": False,
-            "errors": [f"Failed to post results: {e}"],
+            "errors": [f"Failed to post results: {type(e).__name__}"],
         }

@@ -120,7 +120,9 @@ def analyze(state, focus):
                     "title": state.get("pr_metadata", {}).get("title", "")[:180],
                 }
                 result = nodes.call_llm(system=system, user=json.dumps(data, ensure_ascii=False))
-                for item in Answer.model_validate(parse(result)).findings:
+                answer = Answer.model_validate(parse(result))
+                allow_reuse(result)
+                for item in answer.findings:
                     anchor = nodes._find_added_line(chunk, item.line, item.source_line)
                     if not anchor:
                         continue
@@ -161,18 +163,27 @@ def signatures(state):
     return problems
 
 
+def repeats_contract(item, callers):
+    """Suppress a second missing-argument diagnosis at a cited call site."""
+    if f"{item['file']}:{item['line']}" not in callers:
+        return False
+    diagnosis = item["title"] + " " + item["body"]
+    return bool(re.search(r"\b(argument|parameter)s?\b|\barity\b|\bTypeError\b", diagnosis, re.I))
+
+
 def verify(state):
     from src.review import nodes
 
     if state.get("errors"):
         return {"findings": []}
     findings = signatures(state)
+    callers = {f["evidence"] for f in findings}
     seen = {(f["file"], f["line"]) for f in findings}
     errors = []
     for item in state.get("candidates", []):
         path = item["file"]
         key = (path, item["line"])
-        if key in seen:
+        if key in seen or repeats_contract(item, callers):
             continue
         text = state.get("file_contents", {}).get(path, "").splitlines()
         pos = item["line"] - 1
@@ -190,6 +201,7 @@ def verify(state):
                 user=json.dumps(data, ensure_ascii=False),
             )
             verdict = Verdict.model_validate(parse(response))
+            allow_reuse(response)
         except Exception as exc:
             errors.append(f"Validation failed for {path} ({type(exc).__name__})")
             continue
@@ -203,6 +215,13 @@ def verify(state):
             findings.append({**item, "confidence": verdict.confidence, "evidence": verdict.reason})
             seen.add(key)
     return {"findings": findings, "errors": errors}
+
+
+def allow_reuse(text):
+    """Only validated responses can be reused if a different branch fails."""
+    meter = usage.get()
+    if meter is not None:
+        meter.setdefault("validated", set()).add(text)
 
 
 def memoized(system, user, model, invoke):

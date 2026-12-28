@@ -63,6 +63,7 @@ class ReviewComment:
     path: str  # file path relative to repo root
     position: int  # line position in the diff (NOT the absolute line number)
     body: str  # markdown comment body
+    line: int | None = None  # absolute line on the PR head
 
 
 @dataclass
@@ -243,7 +244,7 @@ class GitHubReviewClient:
             comments.append(
                 {
                     "path": c.path,
-                    "position": c.position,
+                    **({"line": c.line, "side": "RIGHT"} if c.line else {"position": c.position}),
                     "body": c.body,
                 }
             )

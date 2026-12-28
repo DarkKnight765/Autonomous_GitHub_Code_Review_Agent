@@ -21,8 +21,8 @@ function review(row){
   d.append(s)
   const link=el('a','Open pull request ↗')
   link.href='https://github.com/'+row.repo+'/pull/'+row.pr
-  d.append(el('p',row.error||[(row.models||[]).join(', '),row.profile,(row.tokens_in||0)+' input tokens',
-    (row.tokens_out||0)+' output tokens',(row.cached||0)+' cache hits',row.index?.files?row.index.files+' files indexed':'',
+  d.append(el('p',[row.error,(row.models||[]).join(', '),row.profile,(row.tokens_in||0)+' input tokens',
+    (row.tokens_out||0)+' output tokens',(row.cached||0)+' cache hits',row.index?.unavailable?'Context unavailable':row.index?.files?row.index.files+' files indexed ('+row.index.reused+' reused)':'',
     row.estimated_usd!=null?'Est. $'+row.estimated_usd.toFixed(5):''].filter(Boolean).join(' · ')),link)
   ;(row.findings||[]).forEach((f,i)=>{
     const a=el('article')

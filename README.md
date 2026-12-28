@@ -1,10 +1,12 @@
 # AGCRA · Autonomous GitHub Code Review Agent
 
-[Review console](https://autonomous-github-code-review-agent.onrender.com/) · [Service health](https://autonomous-github-code-review-agent.onrender.com/health) · [Setup guide](docs/setup_guide.md) · [Earlier review example](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent/pull/4)
+[Review console](https://autonomous-github-code-review-agent.onrender.com/) · [Service health](https://autonomous-github-code-review-agent.onrender.com/health) · [Setup guide](docs/setup_guide.md) · [Live review example](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent/pull/7)
 
 AGCRA follows a pull request across files and posts a single review on the commit it inspected. A private GitHub App receives PR events. Four LangGraph branches review logic, security, performance and tests using Groq. A verification step checks each proposed comment against the changed line and surrounding code.
 
 ## What a review looks like
+
+[PR #7](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent/pull/7) exercises two deliberately broken pricing modules. The app identified a subtotal using addition instead of multiplication and a missing quantity at the checkout call site. This is a controlled integration example.
 
 Suppose a patch adds a required `currency` parameter to `quote_total(price, currency)`. An unchanged checkout module still calls `quote_total(99)`. The Python signature check can flag the changed declaration and cite the checkout file and line. Open the console as the owner to inspect the review, mark individual findings helpful or dismissed, and change repository rules for future reviews.
 

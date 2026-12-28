@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import os
+import re
 import time
 from contextlib import suppress
 
@@ -69,6 +70,28 @@ def report(state, meter, elapsed):
     }
 
 
+def failure_kind(errors):
+    """Surface the failing phase and exception class without storing input or API bodies."""
+    if not errors:
+        return "PublicationIncomplete"
+    first = errors[0]
+    stage = next(
+        (
+            phase
+            for prefix, phase in (
+                ("Could not fetch", "Source"),
+                ("Validation failed", "Validation"),
+                ("Summary generation", "Summary"),
+                ("Failed to post", "Publication"),
+            )
+            if first.startswith(prefix)
+        ),
+        "Analysis",
+    )
+    code = re.search(r"(?:\(|: )([A-Za-z]{1,40}(?:Error|Exception))\)?$", first)
+    return stage + " / " + (code.group(1) if code else "Incomplete")
+
+
 async def execute(db, job, settings):
     from src.review.graph import review_graph
 
@@ -103,12 +126,13 @@ async def execute(db, job, settings):
             }
             result = await asyncio.wait_for(review_graph.ainvoke(state), timeout=900)
             if result.get("errors") or not result.get("review_posted"):
+                error = failure_kind(result.get("errors"))
                 raise RuntimeError("Incomplete review")
             status = "done"
         except Superseded:
             status = "superseded"
         except Exception as exc:
-            error = type(exc).__name__
+            error = error or type(exc).__name__
             status = "queued" if job["attempts"] < 3 else "failed"
             logger.warning("Job %s: %s (%s)", job["id"], status, error)
         finally:
@@ -121,8 +145,10 @@ async def execute(db, job, settings):
         span.set_attribute("agcra.status", status)
         span.set_attribute("agcra.tokens", stats["tokens_in"] + stats["tokens_out"])
         await asyncio.to_thread(db.finish, job, status, stats, error)
-        if status == "done":
-            await asyncio.to_thread(db.save_cache, job["repo"], "responses", meter["fresh"])
+        valid = meter.get("validated", set())
+        reusable = {k: v for k, v in meter["fresh"].items() if status == "done" or v in valid}
+        if reusable:
+            await asyncio.to_thread(db.save_cache, job["repo"], "responses", reusable)
     return status
 
 

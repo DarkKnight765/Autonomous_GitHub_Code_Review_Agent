@@ -225,6 +225,54 @@ async def test_specialist_graph_reviews_once(db, monkeypatch, confidence, expect
         nodes.fetch_diff({**state, "expected_head": "old"})
 
 
+async def test_retry_keeps_only_validated_responses(db, monkeypatch):
+    from src.review.specialists import allow_reuse, memoized
+
+    settings = Settings(target_repo="org/repo", github_token="test")
+    db.enqueue("org/repo", 1, "head")
+
+    async def partial(state):
+        allow_reuse(memoized("logic", "diff", "model", lambda: '{"findings":[]}'))
+        memoized("tests", "diff", "model", lambda: "incomplete json")
+        return {"errors": ["tests review failed for private/path.py (RateLimitError)"]}
+
+    monkeypatch.setattr(review_graph, "ainvoke", partial)
+    assert await execute(db, db.claim(), settings) == "queued"
+    assert db.history(settings.repositories)[0]["error"] == "Analysis / RateLimitError"
+    assert list(db.cached("org/repo", "responses").values()) == ['{"findings":[]}']
+
+
+def test_signature_and_model_overlap(monkeypatch):
+    from src.review import specialists
+
+    signature = {"file": "api.py", "line": 3, "evidence": "calls.py:8"}
+    monkeypatch.setattr(specialists, "signatures", lambda state: [signature])
+    duplicate = {
+        "file": "calls.py",
+        "line": 8,
+        "title": "Missing required argument",
+        "body": "Provide the quantity",
+    }
+    assert specialists.verify({"candidates": [duplicate]})["findings"] == [signature]
+    other = {**duplicate, "title": "Invalid calculation", "body": "Check the subtotal"}
+    assert not specialists.repeats_contract(other, {"calls.py:8"})
+    assert not specialists.repeats_contract(duplicate, {"other.py:8"})
+
+
+def test_submission_uses_absolute_head_line():
+    from src.github_client.client import ReviewComment, ReviewSubmission
+
+    client = MagicMock()
+    submission = ReviewSubmission(
+        body="review", comments=[ReviewComment("example.py", 4, "finding", line=125)]
+    )
+    GitHubReviewClient.post_review(client, "org/repo", 1, submission)
+    args = client._get_pr.return_value.create_review.call_args.kwargs
+    assert args["comments"] == [
+        {"path": "example.py", "body": "finding", "line": 125, "side": "RIGHT"}
+    ]
+
+
 def test_no_text_has_no_score():
     result = nodes.generate_summary(
         {"repo": "org/repo", "pr_number": 1, "diff_chunks": [], "coverage": ["file.bin"]}
