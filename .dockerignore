@@ -15,3 +15,6 @@ scripts/regression_worker.py
 scripts/isolated_tests.py
 scripts/regression.Dockerfile
 scripts/score_regressions.py
+scripts/cloud_suite.py
+scripts/cloud_worker.py
+scripts/score_cloud.py

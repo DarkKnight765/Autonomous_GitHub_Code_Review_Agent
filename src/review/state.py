@@ -45,6 +45,7 @@ class ReviewState(TypedDict, total=False):
     profile: str
     contexts: dict
     index_stats: dict
+    execution: dict
     rules: dict
     coverage: list[str]
     candidates: Annotated[list[dict], _list_reducer]

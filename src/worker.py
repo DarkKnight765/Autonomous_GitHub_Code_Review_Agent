@@ -62,6 +62,7 @@ def report(state, meter, elapsed):
             for f in state.get("findings", [])
         ],
         "index": state.get("index_stats", {}),
+        "execution": state.get("execution", {}),
         "tokens_in": sum(x["input"] for x in requests),
         "tokens_out": sum(x["output"] for x in requests),
         "models": sorted({x["model"] for x in requests}),

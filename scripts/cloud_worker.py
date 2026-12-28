@@ -1,0 +1,211 @@
+"""Trusted main-branch entry point for the public AGCRA GitHub Actions worker."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import tempfile
+import time
+from pathlib import Path
+
+import httpx
+
+from scripts.cloud_suite import GENERATED, alerts, analyze
+from scripts.isolated_tests import SAFE_PATH, files_at, isolated
+from scripts.replay_history import git
+from src.execution_bridge import ENDPOINT, REPO, SERVICE, Anchor, Receipt, audience
+from src.review.generated import is_test
+
+
+def fetch(directory, repo, revisions):
+    """Only the two pinned public repositories. Never check out a PR or invoke its scripts."""
+    if repo not in (REPO, "pytoolz/toolz") or not all(
+        re.fullmatch(r"[0-9a-f]{40}", r) for r in revisions
+    ):
+        raise ValueError("Unexpected public source")
+    git(directory, "init", "--bare", "--quiet")
+    git(
+        directory,
+        "fetch",
+        "--quiet",
+        "--no-tags",
+        "--depth=2",
+        f"https://github.com/{repo}.git",
+        *revisions,
+    )
+
+
+def public_pr(event):
+    run = event["workflow_run"]
+    head = run["head_sha"]
+    if run["event"] != "pull_request" or not re.fullmatch("[0-9a-f]{40}", head):
+        return None
+    headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"]}
+    with httpx.Client(
+        base_url=f"https://api.github.com/repos/{REPO}/", headers=headers, timeout=15
+    ) as client:
+        response = client.get(f"commits/{head}/pulls")
+        response.raise_for_status()
+        for pr in response.json():
+            if (
+                pr["state"] != "open"
+                or pr.get("draft")
+                or pr["base"]["ref"] != "main"
+                or pr["head"]["sha"] != head
+                or pr["base"]["repo"]["full_name"] != REPO
+            ):
+                continue
+            base = pr["base"]["sha"]
+            response = client.get(f"compare/{base}...{head}")
+            response.raise_for_status()
+            return pr["number"], base, head, response.json()["merge_base_commit"]["sha"]
+    return None
+
+
+def summary(receipt, path, report):
+    receipt.tested += 1
+    receipt.generated += len(report["probes"])
+    receipt.paired += sum(report[s]["paired"] for s in ("original", "linked", "generated"))
+    signals = list(alerts(report))
+    with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as output:
+        print(f"### {path}", file=output)
+        print(
+            f"Checked {len(report['additional'])} dependent suites "
+            f"and generated {len(report['probes'])} tests.",
+            file=output,
+        )
+        for signal in signals:
+            print(f"- Repeated failure on line {signal['line']} ({signal['kind']})", file=output)
+            if len(receipt.findings) < 10:
+                receipt.findings.append(Anchor(file=path, **signal))
+        if not signals:
+            print("No repeated failure on a changed line.", file=output)
+
+
+def smoke(directory, run_id):
+    # Public bug and its repair. The fix is only used after the worker has made its decision.
+    head = "bf54b0dcb1ad762a9c1770e53512da0cc199beec"
+    fix = "dd87e4f20f6ef591a57f3d28f43c1d1eb1318794"
+    path = "toolz/itertoolz.py"
+    fetch(directory, "pytoolz/toolz", [head, fix])
+    case = dict(sha=head, path=path, tests=["toolz/tests/test_itertoolz.py"])
+    target = directory / "derived.py"
+    report = analyze(directory, case, "toolz", export=target)
+    failures = report["generated"]["regressions"]
+    if not failures or not report["additional"]:
+        raise RuntimeError("Worker self-test missed its known regression or import edge")
+    fixed = files_at(directory, fix, "toolz", [])
+    fixed[GENERATED] = target.read_text(encoding="utf8")
+    confirmation = isolated(fixed, [GENERATED], path, set())
+    if not confirmation or any(confirmation.get(k, [None])[0] != "passed" for k in failures):
+        raise RuntimeError("Reference correction did not resolve all failures")
+    revision = os.environ["GITHUB_SHA"]
+    receipt = Receipt(
+        pr=0, head=revision, base=revision, run=run_id, tested=0, paired=0, generated=0, findings=[]
+    )
+    with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as output:
+        print(
+            "## Self-test on a known historical regression\n\n"
+            "All failing probes passed on the upstream correction.",
+            file=output,
+        )
+    summary(receipt, path, report)
+    receipt.findings.clear()
+    return receipt
+
+
+def review_pr(directory, event, run_id):
+    info = public_pr(event)
+    if not info:
+        return None
+    number, base, head, parent = info
+    fetch(directory, REPO, [parent, head])
+    receipt = Receipt(
+        pr=number, head=head, base=base, run=run_id, tested=0, paired=0, generated=0, findings=[]
+    )
+    paths = git(
+        directory,
+        "diff",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--diff-filter=M",
+        "--name-only",
+        parent,
+        head,
+        "--",
+        "*.py",
+    ).splitlines()
+    deadline = time.monotonic() + 90
+    for path in paths:
+        if receipt.tested >= 3 or time.monotonic() > deadline:
+            break
+        if not SAFE_PATH.fullmatch(path) or is_test(path) or len(path) > 220:
+            continue
+        package = path.partition("/")[0].removesuffix(".py")
+        if path.startswith("src/") and "src/__init__.py" not in git(
+            directory, "ls-tree", "-r", "--name-only", head, "--", "src/__init__.py"
+        ):
+            package = path.split("/")[1].removesuffix(".py")
+        try:
+            report = analyze(directory, dict(path=path, sha=head, tests=[]), package, base=parent)
+        except (ValueError, UnicodeError, RecursionError):
+            continue
+        summary(receipt, path, report)
+    return receipt
+
+
+def publish(receipt):
+    """GitHub signs an audience containing the hash of the exact report."""
+    with httpx.Client(timeout=20) as client:
+        if receipt.pr == 0:
+            for _ in range(24):
+                try:
+                    page = client.get(SERVICE + "/health")
+                    if page.status_code == 200 and page.json().get("revision") == receipt.head[:12]:
+                        break
+                except (ValueError, httpx.HTTPError):
+                    pass
+                time.sleep(6)
+            else:
+                raise RuntimeError("Render did not finish deploying the tested revision")
+        body = receipt.model_dump_json().encode()
+        url = httpx.URL(os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]).copy_add_param(
+            "audience", audience(body)
+        )
+        token = client.get(
+            url, headers={"Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]}
+        )
+        if token.status_code != 200:
+            raise RuntimeError("Missing workflow identity")
+        response = client.post(
+            SERVICE + ENDPOINT,
+            content=body,
+            headers={
+                "Authorization": "Bearer " + token.json()["value"],
+                "Content-Type": "application/json",
+            },
+        )
+        if response.status_code != 200 or response.json().get("run") != receipt.run:
+            raise RuntimeError(
+                f"Render did not accept the signed report (HTTP {response.status_code})"
+            )
+    print(f"Render acknowledged run {receipt.run} with {receipt.paired} comparable tests.")
+
+
+def main():
+    if os.environ["GITHUB_REPOSITORY"] != REPO or os.environ["GITHUB_REF"] != "refs/heads/main":
+        raise ValueError("Expected the trusted project branch")
+    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf8"))
+    run_id = int(os.environ["GITHUB_RUN_ID"])
+    with tempfile.TemporaryDirectory() as temp:
+        if os.environ["GITHUB_EVENT_NAME"] == "workflow_run":
+            receipt = review_pr(Path(temp), event, run_id)
+        else:
+            receipt = smoke(Path(temp), run_id)
+    if receipt:
+        publish(receipt)
+
+
+if __name__ == "__main__":
+    main()

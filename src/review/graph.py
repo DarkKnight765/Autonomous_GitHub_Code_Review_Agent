@@ -13,6 +13,7 @@ from functools import partial
 
 from langgraph.graph import END, START, StateGraph
 
+from src.execution_bridge import collect
 from src.review.nodes import (
     aggregate_findings,
     fetch_diff,
@@ -64,6 +65,7 @@ def build_review_graph() -> StateGraph:
         builder.add_node(focus, partial(analyze, focus=focus))
     builder.add_node("verify", verify)
     builder.add_node("regressions", review_regressions)
+    builder.add_node("execution_worker", collect)
     builder.add_node("contracts", lambda s: {"findings": signatures(s)})
 
     def route(state):
@@ -77,7 +79,8 @@ def build_review_graph() -> StateGraph:
     builder.add_conditional_edges("load_feedback", route, [*FOCUS, "contracts", "review_chunks"])
     builder.add_edge(list(FOCUS), "verify")
     builder.add_edge("verify", "regressions")
-    builder.add_edge("regressions", "aggregate_findings")
+    builder.add_edge("regressions", "execution_worker")
+    builder.add_edge("execution_worker", "aggregate_findings")
     builder.add_edge("contracts", "aggregate_findings")
     builder.add_edge("review_chunks", "aggregate_findings")
     builder.add_edge("aggregate_findings", "generate_summary")

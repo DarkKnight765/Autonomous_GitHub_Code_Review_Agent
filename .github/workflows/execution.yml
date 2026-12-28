@@ -1,0 +1,46 @@
+name: Isolated execution
+on:
+  workflow_run:
+    workflows: ["Review pipeline"]
+    types: [requested]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/execution.yml
+      - src/execution_bridge.py
+      - src/review/generated.py
+      - scripts/cloud*.py
+      - scripts/regression_worker.py
+      - scripts/regression.Dockerfile
+      - scripts/isolated_tests.py
+
+permissions: {}
+jobs:
+  worker:
+    if: >-
+      github.repository == 'DarkKnight765/Autonomous_GitHub_Code_Review_Agent' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      id-token: write
+    steps:
+      # workflow_run uses the default branch. No PR checkout, caches or artifacts.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-prod.txt
+      - run: docker build -f scripts/regression.Dockerfile -t agcra-regression:2 .
+      - name: Run offline regression tests and deliver a signed report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m scripts.cloud_worker

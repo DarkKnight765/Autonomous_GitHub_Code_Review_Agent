@@ -67,6 +67,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     from src.dashboard import attach
 
     attach(app)
+    from src.execution_bridge import attach as attach_execution
+
+    attach_execution(app)
     app.state.review_count = 0
     app.state.failed_count = 0
 
