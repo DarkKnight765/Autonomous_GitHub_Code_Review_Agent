@@ -2,7 +2,7 @@
 
 **The checker reproduced four earlier defects. It missed all 13 independently selected defects.** The main obstacle was applicability. Only one of the 13 target changes had an edited line reached by an accepted property check. That check did not expose the defect. We saw no extra false alerts on the 170 fresh revisions.
 
-[Cases and upstream revisions](cases.json) · [Per-change results and decisions](decisions.json) · [Scorer](../../scripts/score_properties.py) · [Hosted replay](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent/actions/workflows/property-benchmark.yml)
+[Cases and upstream revisions](cases.json) · [Per-change results and decisions](decisions.json) · [Scorer](../../benchmarks/tools/score_properties.py) · [Hosted replay](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent/actions/workflows/property-benchmark.yml)
 
 ## Previously unused changes
 
@@ -39,7 +39,7 @@ These four [prior misses](../cloud/README.md#frozen-misses) guided development. 
 
 ## How a finding is accepted
 
-The controller uses Python syntax trees and bounded literal examples. It never evaluates documentation expressions or imports the target. The [test template](../../scripts/property_runtime.py) runs only in disposable containers during review. It generates finite input families deterministically, including repeated values, unequal lengths, mixed-width strings and valid operation sequences. Reference models include a deque, a dictionary, an integer cursor and sorted input. Generation is capped at 12 plans per module.
+The controller uses Python syntax trees and bounded literal examples. It never evaluates documentation expressions or imports the target. The [test template](../../isolated_worker/property_runtime.py) runs only in disposable containers during review. It generates finite input families deterministically, including repeated values, unequal lengths, mixed-width strings and valid operation sequences. Reference models include a deque, a dictionary, an integer cursor and sorted input. Generation is capped at 12 plans per module.
 
 Each finding requires a successful ordinary example and the same failed property, input variant and changed-line anchor in two fresh runs. Existing APIs must pass the control and property on the parent. Newly declared APIs can be checked against a reference model or an explicit example without a parent implementation. A narrowly supported new option requires a new documented example, a skipped old control and a successful new control. Unsupported preconditions, missing dependencies, unrecognized exceptions and timeouts yield no evidence. Example mismatches are reported separately so the reviewer can check the documentation.
 
@@ -54,10 +54,10 @@ These are forward commits with one focal module. Libraries and educational repos
 Run the archive checks with the project requirements installed. For executable replay, build the [standard Python 3.12 image](../regressions/README.md#usage) on a Docker host suitable for untrusted code. The commands that use `--fetch` download pinned public Git objects. Only `--replay` runs upstream code.
 
 ```sh
-python -m scripts.score_properties --check
-docker build -f scripts/regression.Dockerfile -t agcra-regression:2 .
-python -m scripts.score_properties --check --fetch --replay
-python -m scripts.score_properties --development --fetch --replay
+python -m benchmarks.tools.score_properties --check
+docker build -f isolated_worker/regression.Dockerfile -t agcra-regression:2 .
+python -m benchmarks.tools.score_properties --check --fetch --replay
+python -m benchmarks.tools.score_properties --development --fetch --replay
 ```
 
 The hosted replay uses four disjoint shards. It verifies the test inputs, all prior findings, property results and withheld candidates. It records changes in older test coverage separately. The development command also verifies the four later repairs. Historical runs have no live PR deadline. Live checks share the GitHub worker's time budget.

@@ -11,12 +11,12 @@ from pathlib import Path
 
 import httpx
 
-from scripts.cloud_suite import GENERATED, alerts, analyze, changes
-from scripts.isolated_tests import SAFE_PATH, compare, files_at, isolated
-from scripts.property_suite import TEST, evaluate
-from scripts.replay_history import git
+from isolated_worker.cloud_suite import GENERATED, alerts, analyze, changes
+from isolated_worker.generated import is_test
+from isolated_worker.isolated_tests import SAFE_PATH, compare, files_at, isolated
+from isolated_worker.patches import git
+from isolated_worker.property_suite import TEST, evaluate
 from src.execution_bridge import ENDPOINT, REPO, SERVICE, Anchor, Receipt, audience
-from src.review.generated import is_test
 
 
 def fetch(directory, repo, revisions):
@@ -165,7 +165,7 @@ def smoke(directory, run_id):
     rows = isolated(fixed, [TEST], path, set())
     if not rows or any(row[0] != "passed" for row in rows.values()):
         raise RuntimeError("State model disagreed with the upstream repair")
-    from scripts.cloud_suite import empty
+    from isolated_worker.cloud_suite import empty
 
     summary(
         receipt,

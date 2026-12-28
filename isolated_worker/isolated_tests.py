@@ -9,7 +9,7 @@ import subprocess
 import uuid
 from pathlib import Path
 
-from scripts.replay_history import git, review_input
+from isolated_worker.patches import git, review_input
 
 IMAGE = "agcra-regression:2"
 WORKER = Path(__file__).with_name("regression_worker.py")

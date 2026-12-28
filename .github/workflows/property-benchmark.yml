@@ -6,7 +6,7 @@ on:
     paths:
       - .github/workflows/property-benchmark.yml
       - benchmarks/properties/cases.json
-      - scripts/score_properties.py
+      - benchmarks/tools/score_properties.py
 
 permissions:
   contents: read
@@ -31,9 +31,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements-prod.txt
-      - run: docker build -f scripts/regression.Dockerfile -t agcra-regression:2 .
+      - run: docker build -f isolated_worker/regression.Dockerfile -t agcra-regression:2 .
       - name: Verify the four separate development fixtures
         if: matrix.shard == 0
-        run: python -m scripts.score_properties --development --fetch --replay
+        run: python -m benchmarks.tools.score_properties --development --fetch --replay
       - name: Replay and compare with the decision ledger
-        run: python -W ignore::SyntaxWarning -m scripts.score_properties --check --fetch --replay --shard ${{ matrix.shard }}
+        run: python -W ignore::SyntaxWarning -m benchmarks.tools.score_properties --check --fetch --replay --shard ${{ matrix.shard }}

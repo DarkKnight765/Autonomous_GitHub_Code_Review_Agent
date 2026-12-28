@@ -1,6 +1,19 @@
 import pytest
 
-from scripts.score_flow import audit, score
+from benchmarks.tools.provenance import matches_archive
+from benchmarks.tools.score_flow import audit, score
+
+
+def test_reorganization_does_not_allow_later_source_changes():
+    from benchmarks.tools.replay_history import reviewer_version
+    from benchmarks.tools.score_flow import DIR, read
+
+    original = read(DIR / "decisions.json")["reviewer"]
+    current = reviewer_version()
+    assert matches_archive(original, current)
+    assert matches_archive(current, current)
+    assert not matches_archive(original, "0" * 64)
+    assert not matches_archive("0" * 64, current)
 
 
 def test_counts_changes_and_preserves_abstentions():

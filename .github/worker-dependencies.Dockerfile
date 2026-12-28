@@ -1,4 +1,4 @@
-# Appended to scripts/regression.Dockerfile only for this project's worker.
+# Appended to isolated_worker/regression.Dockerfile only for this project's worker.
 # All dependencies come from the trusted main checkout before PR data is fetched.
 USER root
 COPY requirements-prod.txt /opt/requirements-prod.txt

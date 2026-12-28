@@ -1,4 +1,4 @@
-"""Run only in the offline container created by scripts.isolated_tests."""
+"""Run only in the offline container created by isolated_worker.isolated_tests."""
 
 import json
 import os

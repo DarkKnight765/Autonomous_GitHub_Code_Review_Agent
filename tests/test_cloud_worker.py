@@ -11,9 +11,9 @@ from cryptography.hazmat.primitives.asymmetric.rsa import generate_private_key
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from scripts.cloud_suite import alerts
+from isolated_worker.cloud_suite import alerts
+from isolated_worker.generated import generate, links
 from src import execution_bridge as bridge
-from src.review.generated import generate, links
 from src.storage import Store
 
 

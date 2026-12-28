@@ -2,7 +2,7 @@
 Unified diff parser.
 
 Parses GitHub's unified diff format into structured chunks that can be
-sent to Claude for review. Critically, maps absolute file line numbers
+sent to the model for review. Critically, maps absolute file line numbers
 to diff positions — required for posting inline comments via GitHub API.
 
 GitHub's inline comment API uses 'position' (line number within the diff hunk),

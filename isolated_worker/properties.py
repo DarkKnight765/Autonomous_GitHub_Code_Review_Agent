@@ -8,7 +8,7 @@ from __future__ import annotations
 import ast
 import re
 
-from src.review.generated import literal, parse
+from isolated_worker.generated import literal, parse
 
 LIMIT = 12
 FUNCTION = ast.FunctionDef

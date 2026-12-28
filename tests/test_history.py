@@ -6,8 +6,8 @@ import json
 
 import pytest
 
-from scripts import replay_history as replay
-from scripts.score_history import annotate, rate, score
+from benchmarks.tools import replay_history as replay
+from benchmarks.tools.score_history import annotate, rate, score
 from src.config import Settings
 from src.review import context, suggestions
 from src.review import specialists as reviewers
@@ -121,7 +121,7 @@ def test_blind_replay_keeps_evidence_out_of_prompt(monkeypatch):
             return "diff --git a/sample.py b/sample.py\n@@ -1 +1 @@\n-old()\n+new()\n"
         return "new()\n"
 
-    monkeypatch.setattr(replay, "git", git)
+    monkeypatch.setattr("isolated_worker.patches.git", git)
     state = replay.review_input(None, case, "defect")
     assert "SECRET" not in json.dumps(state)
     assert state["dry_run"] and state["public"]

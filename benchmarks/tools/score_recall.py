@@ -7,9 +7,9 @@ import json
 import os
 from pathlib import Path
 
-from scripts.replay_history import WORK, review_input, reviewer_version
-from scripts.replay_recall import CASES, FOLDER, batches, digest, inputs, validate_cases
-from scripts.score_history import manifest_hash, read, score
+from benchmarks.tools.replay_history import WORK, review_input, reviewer_version
+from benchmarks.tools.replay_recall import CASES, FOLDER, batches, digest, inputs, validate_cases
+from benchmarks.tools.score_history import manifest_hash, read, score
 
 # The exception correction was also merged as b2f3aff in the earlier study.
 # Keep the review visible but count neither copy in the fresh control rate.

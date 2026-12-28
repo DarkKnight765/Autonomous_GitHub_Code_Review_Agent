@@ -12,7 +12,6 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
-# pyrefly: ignore [missing-import]
 from dotenv import load_dotenv
 
 # Load .env file from project root
@@ -42,17 +41,10 @@ class Settings:
     def repositories(self) -> tuple[str, ...]:
         return tuple(r.strip().lower() for r in self.target_repo.split(",") if r.strip())
 
-    # ── Anthropic / Claude ──────────────────────────────────────
-    anthropic_api_key: str = ""
-    review_model: str = "openai/gpt-oss-120b"
-
-    # ── Google Gemini ────────────────────────────────────────────
-    gemini_api_key: str = ""
-
-    # ── Groq ─────────────────────────────────────────────────────
+    # Groq model IDs can change independently of this application.
     groq_api_key: str = ""
+    review_model: str = "openai/gpt-oss-120b"
     groq_fallback_model: str = ""
-    llm_provider: str = "groq"  # "anthropic", "gemini", or "groq"
 
     # ── Server ──────────────────────────────────────────────────
     host: str = "127.0.0.1"
@@ -60,7 +52,6 @@ class Settings:
     log_level: str = "INFO"
 
     # ── Storage Paths ───────────────────────────────────────────
-    chroma_db_path: str = field(default_factory=lambda: str(_PROJECT_ROOT / "data" / "chroma_db"))
     feedback_db_path: str = field(
         default_factory=lambda: str(_PROJECT_ROOT / "data" / "feedback.db")
     )
@@ -87,12 +78,10 @@ class Settings:
         if webhook and not self.repositories:
             missing.append("TARGET_REPO")
 
-        if self.llm_provider not in ("groq", "anthropic", "gemini"):
-            raise ConfigError("LLM_PROVIDER must be groq, anthropic or gemini")
-        if not getattr(self, f"{self.llm_provider}_api_key").strip():
-            missing.append(f"{self.llm_provider.upper()}_API_KEY")
-        if not self.review_model:
-            raise ConfigError("Set REVIEW_MODEL to an available model for this provider.")
+        if not self.groq_api_key.strip():
+            missing.append("GROQ_API_KEY")
+        if not self.review_model.strip():
+            raise ConfigError("Set REVIEW_MODEL to a model available on Groq.")
 
         if missing:
             raise ConfigError(
@@ -116,23 +105,20 @@ class Settings:
 def load_settings(*, webhook: bool = False, public: bool = False) -> Settings:
     """Load settings from environment variables and validate."""
     provider = os.getenv("LLM_PROVIDER", "groq").strip().lower()
-    default_model = "openai/gpt-oss-120b" if provider == "groq" else ""
+    if provider != "groq":
+        raise ConfigError("AGCRA uses Groq. Remove LLM_PROVIDER or set it to groq.")
     settings = Settings(
         github_token=os.getenv("GITHUB_TOKEN", ""),
         github_webhook_secret=os.getenv("GITHUB_WEBHOOK_SECRET", ""),
         target_repo=os.getenv("TARGET_REPO", ""),
         app_id=os.getenv("GITHUB_APP_ID", ""),
         app_key=os.getenv("GITHUB_APP_PRIVATE_KEY", "").replace("\\n", "\n"),
-        anthropic_api_key=os.getenv("ANTHROPIC_API_KEY", ""),
-        review_model=os.getenv("REVIEW_MODEL", default_model).strip(),
-        gemini_api_key=os.getenv("GEMINI_API_KEY", ""),
+        review_model=os.getenv("REVIEW_MODEL", Settings.review_model).strip(),
         groq_api_key=os.getenv("GROQ_API_KEY", ""),
         groq_fallback_model=os.getenv("GROQ_FALLBACK_MODEL", "").strip(),
-        llm_provider=provider,
         host=os.getenv("HOST", "127.0.0.1"),
         port=int(os.getenv("PORT", "8000")),
         log_level=os.getenv("LOG_LEVEL", "INFO"),
-        chroma_db_path=os.getenv("CHROMA_DB_PATH", str(_PROJECT_ROOT / "data" / "chroma_db")),
         feedback_db_path=os.getenv("FEEDBACK_DB_PATH", str(_PROJECT_ROOT / "data" / "feedback.db")),
         review_event=os.getenv("REVIEW_EVENT", "COMMENT"),
         max_findings_per_pr=int(os.getenv("MAX_FINDINGS_PER_PR", "20")),

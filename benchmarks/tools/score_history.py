@@ -6,7 +6,7 @@ import json
 from math import sqrt
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "benchmarks/regressions.json"
 RUNS = ROOT / "benchmarks/runs"
 LABELS = {"target", "other", "false", "uncertain", "duplicate"}
@@ -172,7 +172,7 @@ def report():
     lines = [
         "# Historical review results",
         "",
-        "Generated offline with python -m scripts.score_history --write. See [method and limitations](README.md).",
+        "Generated offline with python -m benchmarks.tools.score_history --write. See [method and limitations](README.md).",
         "",
         "| Run | Stage | Completed | Target recall | Fix false-positive rate | False share of decided comments | Uncertain comments |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: |",

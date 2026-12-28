@@ -2,7 +2,7 @@
 
 import pytest
 
-from scripts.score_cloud import DIR, audit, read, score
+from benchmarks.tools.score_cloud import DIR, audit, read, score
 
 
 def test_frozen_cohort_counts_every_abstention():

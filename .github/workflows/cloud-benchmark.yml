@@ -6,7 +6,7 @@ on:
     paths:
       - .github/workflows/cloud-benchmark.yml
       - benchmarks/cloud/cases.json
-      - scripts/score_cloud.py
+      - benchmarks/tools/score_cloud.py
 
 permissions:
   contents: read
@@ -31,11 +31,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements-prod.txt
-      - run: docker build -f scripts/regression.Dockerfile -t agcra-regression:2 .
+      - run: docker build -f isolated_worker/regression.Dockerfile -t agcra-regression:2 .
       - name: Build the isolated legacy environment for historical snapshots
         run: >-
-          docker build -f scripts/regression.Dockerfile
+          docker build -f isolated_worker/regression.Dockerfile
           --build-arg PYTHON_IMAGE=python:3.9-slim@sha256:2d97f6910b16bd338d3060f261f53f144965f755599aab1acda1e13cf1731b1b
           -t agcra-regression:legacy .
       - name: Replay and compare with the decision ledger
-        run: python -W ignore::SyntaxWarning -m scripts.score_cloud --check --fetch --replay --shard ${{ matrix.shard }}
+        run: python -W ignore::SyntaxWarning -m benchmarks.tools.score_cloud --check --fetch --replay --shard ${{ matrix.shard }}

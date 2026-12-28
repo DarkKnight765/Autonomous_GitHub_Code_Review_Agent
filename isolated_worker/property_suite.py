@@ -6,10 +6,10 @@ from hashlib import sha256
 from itertools import product
 from pathlib import Path
 
-from scripts.cloud_suite import changes
-from scripts.isolated_tests import files_at, isolated
-from src.review.generated import module
-from src.review.properties import iterator_contract, plans
+from isolated_worker.cloud_suite import changes
+from isolated_worker.generated import module
+from isolated_worker.isolated_tests import files_at, isolated
+from isolated_worker.properties import iterator_contract, plans
 
 TEST = "test_agcra_contract_cases.py"
 TEMPLATE = Path(__file__).with_name("property_runtime.py")

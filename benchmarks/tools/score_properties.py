@@ -10,15 +10,16 @@ from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from pathlib import Path
 
-from scripts.cloud_suite import alerts, analyze
-from scripts.cloud_worker import retry_project_suites
-from scripts.isolated_tests import files_at, isolated, review
-from scripts.property_suite import TEST, evaluate
-from scripts.replay_history import ROOT, git
-from scripts.replay_recall import digest
-from scripts.score_cloud import version as previous_version
-from scripts.score_history import rate, read
-from scripts.score_regressions import CACHE, PACKAGES, fetch
+from benchmarks.tools.provenance import matches_archive
+from benchmarks.tools.replay_history import ROOT, git
+from benchmarks.tools.replay_recall import digest
+from benchmarks.tools.score_cloud import version as previous_version
+from benchmarks.tools.score_history import rate, read
+from benchmarks.tools.score_regressions import CACHE, PACKAGES, fetch
+from isolated_worker.cloud_suite import alerts, analyze
+from isolated_worker.cloud_worker import retry_project_suites
+from isolated_worker.isolated_tests import files_at, isolated, review
+from isolated_worker.property_suite import TEST, evaluate
 
 DIR = ROOT / "benchmarks/properties"
 PROJECTS = {
@@ -65,9 +66,9 @@ def implementation():
             *(
                 sha256((ROOT / p).read_text(encoding="utf8").encode()).hexdigest()
                 for p in (
-                    "src/review/properties.py",
-                    "scripts/property_suite.py",
-                    "scripts/property_runtime.py",
+                    "isolated_worker/properties.py",
+                    "isolated_worker/property_suite.py",
+                    "isolated_worker/property_runtime.py",
                 )
             ),
         ]
@@ -259,7 +260,7 @@ def audit(check=False, replay=False, download=False, shard=None):
     validate(cases)
     if (
         data["manifest"] != digest(cases)
-        or data["implementation"] != implementation()
+        or not matches_archive(data["implementation"], implementation())
         or data["evidence"] != digest([data["rows"], data["labels"]])
     ):
         raise ValueError("Changed manifest, implementation or decisions")

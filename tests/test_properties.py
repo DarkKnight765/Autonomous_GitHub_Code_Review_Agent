@@ -2,10 +2,10 @@
 
 import pytest
 
-from scripts.property_runtime import check
-from scripts.property_suite import TEST, assess, render
+from isolated_worker.properties import iterator_contract, plans
+from isolated_worker.property_runtime import check
+from isolated_worker.property_suite import TEST, assess, render
 from src import execution_bridge as bridge
-from src.review.properties import iterator_contract, plans
 
 
 @pytest.mark.parametrize(

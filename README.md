@@ -73,13 +73,19 @@ source .venv/bin/activate
 python -m pip install -r requirements-prod.txt
 ```
 
-Copy [`.env.example`](.env.example) to `.env`, set `GROQ_API_KEY`, and keep `LLM_PROVIDER=groq`. You can change `REVIEW_MODEL` and `GROQ_FALLBACK_MODEL` to models available on your Groq account.
+Copy [`.env.example`](.env.example) to `.env` and set `GROQ_API_KEY`. Choose a primary and optional fallback model on your Groq account with `REVIEW_MODEL` and `GROQ_FALLBACK_MODEL`.
 
 ```sh
 python scripts/run_review.py --repo DarkKnight765/Autonomous_GitHub_Code_Review_Agent --pr 7 --dry-run --public --profile specialists
 ```
 
 The CLI prints a summary and saves `review_pr7_results.json` locally. It reviews the latest revision of PR #7, which already includes the fixes. To try another public pull request, change `--repo` and `--pr`.
+
+## Where to start in the code
+
+Follow a review from the [webhook](src/webhook/app.py) through the [queue worker](src/worker.py) to the [review graph](src/review/graph.py). The [dashboard](frontend/) displays the results. The [scripts](scripts/) cover app registration, a manual review and a local stack check.
+
+[Isolated Python execution](isolated_worker/) runs in GitHub Actions. [Benchmark tools and results](benchmarks/) live separately. Neither directory is included in the Render image.
 
 ## Deployment and limitations
 

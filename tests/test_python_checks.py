@@ -6,7 +6,7 @@ from textwrap import dedent
 
 import pytest
 
-from scripts.replay_history import evaluate
+from benchmarks.tools.replay_history import evaluate
 from src.github_client.diff_parser import DiffParser, format_diff_for_review
 from src.review import specialists
 

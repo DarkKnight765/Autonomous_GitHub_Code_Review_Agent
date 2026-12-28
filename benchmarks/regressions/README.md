@@ -44,17 +44,17 @@ Specialist reviews check direct caller compatibility and interpret simple assert
 Build the test environments once, from this repository root, on a machine with Linux containers. Only the benchmark's older snapshots require the legacy image. The build downloads pinned Python tooling. Runtime uses no network.
 
 ```sh
-docker build -f scripts/regression.Dockerfile -t agcra-regression:2 .
-docker build -f scripts/regression.Dockerfile --build-arg PYTHON_IMAGE=python:3.9-slim@sha256:2d97f6910b16bd338d3060f261f53f144965f755599aab1acda1e13cf1731b1b -t agcra-regression:legacy .
-python -m scripts.score_regressions --check
-python -m scripts.score_regressions --fetch
-python -m scripts.score_regressions --replay --check
+docker build -f isolated_worker/regression.Dockerfile -t agcra-regression:2 .
+docker build -f isolated_worker/regression.Dockerfile --build-arg PYTHON_IMAGE=python:3.9-slim@sha256:2d97f6910b16bd338d3060f261f53f144965f755599aab1acda1e13cf1731b1b -t agcra-regression:legacy .
+python -m benchmarks.tools.score_regressions --check
+python -m benchmarks.tools.score_regressions --fetch
+python -m benchmarks.tools.score_regressions --replay --check
 ```
 
 The check command audits archived evidence and code fingerprints offline. Fetch populates bare repositories under ignored `data/paths`. Replay runs tests and compares the results to the ledger. The older Python 3.9 runtime is used only for 17 historical changes. For a single dry run, pass the repository path, full revision, package name, module path and test paths.
 
 ```sh
-python -m scripts.isolated_tests data/paths/Textualize/rich fa25b2866b6adfd689df451571e745498a55fbf1 rich rich/padding.py tests/test_padding.py
+python -m isolated_worker.isolated_tests data/paths/Textualize/rich fa25b2866b6adfd689df451571e745498a55fbf1 rich rich/padding.py tests/test_padding.py
 ```
 
 This example returns status 1 for a finding. Status 2 signals no comparable tests, and 0 means no confirmed finding in the selected tests. Each revision runs as a numeric non-root user in a separate disposable container with a read-only filesystem, temporary memory-backed workspace, no host mounts, no attached credentials, no network, no capabilities and bounded resources. Only selected Python files and supporting modules are copied. A local version placeholder allows package metadata lookups. Version-sensitive behavior and packages requiring build steps can differ from full installations. Treat test output as untrusted. Run only on a dedicated Docker host suitable for untrusted code.

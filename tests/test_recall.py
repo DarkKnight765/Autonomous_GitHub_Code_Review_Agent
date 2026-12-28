@@ -4,8 +4,8 @@ import json
 
 import pytest
 
-from scripts import replay_recall as replay
-from scripts import score_recall as scoring
+from benchmarks.tools import replay_recall as replay
+from benchmarks.tools import score_recall as scoring
 
 
 def run():
@@ -94,7 +94,7 @@ def test_partial_or_malformed_answers_cannot_count_as_clean(invalid):
 
 
 def test_retry_leaves_valid_batches_untouched_and_requires_complete_groups():
-    from scripts.retry_recall import recover
+    from benchmarks.tools.retry_recall import recover
 
     run = {"raw": {"0": {"0": []}}}
     plan = [([0], {"0": "completed"}), ([1, 2, 3], {"0": "A", "1": "B", "2": "C"})]

@@ -36,94 +36,57 @@ _groq_slots = threading.BoundedSemaphore(max(1, int(os.getenv("GROQ_CONCURRENCY"
 
 
 def call_llm(system: str, user: str) -> str:
-    """
-    Provider-agnostic LLM call. Routes to Groq, Gemini, or Anthropic
-    based on the LLM_PROVIDER environment variable.
-
-    Returns the raw text response from the model.
-    """
-    settings = load_settings(public=True)  # No GitHub credentials needed for inference.
-    provider = settings.llm_provider
+    """Call Groq, falling back only if the configured model is unavailable."""
+    settings = load_settings(public=True)
     model = settings.review_model
+    from groq import APIStatusError, Groq
 
-    if provider == "groq":
-        from groq import APIStatusError, Groq
-
-        def complete(model_id: str) -> str:
-            options = {"reasoning_effort": "low"} if model_id.startswith("openai/gpt-oss-") else {}
-            # Reviews and verdicts are structured. The summary is Markdown.
-            if system != SUMMARY_SYSTEM and "JSON" in system:
-                options["response_format"] = {"type": "json_object"}
-            with _groq_slots:
-                for attempt in range(3):
+    def complete(model_id: str) -> str:
+        options = {"reasoning_effort": "low"} if model_id.startswith("openai/gpt-oss-") else {}
+        # Reviews and verdicts are structured. The summary is Markdown.
+        if system != SUMMARY_SYSTEM and "JSON" in system:
+            options["response_format"] = {"type": "json_object"}
+        with _groq_slots:
+            for attempt in range(3):
+                try:
+                    response = client.chat.completions.create(
+                        model=model_id,
+                        messages=[
+                            {"role": "system", "content": system},
+                            {"role": "user", "content": user},
+                        ],
+                        max_completion_tokens=2048,
+                        **options,
+                    )
+                    break
+                except APIStatusError as exc:
+                    wait = exc.response.headers.get("retry-after", "")
                     try:
-                        response = client.chat.completions.create(
-                            model=model_id,
-                            messages=[
-                                {"role": "system", "content": system},
-                                {"role": "user", "content": user},
-                            ],
-                            max_completion_tokens=2048,
-                            **options,
-                        )
-                        break
-                    except APIStatusError as exc:
-                        wait = exc.response.headers.get("retry-after", "")
-                        try:
-                            seconds = float(wait)
-                        except ValueError:
-                            seconds = 0
-                        if attempt == 2 or exc.status_code != 429 or not 0 < seconds <= 65:
-                            raise
-                        time.sleep(seconds + 1)
-            account(response, model_id)
-            return response.choices[0].message.content
+                        seconds = float(wait)
+                    except ValueError:
+                        seconds = 0
+                    if attempt == 2 or exc.status_code != 429 or not 0 < seconds <= 65:
+                        raise
+                    time.sleep(seconds + 1)
+        account(response, model_id)
+        return response.choices[0].message.content
 
-        with Groq(api_key=settings.groq_api_key, timeout=45.0, max_retries=0) as client:
-            try:
-                return memoized(system, user, model, lambda: complete(model))
-            except APIStatusError as exc:
-                fallback = settings.groq_fallback_model
-                body = exc.body if isinstance(exc.body, dict) else {}
-                error = body.get("error", body)
-                code = error.get("code") if isinstance(error, dict) else None
-                unavailable = exc.status_code == 404 or code in (
-                    "model_decommissioned",
-                    "model_not_found",
-                )
-                if not unavailable or not fallback or fallback == model:
-                    raise
-                logger.warning("Groq model %s unavailable, using %s", model, fallback)
-                return memoized(system, user, fallback, lambda: complete(fallback))
-
-    elif provider == "gemini":
-        from google import genai
-        from google.genai import types
-
-        api_key = settings.gemini_api_key
-        client = genai.Client(api_key=api_key)
-        response = client.models.generate_content(
-            model=model,
-            contents=user,
-            config=types.GenerateContentConfig(
-                system_instruction=system,
-                max_output_tokens=4096,
-            ),
-        )
-        return response.text
-
-    else:  # anthropic
-        from anthropic import Anthropic
-
-        api_key = settings.anthropic_api_key
-        client = Anthropic(api_key=api_key)
-        response = client.messages.create(
-            model=model,
-            max_tokens=4096,
-            system=system,
-            messages=[{"role": "user", "content": user}],
-        )
-        return response.content[0].text
+    with Groq(api_key=settings.groq_api_key, timeout=45.0, max_retries=0) as client:
+        try:
+            return memoized(system, user, model, lambda: complete(model))
+        except APIStatusError as exc:
+            fallback = settings.groq_fallback_model
+            body = exc.body if isinstance(exc.body, dict) else {}
+            error = body.get("error", body)
+            code = error.get("code") if isinstance(error, dict) else None
+            unavailable = exc.status_code == 404 or code in (
+                "model_decommissioned",
+                "model_not_found",
+            )
+            if not unavailable or not fallback or fallback == model:
+                raise
+            logger.warning("Groq model %s unavailable, using %s", model, fallback)
+            return memoized(system, user, fallback, lambda: complete(fallback))
 
 
 # ── Node 1: Fetch Diff ─────────────────────────────────────────
@@ -320,7 +283,7 @@ def load_feedback(state: ReviewState) -> dict:
 
 def review_chunks(state: ReviewState) -> dict:
     """
-    Send each diff chunk to Claude for analysis.
+    Send each diff chunk to Groq for analysis.
 
     This is the core AI node. For each changed file, builds a prompt
     with the diff, file context, similar patterns, and dismissed

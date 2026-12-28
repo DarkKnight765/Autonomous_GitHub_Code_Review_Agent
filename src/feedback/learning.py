@@ -34,7 +34,7 @@ class FeedbackLearner:
         """
         Build a prompt section listing patterns to avoid.
 
-        This is injected into the review system prompt so Claude
+        This is injected into the review system prompt so the reviewer
         knows which types of suggestions to skip.
 
         Args:

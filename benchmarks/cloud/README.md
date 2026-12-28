@@ -2,7 +2,7 @@
 
 **The new checks exercised more changes. A general recall improvement remains unproven.** After freezing the detector at [3df8f87](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent/commit/3df8f87b0c502e2fc4bc35470c17b214dcf28bd1), we selected 111 more public Python changes. The added checks exercised edited lines on 57 changes, up from 34. Both versions missed the four documented defects. Neither flagged any of the 107 comparison changes incorrectly.
 
-[Case manifest](cases.json) · [Decisions and test evidence](decisions.json) · [Hosted replay](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent/actions/runs/52271912232) · [Scoring code](../../scripts/score_cloud.py)
+[Case manifest](cases.json) · [Decisions and test evidence](decisions.json) · [Hosted replay](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent/actions/runs/52271912232) · [Scoring code](../../benchmarks/tools/score_cloud.py)
 
 ## Paired results
 
@@ -69,11 +69,11 @@ Each test batch runs as a non-root user with a read-only filesystem, a temporary
 
 ## Reproduction
 
-With the project requirements installed, audit the archived evidence offline with `python -m scripts.score_cloud --check`. This validates fingerprints, denominators and adjudications without running upstream code. To rerun the study on a dedicated Docker host, build both images from the [runner instructions](../regressions/README.md#usage), then run the following commands.
+With the project requirements installed, audit the archived evidence offline with `python -m benchmarks.tools.score_cloud --check`. This validates fingerprints, denominators and adjudications without running upstream code. To rerun the study on a dedicated Docker host, build both images from the [runner instructions](../regressions/README.md#usage), then run the following commands.
 
 ```sh
-python -m scripts.score_cloud --fetch
-python -m scripts.score_cloud --replay --check
+python -m benchmarks.tools.score_cloud --fetch
+python -m benchmarks.tools.score_cloud --replay --check
 ```
 
 The benchmark uses Python 3.12 and a separately pinned Python 3.9 image for ten legacy development snapshots. The [replay workflow](../../.github/workflows/cloud-benchmark.yml) splits the manifest across four hosted jobs. Each job checks source patches, test routes, generated code digests, previous findings and repeated failures. Loss of all comparable pairs in a previously covered suite fails replay. Other coverage drift is recorded in the job metrics. Neither scoring nor replay requires a Groq key or posts a review.

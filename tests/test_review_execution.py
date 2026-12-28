@@ -16,7 +16,7 @@ from src.review.graph import review_graph
 def pipeline(monkeypatch):
     for key, value in {
         "LLM_PROVIDER": "groq", "GROQ_API_KEY": "test", "GITHUB_TOKEN": "test",
-        "ANTHROPIC_API_KEY": "", "REVIEW_MODEL": "openai/gpt-oss-120b",
+        "REVIEW_MODEL": "openai/gpt-oss-120b",
         "RAG_ENABLED": "false", "FEEDBACK_DB_PATH": ":memory:",
         "MIN_SEVERITY": "medium", "MAX_FINDINGS_PER_PR": "1",
     }.items():
@@ -107,10 +107,20 @@ async def test_failed_analysis_never_posts_a_clean_review(pipeline):
     client.post_issue_comment.assert_not_called()
 
 
-def test_groq_only_requires_selected_provider():
+def test_groq_requires_key():
     Settings(github_token="test", groq_api_key="test").validate()
     with pytest.raises(ConfigError, match="GROQ_API_KEY"):
-        Settings(github_token="test", anthropic_api_key="unused").validate()
+        Settings(github_token="test").validate()
+
+
+def test_groq_defaults_and_legacy_provider_guard(monkeypatch):
+    monkeypatch.delenv("LLM_PROVIDER", raising=False)
+    monkeypatch.delenv("REVIEW_MODEL", raising=False)
+    monkeypatch.setenv("GROQ_API_KEY", "test")
+    assert nodes.load_settings(public=True).review_model == Settings.review_model
+    monkeypatch.setenv("LLM_PROVIDER", "other")
+    with pytest.raises(ConfigError, match="LLM_PROVIDER"):
+        nodes.load_settings(public=True)
 
 
 @pytest.mark.parametrize("status, code, retry", [

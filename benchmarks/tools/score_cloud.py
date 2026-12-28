@@ -11,12 +11,13 @@ from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from pathlib import Path
 
-from scripts.cloud_suite import GENERATED, alerts, analyze
-from scripts.isolated_tests import files_at, isolated, review
-from scripts.replay_history import ROOT, git
-from scripts.replay_recall import digest
-from scripts.score_history import rate, read
-from scripts.score_regressions import CACHE, PACKAGES, fetch, fingerprint, validate
+from benchmarks.tools.provenance import matches_archive
+from benchmarks.tools.replay_history import ROOT, git
+from benchmarks.tools.replay_recall import digest
+from benchmarks.tools.score_history import rate, read
+from benchmarks.tools.score_regressions import CACHE, PACKAGES, fetch, fingerprint, validate
+from isolated_worker.cloud_suite import GENERATED, alerts, analyze
+from isolated_worker.isolated_tests import files_at, isolated, review
 
 DIR = ROOT / "benchmarks/cloud"
 STAGES = ("original", "linked", "generated")
@@ -29,7 +30,7 @@ def version():
             fingerprint(),
             *(
                 sha256((ROOT / p).read_text(encoding="utf8").encode()).hexdigest()
-                for p in ("scripts/cloud_suite.py", "src/review/generated.py")
+                for p in ("isolated_worker/cloud_suite.py", "isolated_worker/generated.py")
             ),
         ]
     )
@@ -182,7 +183,7 @@ def audit(check=False, rerun=False, download=False, shard=None):
     sources(cases)
     if (
         data["manifest"] != digest(cases)
-        or data["version"] != version()
+        or not matches_archive(data["version"], version())
         or data["evidence"] != digest([data[k] for k in ("rows", "previous", "labels")])
     ):
         raise ValueError("Changed inputs, decisions or implementation. Recheck the replay.")

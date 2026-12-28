@@ -2,7 +2,7 @@
 
 import pytest
 
-from scripts.score_properties import DIR, audit, read, summarize, validate
+from benchmarks.tools.score_properties import DIR, audit, read, summarize, validate
 
 
 def test_separate_denominators_and_no_implicit_positives():

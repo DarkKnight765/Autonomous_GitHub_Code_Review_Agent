@@ -36,8 +36,6 @@ services:
         sync: false
       - key: GROQ_API_KEY
         sync: false
-      - key: LLM_PROVIDER
-        value: groq
       - key: REVIEW_MODEL
         value: openai/gpt-oss-120b
       - key: GROQ_FALLBACK_MODEL

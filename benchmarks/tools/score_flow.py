@@ -6,10 +6,11 @@ import argparse
 import json
 import os
 
-from scripts.replay_flow import DIR, inputs, paired
-from scripts.replay_history import reviewer_version
-from scripts.replay_recall import digest
-from scripts.score_history import rate, read
+from benchmarks.tools.provenance import matches_archive
+from benchmarks.tools.replay_flow import DIR, inputs, paired
+from benchmarks.tools.replay_history import reviewer_version
+from benchmarks.tools.replay_recall import digest
+from benchmarks.tools.score_history import rate, read
 from src.review.control_flow import before
 
 # Changes, prespecified positives, minimum target hits, maximum false alerts.
@@ -73,7 +74,7 @@ def replay(cases, rows, fetch, oracle):
             raise ValueError(f"Decisions or coverage changed for {c['sha']}")
         if not oracle or "checks" not in c:
             continue
-        from scripts.check_oracle import sample
+        from benchmarks.tools.check_oracle import sample
 
         head = state["file_contents"][c["path"]]
         base = before(state["diff_chunks"][0], head.splitlines())
@@ -96,7 +97,7 @@ def replay(cases, rows, fetch, oracle):
                 )
             )
     if samples:
-        from scripts.check_oracle import run
+        from benchmarks.tools.check_oracle import run
 
         results = run(samples)
         for i, (actual, want) in enumerate(zip(results, expected, strict=True)):
@@ -114,7 +115,7 @@ def audit(check=False, rerun=False, fetch=False, oracle=False):
         or first["manifest"] != ledger["sets"]["holdout"]["manifest"]
     ):
         raise ValueError("Original blind results do not match")
-    if reviewer_version() != ledger["reviewer"] or ledger["threshold"] != 0.8:
+    if not matches_archive(ledger["reviewer"], reviewer_version()) or ledger["threshold"] != 0.8:
         raise ValueError("Reviewer changed. Replay and audit the new decisions.")
     seen = set()
     summary = {}

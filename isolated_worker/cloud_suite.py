@@ -7,9 +7,9 @@ import re
 from functools import partial
 from pathlib import PurePosixPath
 
-from scripts.isolated_tests import SAFE_PATH, compare, files_at, isolated
-from scripts.replay_history import git
-from src.review.generated import generate, is_test, links
+from isolated_worker.generated import generate, is_test, links
+from isolated_worker.isolated_tests import SAFE_PATH, compare, files_at, isolated
+from isolated_worker.patches import git
 
 GENERATED = "test_agcra_derived.py"
 

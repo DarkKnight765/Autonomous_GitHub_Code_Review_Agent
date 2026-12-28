@@ -13,8 +13,8 @@ from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
 
-from scripts.replay_history import ROOT, SOURCES, WORK, git, review_input, reviewer_version
-from scripts.score_history import manifest_hash, read
+from benchmarks.tools.replay_history import ROOT, SOURCES, WORK, git, review_input, reviewer_version
+from benchmarks.tools.score_history import manifest_hash, read
 from src.config import load_settings
 from src.review import nodes, specialists
 from src.review.context import encoding

@@ -1,5 +1,9 @@
 # Historical review benchmark
 
+From the repository root, run `python -m benchmarks` to run the seven offline checks used in CI. This checks saved evidence and scores without using Groq quota, fetching upstream code or posting reviews. Individual studies have their own replay commands under [tools](tools/).
+
+The original decision files keep their recorded source fingerprints. [Offline scoring](tools/provenance.py) recognizes four exact before-and-after pairs for the package move and removal of unused model providers since [81e2b5f](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent/commit/81e2b5f12b0491d3d5a8b52a968c7dfc4d5acd8a). A later change to the fingerprinted code requires a fresh audit. Resuming a model run still requires its exact original version.
+
 [Stateful tests and new API validation](properties/README.md) compare the old and new deterministic checks on 117 library edits and 53 algorithm-repository edits, with a separate 107-change applicability sample.
 
 [The cloud execution study](cloud/README.md) measures generated tests and cross-file test selection on 172 development changes and 111 further changes selected after the detector was frozen. It separates coverage from defect recall and includes a GitHub Actions replay.
@@ -69,17 +73,17 @@ The primary run missed issues in callback truthiness, iteration, context-specifi
 Install the production dependencies and Git. Scoring runs offline with no keys. Fetching source uses public Git over HTTPS into ignored bare repositories under `data/field/repos`. The default budget of zero validates inputs without inference.
 
 ```sh
-python -m scripts.score_history --check
-python -m scripts.replay_history --fetch
-python -m scripts.replay_history --holdout --fetch
+python -m benchmarks.tools.score_history --check
+python -m benchmarks.tools.replay_history --fetch
+python -m benchmarks.tools.replay_history --holdout --fetch
 ```
 
 For a fresh run, set `GROQ_API_KEY` locally. Budget counts logical calls including verification. Provider retries can generate extra HTTP requests. The program disables fallback and never posts to GitHub. The second command retries incomplete cases only. A changed model, reviewer, scope or dataset requires a new run name.
 
 ```sh
-python -m scripts.replay_history --name trial --budget 32
-python -m scripts.replay_history --name trial --resume --budget 6
-python -m scripts.replay_history --holdout --name unseen-trial --model openai/gpt-oss-20b --budget 32
+python -m benchmarks.tools.replay_history --name trial --budget 32
+python -m benchmarks.tools.replay_history --name trial --resume --budget 6
+python -m benchmarks.tools.replay_history --holdout --name unseen-trial --model openai/gpt-oss-20b --budget 32
 ```
 
 Inspect the ignored local run JSON, the pinned code, and the test diff. Record one entry per anchored candidate, keyed by patch ID and zero-based finding ID. Use `target` for the named regression, `other` for an independently supported defect, `false` for a contradicted claim, `uncertain` for insufficient evidence, or `duplicate` for a repeated diagnosis. For example, the following annotation would apply to a candidate that specifically misreads the Babel lookup.
@@ -89,8 +93,8 @@ Inspect the ignored local run JSON, the pinned code, and the test diff. Record o
 ```
 
 ```sh
-python -m scripts.score_history --run data/field/trial.json --labels data/field/labels.json --export benchmarks/runs/trial.json
-python -m scripts.score_history --write
+python -m benchmarks.tools.score_history --run data/field/trial.json --labels data/field/labels.json --export benchmarks/runs/trial.json
+python -m benchmarks.tools.score_history --write
 ```
 
 The export keeps identifiers, claim titles, body fingerprints, evidence notes, timings and observed token counts. Full prose, raw sources and credentials remain local. Review the ledger before sharing it. The committed report can be reproduced exactly from these ledgers. Fresh model responses can vary.

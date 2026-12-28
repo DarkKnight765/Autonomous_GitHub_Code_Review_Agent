@@ -8,7 +8,7 @@ import os
 import re
 from pathlib import Path
 
-from scripts import replay_recall as replay
+from benchmarks.tools import replay_recall as replay
 
 
 def split(payload):

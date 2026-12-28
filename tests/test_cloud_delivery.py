@@ -4,7 +4,7 @@ import json
 
 import httpx
 
-from scripts import cloud_worker as worker
+from isolated_worker import cloud_worker as worker
 from src.execution_bridge import ENDPOINT, REPO, SERVICE, Receipt, audience
 
 
@@ -55,7 +55,7 @@ def test_worker_tracks_current_open_pr_and_uses_its_merge_base(monkeypatch, tmp_
 
 
 def test_retry_preserves_comparable_suites_and_stops_at_deadline(monkeypatch):
-    from scripts.cloud_suite import empty
+    from isolated_worker.cloud_suite import empty
 
     tests = ["tests/test_a.py", "tests/test_b.py"]
     report = {"linked": empty(), "additional": tests}

@@ -1,9 +1,2 @@
--r requirements-prod.txt
-chromadb>=0.5.0
-pyngrok>=7.0
-sentence-transformers>=3.0.0
-
-# Dev dependencies
-pytest>=8.0
-pytest-asyncio>=0.24
-ruff>=0.8.0
+# Local development and tests. Runtime dependencies come from requirements-prod.txt.
+-e .[dev]

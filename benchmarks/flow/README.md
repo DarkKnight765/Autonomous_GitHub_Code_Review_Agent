@@ -42,9 +42,9 @@ A comparison patch can still contain an undiscovered bug. The comparison rate co
 Run from the repository root with the production Python dependencies installed. No GitHub or Groq token is needed.
 
 ```sh
-python -m scripts.score_flow --check
-python -m scripts.score_flow --fetch --check
-python -m scripts.score_flow --replay --check
+python -m benchmarks.tools.score_flow --check
+python -m benchmarks.tools.score_flow --fetch --check
+python -m benchmarks.tools.score_flow --replay --check
 ```
 
 The first command audits the archive offline. The second fetches the pinned Git objects into ignored bare repositories under `data/paths` and replays them. The third uses the local cache. The final replay compares each line, diagnosis, explanation and coverage count with the ledger. The original blind archive preserves outputs and a reviewer fingerprint only.
@@ -52,7 +52,7 @@ The first command audits the archive offline. The second fetches the pinned Git 
 Production interprets a restricted Python AST over primitive values. It cannot import or invoke arbitrary PR code. Unsupported operations, incomplete patches and exhausted budgets cause abstention. The separate reference worker compiles filtered function definitions only inside an opt-in disposable Linux container. It has no network, host mounts or credentials, runs as a numeric non-root user and has resource limits. The worker is excluded from the production image. With a populated Git cache, Docker and the recorded Python image available locally, run the following command.
 
 ```sh
-python -m scripts.score_flow --oracle --check
+python -m benchmarks.tools.score_flow --oracle --check
 ```
 
 The reference run used `python:3.12-slim` at `sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76`. It repeated 3,341 prespecified checks and the one post-review comb sort example. The launcher disables automatic image pulls.

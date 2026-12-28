@@ -86,11 +86,11 @@ We pinned 114 distinct first-parent source diffs across Arrow, Babel, Click, pyt
 With production requirements installed, these commands audit the published decisions offline without keys.
 
 ```sh
-python -m scripts.score_recall --check
-python -m scripts.score_recall --json
+python -m benchmarks.tools.score_recall --check
+python -m benchmarks.tools.score_recall --json
 ```
 
-To re-create the source inputs, fetch the pinned Git objects into ignored bare repositories. The default inference budget is zero. Verification compares input and finding fingerprints with the archived decisions. Use the release revision for exact source and reviewer hashes.
+To re-create the source inputs, fetch the pinned Git objects into ignored bare repositories. The default inference budget is zero. For exact input and finding fingerprints, run these commands in a separate checkout of the [study revision](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent/tree/7bb216403f97ebd1793a355d5d8062b4c651d7d3). That version used the original module names.
 
 ```sh
 python -m scripts.replay_recall --fetch
@@ -103,15 +103,15 @@ python -m scripts.score_recall --development
 For new inference, set `GROQ_API_KEY` locally and choose an available Groq model. These examples cap HTTP calls per invocation. Review model availability and your quota first. Use a new name after changing the reviewer, model or plan.
 
 ```sh
-python -m scripts.replay_recall --model qwen/qwen3.8-27b --name trial --budget 50
-python -m scripts.retry_recall --name trial --budget 15 --reminder
-python -m scripts.replay_recall --model qwen/qwen3.8-27b --name trial --budget 10 --resume
+python -m benchmarks.tools.replay_recall --model qwen/qwen3.8-27b --name trial --budget 50
+python -m benchmarks.tools.retry_recall --name trial --budget 15 --reminder
+python -m benchmarks.tools.replay_recall --model qwen/qwen3.8-27b --name trial --budget 10 --resume
 ```
 
-The optional middle command reissues missing batches in groups of one or two, preserving all completed batches. Run it only after the first command has stopped. The last command resumes verification. To use another Groq model after all candidates are present, run `python -m scripts.retry_recall --name trial --budget 6 --verifier openai/gpt-oss-20b`. This command only completes outstanding reviews and records the verifier on each affected decision. The original run used a smaller output allowance of 420 tokens for the last Qwen verification attempts. Request and token counters describe the recorded trial, including retries where usage was returned. They exclude discarded pilots. Identical outputs from fresh inference are not guaranteed.
+The optional middle command reissues missing batches in groups of one or two, preserving all completed batches. Run it only after the first command has stopped. The last command resumes verification. To use another Groq model after all candidates are present, run `python -m benchmarks.tools.retry_recall --name trial --budget 6 --verifier openai/gpt-oss-20b`. This command only completes outstanding reviews and records the verifier on each affected decision. The original run used a smaller output allowance of 420 tokens for the last Qwen verification attempts. Request and token counters describe the recorded trial, including retries where usage was returned. They exclude discarded pilots. Identical outputs from fresh inference are not guaranteed.
 
 A partial run remains under `data/field/` and cannot be scored as complete. For each retained finding in a complete run, use a local JSON mapping from `first10sha/index` to `[label, evidence]`. The index starts at zero. Labels are `target`, `other`, `false`, `duplicate` and `uncertain`. Review the evidence before exporting. The export excludes raw patches, prompts and review bodies.
 
 ```sh
-python -m scripts.score_recall --run data/field/trial.json --labels data/field/labels.json --export data/field/audit.json
+python -m benchmarks.tools.score_recall --run data/field/trial.json --labels data/field/labels.json --export data/field/audit.json
 ```

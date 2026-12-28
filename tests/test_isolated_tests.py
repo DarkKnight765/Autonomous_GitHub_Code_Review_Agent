@@ -3,8 +3,8 @@ import subprocess
 
 import pytest
 
-from scripts import isolated_tests as isolation
-from scripts.score_regressions import audit, score
+from benchmarks.tools.score_regressions import audit, score
+from isolated_worker import isolated_tests as isolation
 
 
 def scenario(rows):

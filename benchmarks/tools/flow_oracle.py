@@ -1,4 +1,4 @@
-"""Independent reference tests for the public benchmark. Run via scripts.check_oracle only."""
+"""Independent reference tests for the public benchmark. Run via benchmarks.tools.check_oracle only."""
 
 from __future__ import annotations
 

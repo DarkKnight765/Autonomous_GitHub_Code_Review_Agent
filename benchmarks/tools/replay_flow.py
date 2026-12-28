@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from concurrent.futures import ThreadPoolExecutor
 
-from scripts.replay_history import ROOT, git, review_input
+from benchmarks.tools.replay_history import ROOT, git, review_input
 from src.review import specialists
 
 DIR = ROOT / "benchmarks/flow"

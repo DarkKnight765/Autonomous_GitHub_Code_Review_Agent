@@ -9,9 +9,10 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 
-from scripts.replay_history import ROOT, git, reviewer_version
-from scripts.replay_recall import digest
-from scripts.score_history import rate, read
+from benchmarks.tools.provenance import matches_archive
+from benchmarks.tools.replay_history import ROOT, git, reviewer_version
+from benchmarks.tools.replay_recall import digest
+from benchmarks.tools.score_history import rate, read
 
 FOLDER = ROOT / "benchmarks/regressions"
 CACHE = ROOT / "data/paths"
@@ -36,9 +37,10 @@ def fingerprint():
                 sha256((ROOT / f).read_text(encoding="utf8").encode()).hexdigest()
                 for f in (
                     "src/review/regressions.py",
-                    "scripts/isolated_tests.py",
-                    "scripts/regression.Dockerfile",
-                    "scripts/regression_worker.py",
+                    "isolated_worker/patches.py",
+                    "isolated_worker/isolated_tests.py",
+                    "isolated_worker/regression.Dockerfile",
+                    "isolated_worker/regression_worker.py",
                 )
             ),
         ]
@@ -88,7 +90,7 @@ def fetch(cases):
 
 def verify_fix(case, rows):
     """Use the original tests again. This step is never an input to detection."""
-    from scripts.isolated_tests import files_at, isolated
+    from isolated_worker.isolated_tests import files_at, isolated
 
     r = case["repo"]
     repo = CACHE / r
@@ -103,7 +105,7 @@ def verify_fix(case, rows):
 
 
 def replay(case, archived):
-    from scripts.isolated_tests import review
+    from isolated_worker.isolated_tests import review
 
     repo = CACHE / case["repo"]
     if (
@@ -183,7 +185,7 @@ def audit(check=False, rerun=False, download=False):
     validate(cases)
     if (
         data["manifest"] != digest(cases)
-        or data["reviewer"] != fingerprint()
+        or not matches_archive(data["reviewer"], fingerprint())
         or data["evidence"] != digest(data["rows"])
     ):
         raise ValueError("Reviewer, manifests or evidence changed. Audit a new replay.")

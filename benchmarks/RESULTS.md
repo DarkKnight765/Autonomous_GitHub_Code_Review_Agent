@@ -1,6 +1,6 @@
 # Historical review results
 
-Generated offline with python -m scripts.score_history --write. See [method and limitations](README.md).
+Generated offline with python -m benchmarks.tools.score_history --write. See [method and limitations](README.md).
 
 | Run | Stage | Completed | Target recall | Fix false-positive rate | False share of decided comments | Uncertain comments |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |

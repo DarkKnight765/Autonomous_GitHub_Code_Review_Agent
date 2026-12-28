@@ -5,12 +5,15 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json as jsonlib
+import time
+from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
 import pytest
 from fastapi.testclient import TestClient
 
 from src.config import Settings
+from src.github_client.client import FileChange
 from src.webhook.app import create_app
 
 
@@ -99,6 +102,48 @@ SAMPLE_PR_PAYLOAD = {
     },
     "sender": {"login": "testuser", "id": 123, "avatar_url": ""},
 }
+
+
+def test_signed_delivery_to_completed_review(app, monkeypatch):
+    """Exercise the embedded worker and real graph with both external APIs stubbed."""
+    monkeypatch.delenv("REDIS_URL", raising=False)
+    monkeypatch.setenv("GITHUB_TOKEN", "test-token")
+    monkeypatch.setenv("GROQ_API_KEY", "test-key")
+    monkeypatch.setenv("REVIEW_PROFILE", "specialists")
+    monkeypatch.setenv("RAG_ENABLED", "true")
+    monkeypatch.setenv("EMBEDDING_MODE", "hash")
+    monkeypatch.setenv("FEEDBACK_DB_PATH", ":memory:")
+    headers = {"X-GitHub-Event": "pull_request", "X-GitHub-Delivery": "delivery-1"}
+    with patch("src.review.nodes.GitHubReviewClient") as github, patch("groq.Groq") as groq:
+        api = github.return_value.__enter__.return_value
+        api.get_pr_metadata.return_value = {"head_sha": "abc123", "state": "open"}
+        api.get_pr_diff.return_value = [
+            FileChange("demo.py", "added", 1, 0, 1, "@@ -0,0 +1 @@\n+total = 3")
+        ]
+        api.get_file_content.return_value = "total = 3"
+        api.snapshot.return_value = ([("demo.py", "blob", 9)], lambda *_: "total = 3")
+        api.already_reviewed.return_value = False
+        create = groq.return_value.__enter__.return_value.chat.completions.create
+        create.return_value = SimpleNamespace(
+            choices=[SimpleNamespace(message=SimpleNamespace(content='{"findings": []}'))],
+            usage=SimpleNamespace(prompt_tokens=10, completion_tokens=5),
+        )
+        with SignedClient(app) as client:
+            first = client.post("/webhook", json=SAMPLE_PR_PAYLOAD, headers=headers)
+            assert first.json()["review_triggered"]
+            deadline = time.monotonic() + 10
+            while True:
+                job, = app.state.db.history(["owner/repo"])
+                if job["status"] == "done" or job["error"] or time.monotonic() > deadline:
+                    break
+                time.sleep(0.05)
+            assert job["status"] == "done", job
+            assert job["index"]["files"] == 1
+            assert job["calls"] == 5 and job["tokens_in"] == 50
+            duplicate = client.post("/webhook", json=SAMPLE_PR_PAYLOAD, headers=headers)
+            assert not duplicate.json()["review_triggered"]
+        api.post_review.assert_called_once()
+        assert api.post_review.call_args.args[2].commit_sha == "abc123"
 
 
 def test_webhook_accepts_pr_opened(client):
