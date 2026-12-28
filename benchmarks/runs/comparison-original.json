@@ -1,0 +1,184 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "profile": "logic",
+  "threshold": 0.8,
+  "manifest": "6d90b8321b2be19d8d7610fa9dbfa195ab4b7146510ae872f47492b82bac0b77",
+  "started": "2026-12-28T05:59:49.227013+00:00",
+  "rows": [
+    {
+      "id": "filesize-defect",
+      "sha": "fb61d5aae902e4526cd733a90d7a96ecded11b0e",
+      "input_digest": "81ab5557da18b9d347ed9ec565b153ac35f2aa93f2739b4f8c2bd01ac9b2832c",
+      "seconds": 2.61,
+      "calls": 2,
+      "tokens": 2876,
+      "findings": [
+        {
+          "id": 0,
+          "line": 94,
+          "title": "Incorrect formatting of single-byte case",
+          "severity": "medium",
+          "kept": false,
+          "verdict": {
+            "accepted": false,
+            "confidence": 0.95
+          },
+          "body_sha256": "20e04a9020c8efef84b69a918cda375d34246762df4d23488a9a56e5c1910150",
+          "label": "target",
+          "evidence": "Correct diagnostic for 1.0 from #250, though the illustrative 1.5 would take the plural branch."
+        }
+      ]
+    },
+    {
+      "id": "filesize-fix",
+      "sha": "2968d44280a68f775db73ddeb2f2fc6c05edac84",
+      "input_digest": "75128b44d0ad1d0961e5ec172faf5dee63bb97eaa22110b1a2962c06f03fe996",
+      "seconds": 0.75,
+      "calls": 1,
+      "tokens": 1682,
+      "findings": []
+    },
+    {
+      "id": "precision-defect",
+      "sha": "19726a0fefa5beb3c4024cc6ce64d6df7b93dfc2",
+      "input_digest": "a575911d2fb202390fc1c545e115710d054d74d3810e4e77343ac7996aa67fbe",
+      "error": "Validation failed for src/humanize/number.py (JSONDecodeError)",
+      "seconds": 7.56,
+      "calls": 3,
+      "tokens": 4695
+    },
+    {
+      "id": "precision-fix",
+      "sha": "43d6dc611e5fa1176da04c2553ffbeea4d560ad0",
+      "input_digest": "e332ff5e56228d11ad6a088a3cb396e0f4a338b699a2a55dfa03fb035af2912d",
+      "seconds": 19.11,
+      "calls": 1,
+      "tokens": 1834,
+      "findings": []
+    },
+    {
+      "id": "catalog-defect",
+      "sha": "d2d88da71cf8a67acdaccf48dc249f6e3567fafc",
+      "input_digest": "03e10106382be75bfd9b68baa419ee4f7aeffdad973b90041bec66a914e2b900",
+      "seconds": 12.21,
+      "calls": 1,
+      "tokens": 2030,
+      "findings": []
+    },
+    {
+      "id": "catalog-fix",
+      "sha": "01a520a0fb0643db88deeeb69ad2bda7283c5d5b",
+      "input_digest": "390847f2f98d6050cd4eee4f72896a8c81a8c97db71a380fe329d051c5f11633",
+      "seconds": 12.11,
+      "calls": 1,
+      "tokens": 1798,
+      "findings": []
+    },
+    {
+      "id": "clock-defect",
+      "sha": "7aee5b8ff1c911322a9615e911b3bd205259aa00",
+      "input_digest": "b9490e083bce5cbc9d66d55fd635a0c1edadd1cb363a1bcf90a34d7f49d83a59",
+      "seconds": 28.67,
+      "calls": 2,
+      "tokens": 3149,
+      "findings": [
+        {
+          "id": 0,
+          "line": 1222,
+          "title": "Hour overflow when using 12‑hour format",
+          "severity": "high",
+          "kept": true,
+          "verdict": {
+            "accepted": true,
+            "confidence": 0.95
+          },
+          "body_sha256": "42e066df639759492dadf58b77c9a881ec20cfb64442d8973424a19592bcc61d",
+          "label": "target",
+          "evidence": "The diagnosis of hour 24 at noon matches Babel #1366. The suggested mapping of noon to zero would itself be wrong."
+        }
+      ]
+    },
+    {
+      "id": "clock-fix",
+      "sha": "4a63ba5cebfb061f6f32c84888275b5179656c69",
+      "input_digest": "5fcdbfccf69959fe3a86860357e4efa40545b1b0b17eca59f5145c03d02fab1e",
+      "seconds": 10.23,
+      "calls": 1,
+      "tokens": 2053,
+      "findings": []
+    },
+    {
+      "id": "unique-defect",
+      "sha": "c345290c2cced283f1556183eed1d6394fa88733",
+      "input_digest": "3a43d269a775d0624db37e3676a4ab9494ddc8487df568f282852120b1306749",
+      "seconds": 15.57,
+      "calls": 1,
+      "tokens": 2700,
+      "findings": []
+    },
+    {
+      "id": "unique-fix",
+      "sha": "c0ede7fcd50340170bc7f428b7b658f6e767a34c",
+      "input_digest": "c71dfcde61ef5da2186cdf2df850ddf041d9393ac17468b8bf6e9adb41f154f7",
+      "seconds": 16.18,
+      "calls": 1,
+      "tokens": 1817,
+      "findings": []
+    },
+    {
+      "id": "bucket-defect",
+      "sha": "a89ae4f597d5ad5b8bb09d48723a3a3ee278ea8f",
+      "input_digest": "5ff959caaf7f329dc1950050f1b75b7d7e835d6806fa102a99dc4a5e14e4150f",
+      "seconds": 17.5,
+      "calls": 1,
+      "tokens": 2726,
+      "findings": []
+    },
+    {
+      "id": "bucket-fix",
+      "sha": "67fcf640477c78605580f5ee703a54c73c1e7a8a",
+      "input_digest": "192f5d59838f39f6e3afac0940e51427ed160165ae166251396c0cea82a7a40f",
+      "seconds": 16.98,
+      "calls": 1,
+      "tokens": 1780,
+      "findings": []
+    },
+    {
+      "id": "length-defect",
+      "sha": "069b30002a985c02f1ab18409290a699fd649376",
+      "input_digest": "2855fada9781a5881f05d7a2b7a72a74930a5a330be970804b45e17589611301",
+      "seconds": 12.35,
+      "calls": 1,
+      "tokens": 2803,
+      "findings": []
+    },
+    {
+      "id": "length-fix",
+      "sha": "f42daddf205f335fea6e200dad46049f33e71221",
+      "input_digest": "2b779df6ba55f895f749d233912849c369161d87a6bc0ad27cb496beb554f2fa",
+      "seconds": 18.88,
+      "calls": 1,
+      "tokens": 1849,
+      "findings": []
+    },
+    {
+      "id": "chain-defect",
+      "sha": "8dbf8ae72386356d1618656c520fac03d1a33b21",
+      "input_digest": "f29efcb6155d16a672fad0f49e4cf3cee795d37689722caefdf4995520afa164",
+      "seconds": 13.19,
+      "calls": 1,
+      "tokens": 2457,
+      "findings": []
+    },
+    {
+      "id": "chain-fix",
+      "sha": "d92f081a089714e0aa92434c797fdd1a06da1290",
+      "input_digest": "4f028a54fd0cf28193601a08ef14f3a6f193a306a1a5890c202cf5f847094adc",
+      "seconds": 12.06,
+      "calls": 1,
+      "tokens": 1801,
+      "findings": []
+    }
+  ],
+  "failed_attempts": []
+}

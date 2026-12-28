@@ -44,6 +44,16 @@ python scripts/run_review.py --repo DarkKnight765/Autonomous_GitHub_Code_Review_
 
 Use a repository-scoped token and omit `--public` for authenticated reads. Keep `--dry-run` to prevent publication. The CLI supports `baseline` (single pass without retrieval), `single` (one reviewer with context), `specialists`, and `contracts` (static detection with a model-generated summary). The webhook defaults to specialists. Change `REVIEW_MODEL` and `GROQ_FALLBACK_MODEL` to switch models within Groq.
 
+## Historical evaluation
+
+[View the benchmark and source links](benchmarks/README.md) · [Inspect the measured rates](benchmarks/RESULTS.md)
+
+The historical benchmark covers **32 real Python source patches from four libraries**. It isolates the logic reviewer and its verifier. Eight pairs connect a known defect to a later correction. A separate sample of 16 accepted changes tests false alarms.
+
+In the original 120B run, the verifier retained one of eight target defects and flagged one of eight corrected patches incorrectly. The 20B comparison model flagged two of 16 additional controls incorrectly. The small sample and low recall make these development measurements unsuitable as overall accuracy claims. The report separates models, incomplete runs and uncertain findings.
+
+Owners can mark a finding **Correct**, **False positive**, or **Dismiss** in the console. The dashboard shows the false share among explicit ratings and the count rated. Dismissals do not enter that fraction. This measures feedback on comments, while the benchmark also measures how often a corrected patch receives a false alarm.
+
 ## Reproduce the checks
 
 ```sh
@@ -51,6 +61,7 @@ python -m pip install pytest pytest-asyncio
 python -m pytest -q
 python -m scripts.benchmark
 python -m scripts.benchmark --profile no-context
+python -m scripts.score_history --check
 ```
 
 The [offline benchmark](scripts/benchmark.py) generates 12 call/signature patterns under 10 different module and function names. It contains 60 breaking and 60 compatible cases, including keyword-only arguments, aliases, optional parameters and unrelated imports. The scorer checks the inline location and caller citation.

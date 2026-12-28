@@ -1,0 +1,99 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "profile": "logic",
+  "side": "fix",
+  "threshold": 0.8,
+  "manifest": "6d90b8321b2be19d8d7610fa9dbfa195ab4b7146510ae872f47492b82bac0b77",
+  "reviewer": "35be052a9494d95134447374a4021cd55eec7c3edd5a9643fbcd4e12c554fb6d",
+  "started": "2026-12-28T06:03:48.313849+00:00",
+  "rows": [
+    {
+      "id": "filesize-fix",
+      "sha": "2968d44280a68f775db73ddeb2f2fc6c05edac84",
+      "input_digest": "75128b44d0ad1d0961e5ec172faf5dee63bb97eaa22110b1a2962c06f03fe996",
+      "seconds": 1.11,
+      "calls": 1,
+      "tokens": 1266,
+      "findings": []
+    },
+    {
+      "id": "precision-fix",
+      "sha": "43d6dc611e5fa1176da04c2553ffbeea4d560ad0",
+      "input_digest": "67b00fdbe72223c884cdb847890d7fbcfd374c6ba29b626e07296983ad84d275",
+      "seconds": 0.82,
+      "calls": 1,
+      "tokens": 1324,
+      "findings": []
+    },
+    {
+      "id": "catalog-fix",
+      "sha": "01a520a0fb0643db88deeeb69ad2bda7283c5d5b",
+      "input_digest": "5385c57ffdfe11e3988c0dde7ac97b3976655a4310f84aa9ead99509d2631349",
+      "seconds": 0.72,
+      "calls": 1,
+      "tokens": 1513,
+      "findings": []
+    },
+    {
+      "id": "clock-fix",
+      "sha": "4a63ba5cebfb061f6f32c84888275b5179656c69",
+      "input_digest": "9e789a1b2c5ff76683d8218ee48bd2f45ca50b1e64465f5ff51b68242af5868b",
+      "seconds": 1.91,
+      "calls": 1,
+      "tokens": 1763,
+      "findings": []
+    },
+    {
+      "id": "unique-fix",
+      "sha": "c0ede7fcd50340170bc7f428b7b658f6e767a34c",
+      "input_digest": "31cbbac7d80ed0a2ace4b58fa953db182c07cd231cafc04e0c9721e55f2158a3",
+      "seconds": 2.2,
+      "calls": 2,
+      "tokens": 2991,
+      "findings": [
+        {
+          "id": 0,
+          "line": 4297,
+          "title": "Changed key handling logic",
+          "severity": "medium",
+          "kept": true,
+          "verdict": {
+            "accepted": true,
+            "confidence": 0.96
+          },
+          "body_sha256": "bee9e0e02571f611a0e2d45e6fd6f83c6a4ce5e181969414e7e9ac3172ec35b8",
+          "label": "false",
+          "evidence": "The proposed conditional is equivalent to the changed one. Both call map for any non-None key. More Itertools #1311 tests a falsey callable."
+        }
+      ]
+    },
+    {
+      "id": "bucket-fix",
+      "sha": "67fcf640477c78605580f5ee703a54c73c1e7a8a",
+      "input_digest": "2637e7f0cc9816dfa2dfd8229b6eb58a8d0e78badbb03352f6a06553da2a072b",
+      "seconds": 9.03,
+      "calls": 1,
+      "tokens": 1469,
+      "findings": []
+    },
+    {
+      "id": "length-fix",
+      "sha": "f42daddf205f335fea6e200dad46049f33e71221",
+      "input_digest": "f5cfb1bf470fb8c5dae3faf52bca032e5227167979f5728578c98468d3b31f7b",
+      "seconds": 10.14,
+      "calls": 1,
+      "tokens": 1507,
+      "findings": []
+    },
+    {
+      "id": "chain-fix",
+      "sha": "d92f081a089714e0aa92434c797fdd1a06da1290",
+      "input_digest": "c0de2bf6643f9a4c157fc1d6cc45bd159152a7e651608ffcb6901fb2712864cf",
+      "seconds": 4.17,
+      "calls": 1,
+      "tokens": 1488,
+      "findings": []
+    }
+  ],
+  "failed_attempts": []
+}

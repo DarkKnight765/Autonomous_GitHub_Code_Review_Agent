@@ -120,6 +120,10 @@ def test_dashboard_owner_rules_and_feedback(db, monkeypatch):
     data = client.get("/api/reviews").json()
     assert data["rules"]["org/repo"]["min_severity"] == "high"
     assert len(data["rows"]) == 1 and data["rows"][0]["findings"][0]["vote"] == "accepted"
+    for vote in ("false_positive", "confirmed", "dismissed", "unrated"):
+        assert client.put(f"/api/reviews/{job}/0", json={"vote": vote}).status_code == 200
+        assert client.get("/api/reviews").json()["rows"][0]["findings"][0]["vote"] == vote
+    assert client.put(f"/api/reviews/{job}/0", json={"vote": "invalid"}).status_code == 422
 
 
 def test_index_drops_stale_files_and_isolates_repos(db):

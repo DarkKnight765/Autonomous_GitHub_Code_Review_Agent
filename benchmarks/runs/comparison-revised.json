@@ -1,0 +1,242 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "profile": "logic",
+  "threshold": 0.8,
+  "manifest": "6d90b8321b2be19d8d7610fa9dbfa195ab4b7146510ae872f47492b82bac0b77",
+  "reviewer": "35be052a9494d95134447374a4021cd55eec7c3edd5a9643fbcd4e12c554fb6d",
+  "started": "2026-12-28T06:03:30.250384+00:00",
+  "rows": [
+    {
+      "id": "filesize-defect",
+      "sha": "fb61d5aae902e4526cd733a90d7a96ecded11b0e",
+      "input_digest": "81ab5557da18b9d347ed9ec565b153ac35f2aa93f2739b4f8c2bd01ac9b2832c",
+      "seconds": 23.34,
+      "calls": 3,
+      "tokens": 3993,
+      "findings": [
+        {
+          "id": 0,
+          "line": 94,
+          "title": "Incorrect formatting when bytes_ is a float",
+          "severity": "medium",
+          "kept": true,
+          "verdict": {
+            "accepted": true,
+            "confidence": 0.95
+          },
+          "body_sha256": "61da6aa905cfb5348c8398f3a1dd8cba334b0dbb5c8e844d42518da00ec7c97b",
+          "label": "target",
+          "evidence": "Humanize #250 tests both float and string representations of one byte. The formatted output must omit the decimal component."
+        },
+        {
+          "id": 1,
+          "line": 97,
+          "title": "Incorrect formatting for sub‑unit sizes when bytes_ is a float",
+          "severity": "medium",
+          "kept": true,
+          "verdict": {
+            "accepted": true,
+            "confidence": 0.95
+          },
+          "body_sha256": "aac9eb506f97f883ad37de1fb9bff47497437aa43633342e9213ab934ae18b79",
+          "label": "other",
+          "evidence": "The non-singular branch also changed integer formatting. Confirmed separately by Humanize #240 and its float and GNU examples."
+        }
+      ]
+    },
+    {
+      "id": "filesize-fix",
+      "sha": "2968d44280a68f775db73ddeb2f2fc6c05edac84",
+      "input_digest": "75128b44d0ad1d0961e5ec172faf5dee63bb97eaa22110b1a2962c06f03fe996",
+      "seconds": 10.18,
+      "calls": 1,
+      "tokens": 1396,
+      "findings": []
+    },
+    {
+      "id": "precision-defect",
+      "sha": "19726a0fefa5beb3c4024cc6ce64d6df7b93dfc2",
+      "input_digest": "a575911d2fb202390fc1c545e115710d054d74d3810e4e77343ac7996aa67fbe",
+      "seconds": 51.44,
+      "calls": 4,
+      "tokens": 7512,
+      "findings": [
+        {
+          "id": 0,
+          "line": 498,
+          "title": "Math domain error when value is zero",
+          "severity": "high",
+          "kept": true,
+          "verdict": {
+            "accepted": true,
+            "confidence": 0.95
+          },
+          "body_sha256": "b51d5f920e08885979bbe3070f165e07a1b7a030c9ab0a5889f47367d8bc5498",
+          "label": "other",
+          "evidence": "A zero input reaches log10(0). Humanize commit b1ee687 independently fixes this crash."
+        },
+        {
+          "id": 1,
+          "line": 506,
+          "title": "Incorrect ordinal mapping for negative exponents",
+          "severity": "medium",
+          "kept": false,
+          "verdict": {
+            "accepted": false,
+            "confidence": 0.95
+          },
+          "body_sha256": "8251f7fdcd9a6a0a7e32361b289e0f8d5aa274506ea9eb2dfccf335a7e7a0eae",
+          "label": "false",
+          "evidence": "The SI prefix for ten to the negative sixth is micro. The proposed index reproduces the existing index for negative exponents."
+        },
+        {
+          "id": 2,
+          "line": 510,
+          "title": "Potential negative format precision for small exponents",
+          "severity": "medium",
+          "kept": false,
+          "verdict": {
+            "accepted": false,
+            "confidence": 0.95
+          },
+          "body_sha256": "320deb6206170d6ae80917902a5fd0304e619cfd3cd468f0a1f59d9bb2d6bc9d",
+          "label": "uncertain",
+          "evidence": "The concern resembles #159, but the claim omits the small precision precondition and proposes an unsupported change to scaling."
+        }
+      ]
+    },
+    {
+      "id": "precision-fix",
+      "sha": "43d6dc611e5fa1176da04c2553ffbeea4d560ad0",
+      "input_digest": "67b00fdbe72223c884cdb847890d7fbcfd374c6ba29b626e07296983ad84d275",
+      "seconds": 12.03,
+      "calls": 1,
+      "tokens": 1380,
+      "findings": []
+    },
+    {
+      "id": "catalog-defect",
+      "sha": "d2d88da71cf8a67acdaccf48dc249f6e3567fafc",
+      "input_digest": "7572620b5b9048b87a71602280980145bed78091e7e5e49aa0883ee03127fd3f",
+      "error": "logic review failed for babel/messages/catalog.py (ValidationError)",
+      "seconds": 13.71,
+      "calls": 1,
+      "tokens": 2390
+    },
+    {
+      "id": "catalog-fix",
+      "sha": "01a520a0fb0643db88deeeb69ad2bda7283c5d5b",
+      "input_digest": "5385c57ffdfe11e3988c0dde7ac97b3976655a4310f84aa9ead99509d2631349",
+      "seconds": 10.19,
+      "calls": 1,
+      "tokens": 1550,
+      "findings": []
+    },
+    {
+      "id": "clock-defect",
+      "sha": "7aee5b8ff1c911322a9615e911b3bd205259aa00",
+      "input_digest": "a991c2bacca3b794dc636c7d1acbcd2405c42a302c49d85106e8e6fb058bb647",
+      "seconds": 25.8,
+      "calls": 2,
+      "tokens": 3976,
+      "findings": [
+        {
+          "id": 0,
+          "line": 1215,
+          "title": "Incorrect 12‑hour time conversion",
+          "severity": "medium",
+          "kept": true,
+          "verdict": {
+            "accepted": true,
+            "confidence": 0.95
+          },
+          "body_sha256": "3d3552d30f68ff0860b1ffc280ba7bd182c0b83c77050b75d0601020d607d60a",
+          "label": "target",
+          "evidence": "Babel #1366 checks noon and midnight. Converting noon to hour 24 raises an exception."
+        }
+      ]
+    },
+    {
+      "id": "clock-fix",
+      "sha": "4a63ba5cebfb061f6f32c84888275b5179656c69",
+      "input_digest": "9e789a1b2c5ff76683d8218ee48bd2f45ca50b1e64465f5ff51b68242af5868b",
+      "seconds": 16.35,
+      "calls": 1,
+      "tokens": 1898,
+      "findings": []
+    },
+    {
+      "id": "unique-defect",
+      "sha": "c345290c2cced283f1556183eed1d6394fa88733",
+      "input_digest": "0c165caab72b3b65f699ee8d200a175c276fc257076606403c9e22ea79da2f0d",
+      "seconds": 8.3,
+      "calls": 1,
+      "tokens": 1968,
+      "findings": []
+    },
+    {
+      "id": "unique-fix",
+      "sha": "c0ede7fcd50340170bc7f428b7b658f6e767a34c",
+      "input_digest": "31cbbac7d80ed0a2ace4b58fa953db182c07cd231cafc04e0c9721e55f2158a3",
+      "seconds": 10.03,
+      "calls": 1,
+      "tokens": 1430,
+      "findings": []
+    },
+    {
+      "id": "bucket-defect",
+      "sha": "a89ae4f597d5ad5b8bb09d48723a3a3ee278ea8f",
+      "input_digest": "6c4b287153075baa6ab8d135b981c7710722a45bd349a3042893da0b053c1e02",
+      "seconds": 12.28,
+      "calls": 1,
+      "tokens": 2346,
+      "findings": []
+    },
+    {
+      "id": "bucket-fix",
+      "sha": "67fcf640477c78605580f5ee703a54c73c1e7a8a",
+      "input_digest": "2637e7f0cc9816dfa2dfd8229b6eb58a8d0e78badbb03352f6a06553da2a072b",
+      "seconds": 12.05,
+      "calls": 1,
+      "tokens": 1542,
+      "findings": []
+    },
+    {
+      "id": "length-defect",
+      "sha": "069b30002a985c02f1ab18409290a699fd649376",
+      "input_digest": "2addae8dad19c3db880100d23d84225d265cb15547e28c52c983287f85e787a7",
+      "seconds": 16.5,
+      "calls": 1,
+      "tokens": 2553,
+      "findings": []
+    },
+    {
+      "id": "length-fix",
+      "sha": "f42daddf205f335fea6e200dad46049f33e71221",
+      "input_digest": "f5cfb1bf470fb8c5dae3faf52bca032e5227167979f5728578c98468d3b31f7b",
+      "seconds": 15.47,
+      "calls": 1,
+      "tokens": 1992,
+      "findings": []
+    },
+    {
+      "id": "chain-defect",
+      "sha": "8dbf8ae72386356d1618656c520fac03d1a33b21",
+      "input_digest": "9c695ac4a010708e778c5c560a92879532e4827e27712c1db1a227d4d0957098",
+      "seconds": 14.35,
+      "calls": 1,
+      "tokens": 2348,
+      "findings": []
+    },
+    {
+      "id": "chain-fix",
+      "sha": "d92f081a089714e0aa92434c797fdd1a06da1290",
+      "input_digest": "c0de2bf6643f9a4c157fc1d6cc45bd159152a7e651608ffcb6901fb2712864cf",
+      "seconds": 6.94,
+      "calls": 1,
+      "tokens": 1391,
+      "findings": []
+    }
+  ],
+  "failed_attempts": []
+}

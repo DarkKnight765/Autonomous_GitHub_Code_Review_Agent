@@ -18,6 +18,7 @@ RUN python -c "import tiktoken; tiktoken.get_encoding('cl100k_base')"
 # Copy source code
 COPY src/ ./src/
 COPY scripts/ ./scripts/
+COPY benchmarks/ ./benchmarks/
 COPY pyproject.toml .
 
 # Create data directory for ChromaDB and SQLite

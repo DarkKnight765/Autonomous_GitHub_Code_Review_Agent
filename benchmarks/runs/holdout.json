@@ -1,0 +1,221 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "profile": "logic",
+  "side": "fix",
+  "threshold": 0.8,
+  "manifest": "9a660ccfe045d4cf92a1505a7861582c9989f9d8fb3595e349a8eb0f3bfeb077",
+  "dataset": "holdout",
+  "reviewer": "0b6590772d00cb3f9f033cf96caa9ea1ef4cfe64e68b5daf54f16de48dacd6d9",
+  "started": "2026-12-28T06:08:20.632902+00:00",
+  "rows": [
+    {
+      "id": "intcomma-fix",
+      "sha": "984526c02448110a8392dde3f5e26096dfd7c729",
+      "input_digest": "edea48c8ce63f37ecb864ad680e11c7c1114692ea18f0492cda219e0e6b8cb57",
+      "seconds": 1.55,
+      "calls": 1,
+      "tokens": 1647,
+      "findings": []
+    },
+    {
+      "id": "fraction-fix",
+      "sha": "08cf2c3026cfd7c553e397e1d91ea069eb2a4978",
+      "input_digest": "8bf451c7ed9c113b8932ecd33052c0bd22f486bfc6c85d0b9ddbd74218608bc9",
+      "seconds": 1.68,
+      "calls": 1,
+      "tokens": 2449,
+      "findings": []
+    },
+    {
+      "id": "far-date-fix",
+      "sha": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+      "input_digest": "c93915f43ea3640c92c449e9873ebbb4251eef2d8f43808eca1e3de02057e13f",
+      "seconds": 5.06,
+      "calls": 1,
+      "tokens": 1303,
+      "findings": []
+    },
+    {
+      "id": "rollover-fix",
+      "sha": "823ad6096e1e5ba82ea876ce761fc2efebd76157",
+      "input_digest": "43aaf08751fb7bd52a38a6ad2511d9d8b2c98058ac559097fc41a178a3734024",
+      "seconds": 10.21,
+      "calls": 1,
+      "tokens": 1682,
+      "findings": []
+    },
+    {
+      "id": "gmt-offset-fix",
+      "sha": "6e7e221720ac26d5bc16719472cebf5447049751",
+      "input_digest": "e7943b64c9f6a4877c623564552e4959faea4f12073cb0119979ea2c41c5de0b",
+      "seconds": 15.72,
+      "calls": 1,
+      "tokens": 2412,
+      "findings": []
+    },
+    {
+      "id": "skeleton-fix",
+      "sha": "61ece80b1dfa3ca9206af46961e791a0c2de2d2a",
+      "input_digest": "36a43407af02b020c3e92cc15c46a94f5bfa9454713cf72a52c5a9560c408f6b",
+      "seconds": 17.99,
+      "calls": 1,
+      "tokens": 1955,
+      "findings": []
+    },
+    {
+      "id": "parse-error-fix",
+      "sha": "344a3b47a77ab6681545e3e54fa7bf03adbc3a97",
+      "input_digest": "2827abd16a11b0c0198cc890d76466545f1ae230164926917b91774f5b1260db",
+      "seconds": 13.14,
+      "calls": 1,
+      "tokens": 1814,
+      "findings": []
+    },
+    {
+      "id": "line-number-fix",
+      "sha": "1208865ad8838f628f40acb6f292be28ea962fd7",
+      "input_digest": "7009942e1798ea1fbd29e629a8f35d439fa885aac16df55c96ae39fb8eb0e263",
+      "seconds": 10.62,
+      "calls": 1,
+      "tokens": 2195,
+      "findings": []
+    },
+    {
+      "id": "reverse-fix",
+      "sha": "8a930acd4fa0222af8209ae84806c18f260ee9a3",
+      "input_digest": "10302e77a796de2ab7c97901decacf65177c1f58349a1d52fe124e2117e7ea56",
+      "seconds": 9.49,
+      "calls": 1,
+      "tokens": 2026,
+      "findings": []
+    },
+    {
+      "id": "batch-fix",
+      "sha": "cd47ab22e88241688ddc45f0c9e925ea3f50329d",
+      "input_digest": "eb69eb824ba5c52a162e4201280887856b1ab34fc4700d4bb2342fa837839ed2",
+      "seconds": 14.29,
+      "calls": 1,
+      "tokens": 1902,
+      "findings": []
+    },
+    {
+      "id": "exception-fix",
+      "sha": "b2f3aff7633057d234ec9186c18a53f4df306d08",
+      "input_digest": "ef99dbde2e137fb0df4947423d8d6048eaa8871e56ec6f091c39b80b160e621a",
+      "seconds": 14.17,
+      "calls": 1,
+      "tokens": 1977,
+      "findings": []
+    },
+    {
+      "id": "granularity-fix",
+      "sha": "cc1cbeb01878b0985aba8f6ec4e3a7a748b527a6",
+      "input_digest": "f5668f69592c5ddecd42fcd2ce4f72f407fcb03af9c5f58326c11d2bb4e5381b",
+      "seconds": 12.06,
+      "calls": 1,
+      "tokens": 1534,
+      "findings": []
+    },
+    {
+      "id": "end-of-month-fix",
+      "sha": "da6ed8c028136ae2b4421e156d3cd65ecbf5efae",
+      "input_digest": "c6733aca8cdfc4d5547a00694b7998a47bf2e8cbf8498f8fd734b1a409c53a98",
+      "seconds": 23.08,
+      "calls": 2,
+      "tokens": 4488,
+      "findings": [
+        {
+          "id": 0,
+          "line": 390,
+          "title": "Potential ValueError when restoring day after month shift",
+          "severity": "medium",
+          "kept": false,
+          "verdict": {
+            "accepted": false,
+            "confidence": 0.99
+          },
+          "body_sha256": "473d85cecee25e46b5001f830cb068d3886938dcab38e0026927665cde9b596b",
+          "label": "false",
+          "evidence": "The January 31 example in #844 is tested through April. The last-day guard blocks restoration on the clipped dates, contrary to the alleged unconditional replacement."
+        }
+      ]
+    },
+    {
+      "id": "week-start-fix",
+      "sha": "4c8c44aefc0e5504b9c3cbf0d6adbb0ec4aa4571",
+      "input_digest": "1c5f8233d4bb51094c6f8d1278bc432b639ce10fcfbb648ba20053f7e9d42e43",
+      "seconds": 25.43,
+      "calls": 1,
+      "tokens": 3155,
+      "findings": []
+    },
+    {
+      "id": "empty-split-fix",
+      "sha": "3e87c08ac878f4bb79349d38ac69ba75c45dc5bf",
+      "input_digest": "962076bcb33e39d964c69bafd6cb1424686bee9bae9ee148301902c174215caf",
+      "seconds": 2.8,
+      "calls": 2,
+      "tokens": 3536,
+      "findings": [
+        {
+          "id": 0,
+          "line": 1621,
+          "title": "Changed behavior for empty iterable when maxsplit==0",
+          "severity": "high",
+          "kept": true,
+          "verdict": {
+            "accepted": true,
+            "confidence": 0.95
+          },
+          "body_sha256": "9dc1b7e4f2e40646e67ac75f9365deafc19e4d3cc602739d927209a0126041ac",
+          "label": "false",
+          "evidence": "The previous behavior did change, but treating the intended empty result as a defect contradicts #1253 and its tests for maxsplit zero. No caller relying on the old behavior was identified."
+        }
+      ]
+    },
+    {
+      "id": "utc-prefix-fix",
+      "sha": "5f9dfbef9e5db15266205f0799d17ac8d0a79004",
+      "input_digest": "775896a9d22e76cf7f5e4027216d06958ca96b36654b5daf32c85c26c8220f50",
+      "seconds": 19.49,
+      "calls": 2,
+      "tokens": 3062,
+      "findings": [
+        {
+          "id": 0,
+          "line": 743,
+          "title": "Broken regular expression",
+          "severity": "high",
+          "kept": true,
+          "verdict": {
+            "accepted": true,
+            "confidence": 0.95
+          },
+          "body_sha256": "b0d8f9ac3938b199f751cc69d8a6521a680f2dc39bb8862bbdd00ee124d3b75e",
+          "label": "false",
+          "evidence": "The primary claim is an unclosed group causing import failure. The group closes after UTC. The secondary observation about prefix matching is real, and the upstream tests deliberately exercise prefix parsing."
+        }
+      ]
+    }
+  ],
+  "failed_attempts": [
+    {
+      "id": "empty-split-fix",
+      "sha": "3e87c08ac878f4bb79349d38ac69ba75c45dc5bf",
+      "input_digest": "962076bcb33e39d964c69bafd6cb1424686bee9bae9ee148301902c174215caf",
+      "error": "Validation failed for more_itertools/more.py (ValidationError)",
+      "seconds": 41.34,
+      "calls": 4,
+      "tokens": 6488
+    },
+    {
+      "id": "utc-prefix-fix",
+      "sha": "5f9dfbef9e5db15266205f0799d17ac8d0a79004",
+      "input_digest": "775896a9d22e76cf7f5e4027216d06958ca96b36654b5daf32c85c26c8220f50",
+      "error": "Validation failed for arrow/parser.py (ValidationError)",
+      "seconds": 16.66,
+      "calls": 2,
+      "tokens": 3206
+    }
+  ]
+}

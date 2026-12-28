@@ -27,16 +27,21 @@ function review(row){
   ;(row.findings||[]).forEach((f,i)=>{
     const a=el('article')
     a.append(el('small',f.file+':'+f.line+' · '+f.severity+' · '+(f.reviewer||f.category)),el('div',f.title))
-    for(const vote of ['accepted','dismissed']){
-      const b=el('button',vote==='accepted'?'Helpful':'Dismiss')
+    const labels={confirmed:'Correct',false_positive:'False positive',dismissed:'Dismiss'}
+    if(f.vote==='accepted') labels.accepted='Helpful'
+    for(const [vote,label] of Object.entries(labels)){
+      const b=el('button',label)
       b.setAttribute('aria-pressed',String(f.vote===vote))
       b.onclick=async()=>{
         try{
+          for(const item of a.querySelectorAll('button')) item.disabled=true
           const r=await put('/api/reviews/'+row.id+'/'+i,{vote:f.vote===vote?'unrated':vote})
           f.vote=r.vote
           for(const item of a.querySelectorAll('button')) item.setAttribute('aria-pressed',String(item===b && r.vote===vote))
           $('message').textContent='Feedback saved.'
+          updateAccuracy()
         }catch(err){showError(err)}
+        finally{for(const item of a.querySelectorAll('button')) item.disabled=false}
       }
       a.append(b)
     }
@@ -44,7 +49,30 @@ function review(row){
   })
   return d
 }
+function accuracyCounts(rows,repo){
+  const findings=rows.filter(r=>r.repo===repo && r.status==='done').flatMap(r=>r.findings||[])
+  const correct=findings.filter(f=>f.vote==='confirmed').length
+  const wrong=findings.filter(f=>f.vote==='false_positive').length
+  return {correct,wrong,total:findings.length,judged:correct+wrong}
+}
+function updateAccuracy(){
+  const {correct,wrong,total,judged}=accuracyCounts(data.rows,$('repo').value)
+  const panel=$('accuracy')
+  panel.replaceChildren(el('small','Marked false among rated findings'),
+    el('b',judged?(100*wrong/judged).toFixed(1)+'%':'No ratings yet'),
+    el('div',correct+' correct · '+wrong+' false'),
+    el('small',judged+' of '+total+' findings rated in this history'))
+  const bar=el('div',null,'rating-slots')
+  const slots=Math.min(50,total)
+  for(let i=0;i<slots;i++){
+    const mid=(i+0.5)*total/slots
+    bar.append(el('span',null,mid<correct?'right':mid<judged?'wrong':''))
+  }
+  if(total) panel.append(bar)
+  panel.append(el('small','Only Correct and False positive count. Dismiss skips a finding.'))
+}
 function render(){
+  updateAccuracy()
   const rows=data.rows.filter(r=>r.repo===$('repo').value)
   const completed=rows.filter(r=>r.status==='done')
   const scored=completed.filter(r=>Number.isFinite(r.score))

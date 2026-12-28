@@ -51,6 +51,9 @@ def call_llm(system: str, user: str) -> str:
 
         def complete(model_id: str) -> str:
             options = {"reasoning_effort": "low"} if model_id.startswith("openai/gpt-oss-") else {}
+            # Reviews and verdicts are structured. The summary is Markdown.
+            if system != SUMMARY_SYSTEM and "JSON" in system:
+                options["response_format"] = {"type": "json_object"}
             with _groq_slots:
                 for attempt in range(3):
                     try:
@@ -221,14 +224,18 @@ def fetch_file_context(state: ReviewState) -> dict:
     file_contents: dict[str, str] = {}
     errors: list[str] = []
 
+    source_budget = 4_000_000
     with GitHubReviewClient(token=token) as client:
         for chunk in diff_chunks:
             file_path = chunk["file_path"]
             try:
                 content = client.get_file_content(repo, file_path, ref=head_sha)
                 if content:
-                    # Truncate very large files to avoid token limits
-                    if len(content) > 15000:
+                    # Keep distant hunks addressable. Prompt builders bound the token count.
+                    if state.get("profile") == "specialists":
+                        content = content[: min(source_budget, 1_000_000)]
+                        source_budget -= len(content)
+                    elif len(content) > 15000:
                         content = content[:15000] + "\n\n... (truncated, file too large)"
                     file_contents[file_path] = content
             except Exception as e:

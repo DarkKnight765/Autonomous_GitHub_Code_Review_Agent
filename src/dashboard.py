@@ -25,7 +25,7 @@ class Rules(BaseModel):
 
 
 class Feedback(BaseModel):
-    vote: Literal["accepted", "dismissed", "unrated"]
+    vote: Literal["accepted", "dismissed", "confirmed", "false_positive", "unrated"]
 
 
 def attach(app):

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "intcomma",
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/number.py",
+    "fix": "984526c02448110a8392dde3f5e26096dfd7c729",
+    "fix_pr": 392,
+    "test": "tests/test_number.py"
+  },
+  {
+    "id": "fraction",
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/number.py",
+    "fix": "08cf2c3026cfd7c553e397e1d91ea069eb2a4978",
+    "fix_pr": 354,
+    "test": "tests/test_number.py"
+  },
+  {
+    "id": "far-date",
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/time.py",
+    "fix": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+    "fix_pr": 479,
+    "test": "tests/test_time.py"
+  },
+  {
+    "id": "rollover",
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/filesize.py",
+    "fix": "823ad6096e1e5ba82ea876ce761fc2efebd76157",
+    "fix_pr": 329,
+    "test": "tests/test_filesize.py"
+  },
+  {
+    "id": "gmt-offset",
+    "repo": "python-babel/babel",
+    "path": "babel/dates.py",
+    "fix": "6e7e221720ac26d5bc16719472cebf5447049751",
+    "fix_pr": 1291,
+    "test": "tests/test_dates.py"
+  },
+  {
+    "id": "skeleton",
+    "repo": "python-babel/babel",
+    "path": "babel/dates.py",
+    "fix": "61ece80b1dfa3ca9206af46961e791a0c2de2d2a",
+    "fix_pr": 1275,
+    "test": "tests/test_dates.py"
+  },
+  {
+    "id": "parse-error",
+    "repo": "python-babel/babel",
+    "path": "babel/dates.py",
+    "fix": "344a3b47a77ab6681545e3e54fa7bf03adbc3a97",
+    "fix_pr": 1282,
+    "test": "tests/test_dates.py"
+  },
+  {
+    "id": "line-number",
+    "repo": "python-babel/babel",
+    "path": "babel/messages/jslexer.py",
+    "fix": "1208865ad8838f628f40acb6f292be28ea962fd7",
+    "fix_pr": 1288,
+    "test": "tests/messages/test_js_extract.py"
+  },
+  {
+    "id": "reverse",
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "fix": "8a930acd4fa0222af8209ae84806c18f260ee9a3",
+    "fix_pr": 1276,
+    "test": "tests/test_more.py"
+  },
+  {
+    "id": "batch",
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "fix": "cd47ab22e88241688ddc45f0c9e925ea3f50329d",
+    "fix_pr": 1270,
+    "test": "tests/test_more.py"
+  },
+  {
+    "id": "empty-split",
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "fix": "3e87c08ac878f4bb79349d38ac69ba75c45dc5bf",
+    "fix_pr": 1253,
+    "test": "tests/test_more.py"
+  },
+  {
+    "id": "exception",
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "fix": "b2f3aff7633057d234ec9186c18a53f4df306d08",
+    "fix_pr": 1279,
+    "test": "tests/test_more.py"
+  },
+  {
+    "id": "utc-prefix",
+    "repo": "arrow-py/arrow",
+    "path": "arrow/parser.py",
+    "fix": "5f9dfbef9e5db15266205f0799d17ac8d0a79004",
+    "fix_pr": 1099,
+    "test": "tests/test_parser.py"
+  },
+  {
+    "id": "granularity",
+    "repo": "arrow-py/arrow",
+    "path": "arrow/arrow.py",
+    "fix": "cc1cbeb01878b0985aba8f6ec4e3a7a748b527a6",
+    "fix_pr": 1016,
+    "test": "tests/test_arrow.py"
+  },
+  {
+    "id": "end-of-month",
+    "repo": "arrow-py/arrow",
+    "path": "arrow/arrow.py",
+    "fix": "da6ed8c028136ae2b4421e156d3cd65ecbf5efae",
+    "fix_pr": 844,
+    "test": "tests/test_arrow.py"
+  },
+  {
+    "id": "week-start",
+    "repo": "arrow-py/arrow",
+    "path": "arrow/arrow.py",
+    "fix": "4c8c44aefc0e5504b9c3cbf0d6adbb0ec4aa4571",
+    "fix_pr": 1222,
+    "test": "tests/test_arrow.py"
+  }
+]

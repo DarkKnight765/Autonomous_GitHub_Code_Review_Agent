@@ -1,0 +1,90 @@
+[
+  {
+    "id": "filesize",
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/filesize.py",
+    "defect": "fb61d5aae902e4526cd733a90d7a96ecded11b0e",
+    "fix": "2968d44280a68f775db73ddeb2f2fc6c05edac84",
+    "defect_pr": 226,
+    "fix_pr": 250,
+    "test": "tests/test_filesize.py",
+    "contract": "A singular byte from 1.0 or the string '1' must render as an integer without a trailing .0."
+  },
+  {
+    "id": "precision",
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/number.py",
+    "defect": "19726a0fefa5beb3c4024cc6ce64d6df7b93dfc2",
+    "fix": "43d6dc611e5fa1176da04c2553ffbeea4d560ad0",
+    "defect_pr": 22,
+    "fix_pr": 159,
+    "test": "tests/test_number.py",
+    "contract": "Metric formatting with precision zero or fewer digits than the whole part must not construct a negative decimal precision."
+  },
+  {
+    "id": "catalog",
+    "repo": "python-babel/babel",
+    "path": "babel/messages/catalog.py",
+    "defect": "d2d88da71cf8a67acdaccf48dc249f6e3567fafc",
+    "fix": "01a520a0fb0643db88deeeb69ad2bda7283c5d5b",
+    "defect_pr": 831,
+    "fix_pr": 1428,
+    "test": "tests/messages/test_catalog.py",
+    "contract": "A catalog containing context-qualified messages must compare equal to itself. Internal tuple keys must not be normalized twice."
+  },
+  {
+    "id": "clock",
+    "repo": "python-babel/babel",
+    "path": "babel/dates.py",
+    "defect": "7aee5b8ff1c911322a9615e911b3bd205259aa00",
+    "fix": "4a63ba5cebfb061f6f32c84888275b5179656c69",
+    "defect_pr": 834,
+    "fix_pr": 1366,
+    "test": "tests/test_dates.py",
+    "contract": "A 12-hour parser must map 12 AM to hour 0 and 12 PM to hour 12."
+  },
+  {
+    "id": "unique",
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "defect": "c345290c2cced283f1556183eed1d6394fa88733",
+    "fix": "c0ede7fcd50340170bc7f428b7b658f6e767a34c",
+    "defect_pr": null,
+    "fix_pr": 1311,
+    "test": "tests/test_more.py",
+    "contract": "A callable key whose truth value is false must still be applied before testing uniqueness."
+  },
+  {
+    "id": "bucket",
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "defect": "a89ae4f597d5ad5b8bb09d48723a3a3ee278ea8f",
+    "fix": "67fcf640477c78605580f5ee703a54c73c1e7a8a",
+    "defect_pr": 167,
+    "fix_pr": 1308,
+    "test": "tests/test_more.py",
+    "contract": "A falsey callable validator must still filter bucket lookups."
+  },
+  {
+    "id": "length",
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "defect": "069b30002a985c02f1ab18409290a699fd649376",
+    "fix": "f42daddf205f335fea6e200dad46049f33e71221",
+    "defect_pr": 1216,
+    "fix_pr": 1345,
+    "test": "tests/test_more.py",
+    "contract": "Equality and hashing must work for numeric ranges whose length exceeds sys.maxsize."
+  },
+  {
+    "id": "chain",
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "defect": "8dbf8ae72386356d1618656c520fac03d1a33b21",
+    "fix": "d92f081a089714e0aa92434c797fdd1a06da1290",
+    "defect_pr": null,
+    "fix_pr": 1251,
+    "test": "tests/test_more.py",
+    "contract": "A TypeError raised while consuming an iterator must propagate instead of causing the iterator itself to be yielded."
+  }
+]
