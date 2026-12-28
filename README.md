@@ -1,101 +1,82 @@
 # AGCRA · Autonomous GitHub Code Review Agent
 
-[Review console](https://autonomous-github-code-review-agent.onrender.com/) · [Service health](https://autonomous-github-code-review-agent.onrender.com/health) · [Setup guide](docs/setup_guide.md) · [Live review example](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent/pull/7)
+AGCRA is a GitHub App that reviews pull requests when you open or update them. It uses Groq and LangGraph to check the diff against related code across the repository, then posts one review with inline comments and suggested fixes.
 
-AGCRA follows a pull request across files and posts a single review on the commit it inspected. A private GitHub App receives PR events. Four LangGraph branches review logic, security, performance and tests using Groq. A verification step checks each proposed comment against the changed line and surrounding code.
+[**See a review on GitHub**](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent/pull/7#pullrequestreview-6526450794) · [Live site](https://autonomous-github-code-review-agent.onrender.com/) · [Service health](https://autonomous-github-code-review-agent.onrender.com/health) · [Run locally](#run-locally) · [Deployment guide](docs/setup_guide.md)
 
-## What a review looks like
+## A review in action
 
-[PR #7](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent/pull/7) exercises two deliberately broken pricing modules. The app identified a subtotal using addition instead of multiplication and a missing quantity at the checkout call site. This is a controlled integration example.
+In [demo PR #7](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent/pull/7), a checkout function called a pricing helper in another file. The example deliberately introduced two bugs.
 
-Suppose a patch adds a required `currency` parameter to `quote_total(price, currency)`. An unchanged checkout module still calls `quote_total(99)`. The Python signature check can flag the changed declaration and cite the checkout file and line. Open the console as the owner to inspect the review, mark individual findings helpful or dismissed, and change repository rules for future reviews.
+| Code AGCRA flagged | What goes wrong | Fix |
+| --- | --- | --- |
+| [`pricing.py:9`](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent/pull/7#discussion_r5070759672) | `unit_price + quantity` returns 503 cents for three items priced at 500 cents each. | Multiply the price by the quantity to get 1,500 cents. |
+| [`checkout.py:8`](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent/pull/7#discussion_r5070759669) | `subtotal(unit_price)` raises a `TypeError` because the helper requires a quantity. | Give `quantity` a default of `1` for single-item checkout. |
+
+After the author [updated the helper](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent/pull/7/files), the [follow-up review](https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent/pull/7#pullrequestreview-6526460584) reported no findings.
+
+## Features
+
+- **Cross-file analysis.** AGCRA retrieves related functions and callers, including code outside the diff. For Python, it can flag a signature change that breaks an unchanged caller and cite the caller's file and line.
+- **Four specialist reviewers.** Groq models examine logic, security, performance, and test coverage separately. A second pass checks proposed comments against the changed line and surrounding code.
+- **Repository rules.** Set a minimum severity, choose whether to include optional suggestions, and add guidance such as “Prioritize backwards compatibility for public APIs.”
+- **Review history and feedback.** The owner dashboard shows job status, score trends, review time, and token usage. Mark findings as correct, flag false positives, or dismiss comments to guide future reviews.
+- **Isolated Python checks.** For eligible changes in this repository, [GitHub Actions](.github/workflows/execution.yml) runs regression cases in disposable containers. The Render service verifies signed results and never executes pull request code.
+
+## How it works
 
 ```mermaid
 flowchart LR
-    GH[GitHub App] -->|signed PR event| Web[FastAPI]
-    Web -->|durable job| DB[(PostgreSQL)]
-    DB --> W[Worker]
-    W --> R[Head SHA index and retrieval]
-    R --> L[Logic]
-    R --> S[Security]
-    R --> P[Performance]
-    R --> T[Tests]
-    L & S & P & T --> V[Verify and deduplicate]
-    R --> A[Python caller and logic checks]
-    A --> V
-    GH -->|PR workflow| X[GitHub Actions]
-    X -->|signed test result| M[Merge matching evidence]
-    V --> M
-    M -->|same open head| GH
-    V --> DB
-    UI[Owner console] <--> DB
+    A["GitHub App"] --> B["FastAPI webhook"]
+    B --> C["Review queue"]
+    C --> D["LangGraph worker"]
+    D --> E["GitHub review"]
+    D <--> F[("Code index and history")]
 ```
 
-- **Repository context** comes from the PR head tree, including unchanged files. Python AST and JavaScript/TypeScript Tree-sitter anchors guide chunking. Retrieval combines identifier overlap with a 384-dimensional vector. The hosted worker uses signed feature hashing and pgvector. A larger worker can use locally cached MiniLM weights. Render never imports or runs the PR code.
-- **Isolated execution** runs separately on [GitHub Actions](.github/workflows/execution.yml) for eligible Python changes in this public repository. It follows imports to related tests and generates new cases from literal examples. Existing APIs require a passing merge-base test. New APIs can use an independent reference model and a passing control. Each execution finding must fail twice on the PR head at the same edited line. Render verifies the signed result before merging it into the review. [Worker status](https://autonomous-github-code-review-agent.onrender.com/api/execution/health) shows the most recent self-test.
-- **Review quality** depends on the available context. Model candidates must match an added line and pass a second model call with confidence of at least 0.8 by default. Static checks cite incompatible calls to directly imported Python functions. The specialist pipeline also checks for dropped callbacks and exceptions, and for iteration errors hidden by a broad handler. Severity filters and a per-PR cap apply before publishing. The score is a severity heuristic.
-- **Delivery** uses SQL uniqueness for delivery IDs and repository/PR/head combinations. A renewable lease and bounded retries recover interrupted jobs. The publisher checks the PR head, bot identity and commit marker before posting a combined review. Incomplete model runs do not publish a clean result.
-- **Operations** include owner-only GitHub login, review history, score trends, model token counts, timing, index reuse, feedback and repository guidance. Dismissed titles become context for future prompts. Optional OTLP tracing and model rate estimates are configurable.
+1. **Receive the event.** When a pull request opens, leaves draft mode, reopens, or gets a new commit, FastAPI verifies GitHub's signature and checks the repository allowlist. The queue tracks jobs by repository, pull request, and commit to avoid duplicates.
+2. **Build context.** The worker reads the exact commit under review. It combines identifier matches with vector search to find relevant code, then loads repository rules and prior feedback.
+3. **Review and verify.** [LangGraph](src/review/graph.py) coordinates the four reviewers. AGCRA combines verified model findings with Python checks and any matching execution results, merges duplicates, and applies severity filters.
+4. **Publish once.** Before posting, AGCRA checks that the pull request is still open and points to the reviewed commit. If a newer commit arrived, it skips the stale review. An incomplete model run cannot publish a clean result.
 
-## Try it locally
+## Tech stack
 
-Use Python 3.12 in a virtual environment. Copy `.env.example` to `.env` and supply a Groq key. The public demo reads GitHub anonymously. It uses inference quota and writes a local, ignored JSON file.
+| Layer | Technologies |
+| --- | --- |
+| GitHub integration | GitHub App, signed webhooks, PyGithub, GitHub REST API |
+| API and workers | Python 3.12, FastAPI, Uvicorn, Pydantic, optional Redis and ARQ |
+| AI review | LangGraph, Groq API |
+| Code search | Python AST, Tree-sitter for JavaScript and TypeScript, pgvector |
+| Storage | PostgreSQL on Neon, SQLite for local development |
+| Dashboard | HTML, CSS, JavaScript, GitHub sign-in |
+| Deployment and automation | Docker, Render, GitHub Actions |
+
+## Run locally
+
+You can review a public pull request with Python 3.12 and a Groq API key. The dry run uses Groq quota and sends the diff and relevant code to Groq. It needs no GitHub token and posts no comments.
+
+Clone the repository and install the dependencies in a virtual environment. In Windows PowerShell, replace the `source` command with `.\.venv\Scripts\Activate.ps1`.
 
 ```sh
+git clone https://github.com/DarkKnight765/Autonomous_GitHub_Code_Review_Agent.git
+cd Autonomous_GitHub_Code_Review_Agent
+python -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements-prod.txt
-python scripts/run_review.py --repo DarkKnight765/Autonomous_GitHub_Code_Review_Agent --pr 6 --dry-run --public --profile specialists
 ```
 
-Use a repository-scoped token and omit `--public` for authenticated reads. Keep `--dry-run` to prevent publication. The CLI supports `baseline` (single pass without retrieval), `single` (one reviewer with context), `specialists`, and `contracts` (static detection with a model-generated summary). The webhook defaults to specialists. Change `REVIEW_MODEL` and `GROQ_FALLBACK_MODEL` to switch models within Groq.
-
-## Historical evaluation
-
-[Stateful and property tests](benchmarks/properties/README.md) · [Cloud execution study](benchmarks/cloud/README.md) · [Isolated regression benchmark](benchmarks/regressions/README.md) · [Control flow and execution study](benchmarks/flow/README.md) · [Paired Groq benchmark](benchmarks/recall/README.md) · [Earlier study](benchmarks/README.md) · [Earlier measurements](benchmarks/RESULTS.md)
-
-The [property checker](benchmarks/properties/README.md) generates short sequences of state changes, compares outputs with reference behavior, and validates newly declared APIs. It reproduced four earlier misses and passed on their upstream corrections. On **170 fresh changes**, both versions missed all 13 labeled defects and had one false alert on 157 comparison changes. Tests reached edited lines on 48 changes, up from 39. A separate sample of 107 changes with inferable contracts exposed a documentation mismatch and an overly broad iterator assumption. The latter now requires an explicit input contract.
-
-On **111 changes selected after freezing the new detector**, generated tests and import-based test selection increased the number of changes exercised from **34 to 57**. Both versions missed all four labeled defects and raised **0 false alerts on 107 comparison changes**. In a separate 172-change development sample, four generated tests caught one additional defect. Both versions raised one false alert on 162 comparison changes. These [paired results](benchmarks/cloud/README.md) measure deterministic checks only.
-
-On **170 previously unused Python changes**, running upstream tests in disposable Docker containers raised deterministic target recall from **0/12 to 2/12**, with zero false alerts on 158 comparison changes in both modes. Tests ran on both revisions for 125 changes. The hosted specialist checks traced objects and calls but added no detections on this sample. The [local runner](benchmarks/regressions/README.md#usage) also supports single-change dry runs.
-
-The previous study traced Python branches and ran bounded checks on boundary inputs. In that study’s final 111 unseen source changes the deterministic checks missed all 7 known defects and raised no false alerts on 104 comparison changes. They caught 3 of 4 unreachable-code issues in a separate targeted sample. The [study](benchmarks/flow/README.md) reports coverage, an earlier false alert and the limits of these results.
-
-We reviewed **114 historical Python changes across six projects** using a compact Groq logic benchmark. One correction duplicated an earlier merge. On the 113 fresh changes, adding Python checks to the same verified model decisions raised target recall from **1/18 to 3/18**, with **3/95 controls flagged incorrectly** in both versions.
-
-Both additional detections came from deliberately selected exception cases. On 16 other defects both versions caught one. Six verifications required a second Groq model. The report includes the results with those cases excluded. The study isolates the logic checks and does not establish production-wide accuracy.
-
-The earlier benchmark covers **32 real Python source patches from four libraries**. It isolates the logic reviewer and its verifier. Eight pairs connect a known defect to a later correction. A separate sample of 16 accepted changes tests false alarms.
-
-In the original 120B run, the verifier retained one of eight target defects and flagged one of eight corrected patches incorrectly. The 20B comparison model flagged two of 16 additional controls incorrectly. The small sample and low recall make these development measurements unsuitable as overall accuracy claims. The report separates models, incomplete runs and uncertain findings.
-
-Owners can mark a finding **Correct**, **False positive**, or **Dismiss** in the console. The dashboard shows the false share among explicit ratings and the count rated. Dismissals do not enter that fraction. This measures feedback on comments, while the benchmark also measures how often a corrected patch receives a false alarm.
-
-## Reproduce the checks
+Copy [`.env.example`](.env.example) to `.env`, set `GROQ_API_KEY`, and keep `LLM_PROVIDER=groq`. You can change `REVIEW_MODEL` and `GROQ_FALLBACK_MODEL` to models available on your Groq account.
 
 ```sh
-python -m pip install pytest pytest-asyncio
-python -m pytest -q
-python -m scripts.benchmark
-python -m scripts.benchmark --profile no-context
-python -m scripts.score_history --check
-python -m scripts.score_recall --check
-python -m scripts.score_flow --check
-python -m scripts.score_regressions --check
-python -m scripts.score_cloud --check
-python -m scripts.score_properties --check
+python scripts/run_review.py --repo DarkKnight765/Autonomous_GitHub_Code_Review_Agent --pr 7 --dry-run --public --profile specialists
 ```
 
-The [offline benchmark](scripts/benchmark.py) generates 12 call/signature patterns under 10 different module and function names. It contains 60 breaking and 60 compatible cases, including keyword-only arguments, aliases, optional parameters and unrelated imports. The scorer checks the inline location and caller citation.
+The CLI prints a summary and saves `review_pr7_results.json` locally. It reviews the latest revision of PR #7, which already includes the fixes. To try another public pull request, change `--repo` and `--pr`.
 
-| Static check | True positives | False positives | Missed breaks | Clean cases correctly ignored |
-| --- | ---: | ---: | ---: | ---: |
-| With retrieved callers | 60 | 0 | 0 | 60 |
-| Callers withheld | 0 | 0 | 60 | 60 |
+## Deployment and limitations
 
-These are synthetic regression cases for one Python rule. They do not measure general LLM precision, production bug detection, or performance on 120 independent pull requests. To inspect the combined pipeline on a small sample, run `python -m scripts.benchmark --profile specialists --limit 2`. This uses model quota and the same narrow scoring rule.
+The hosted service runs FastAPI and an embedded worker on Render with Neon PostgreSQL. The landing page and health report are public. The GitHub App is private, and only the owner can sign in to the dashboard. Follow the [setup guide](docs/setup_guide.md) to connect your own repositories or run a separate worker.
 
-## Deployment and limits
+AGCRA can miss defects in large files, dynamic calls, and code outside the retrieved context. Review deletions and binary changes manually. The quality score reflects the severity of reported findings. It cannot tell you whether a change is safe to merge.
 
-The Render service runs FastAPI and an embedded worker backed by Neon Postgres. The [setup guide](docs/setup_guide.md) also covers local SQLite and a separate Redis/ARQ worker. The GitHub App and dashboard are private. The landing page and health report are public.
-
-The index examines up to 350 eligible files, 100 KB per file and 4 MB total by default. Only the top four passages per file are retrieved. Dynamic dispatch, imports split across snippets and long files can hide callers. Deletions and binary changes require manual review. Model output can be wrong. Free services may sleep or throttle requests, so the review may arrive late. Check the job status and GitHub delivery history when diagnosing a missing review.
+[Benchmarks and known limitations](benchmarks/README.md) · [Automated checks](.github/workflows/tests.yml)
